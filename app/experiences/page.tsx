@@ -7,6 +7,8 @@ import { fieldCls, labelCls } from '@/components/account/fields';
 import { findTrips, type TripFilter } from '@/lib/trips';
 import { MARKETS, PRODUCT_TYPES } from '@/lib/partner';
 import { placeIndex, placeByKey } from '@/lib/guides/placeIndex';
+import { getRates } from '@/lib/fx';
+import { CurrencyPicker, FxNote, FxRates } from '@/components/fx/Fx';
 
 export const metadata: Metadata = {
   title: 'Safaris, journeys and experiences',
@@ -26,7 +28,7 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
     length: pick(sp.length, LENGTHS.map(([k]) => k)),
   };
   if (f.place && !f.market) f.market = placeByKey(f.place)!.market;
-  const trips = await findTrips(f);
+  const [trips, rates] = await Promise.all([findTrips(f), getRates()]);
   const filtered = Object.values(f).some(Boolean);
   const countries = [...new Set(placeIndex.map((p) => p.country))];
   return (
@@ -46,9 +48,13 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
 
         <section aria-labelledby="res" className="mt-10">
           <h2 id="res" className="sr-only">Trips</h2>
-          <p role="status" className="text-[0.9375rem] text-stone-600">{trips.length ? `${trips.length} trip${trips.length === 1 ? '' : 's'}` : ''}</p>
+          <FxRates rates={rates} />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p role="status" className="text-[0.9375rem] text-stone-600">{trips.length ? `${trips.length} trip${trips.length === 1 ? '' : 's'}` : ''}</p>
+            {trips.length > 0 && rates && <CurrencyPicker id="fxe" />}
+          </div>
           {trips.length > 0 ? (
-            <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">{trips.map((t) => <TripCard key={t.slug} t={t} />)}</ul>
+            <><ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">{trips.map((t) => <TripCard key={t.slug} t={t} />)}</ul><FxNote rates={rates} className="mt-3" /></>
           ) : (
             <div className="mt-2 rounded-[var(--radius-panel)] bg-sand-100 p-8">
               <h3 className="text-[1.375rem] font-semibold text-forest-900">{filtered ? 'No trips match yet' : 'The first trips are on their way'}</h3>

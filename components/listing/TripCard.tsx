@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Photo } from '@/components/ui/Photo';
 import { photoUrl } from '@/lib/listingPhotos';
+import { Converted } from '@/components/fx/Fx';
 import { money } from '@/lib/commerce/commission';
 import type { Trip } from '@/lib/trips';
 
@@ -19,7 +20,7 @@ export function TripCard({ t, sizes = '(min-width:1024px) 33vw, (min-width:768px
           <span className="block text-[0.8125rem] text-stone-600">{[len, t.partner].filter(Boolean).join(' · ')}</span>
           <span className="mt-0.5 block text-[1.125rem] font-semibold leading-tight tracking-[-0.02em]">{t.title}</span>
           {t.route.length > 1 && <span className="mt-1.5 block truncate text-[0.8125rem] text-charcoal-900">{t.route.join(' → ')}</span>}
-          {t.fromMinor != null && <span className="mt-2 block text-[0.9375rem]">From <strong className="tabular-nums">{money(t.fromMinor, t.currency)}</strong> <span className="text-stone-600">per person</span></span>}
+          {t.fromMinor != null && <span className="mt-2 block text-[0.9375rem]">From <strong className="tabular-nums">{money(t.fromMinor, t.currency)}</strong> <span className="text-stone-600">per person</span><Converted minor={t.fromMinor} currency={t.currency} className="block text-[0.8125rem] text-stone-600" /></span>}
         </span>
       </Link>
     </li>

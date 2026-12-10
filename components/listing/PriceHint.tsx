@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PriceTier } from '@/lib/commerce/pricing';
 import { pickTier } from '@/lib/commerce/pricing';
+import { approx, convert, useFx } from '@/lib/fxClient';
 
 const fmt = (m: number, c: string) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: c, maximumFractionDigits: m % 100 ? 2 : 0 }).format(m / 100);
 
@@ -22,10 +23,12 @@ export function PriceHint({ tiers, currency, dates }: { tiers: PriceTier[]; curr
     return () => { form.removeEventListener('input', read); form.removeEventListener('change', read); };
   }, [dates]);
   const t = state.month ? pickTier(tiers, state.month, state.pax) : null;
+  const fx = useFx();
+  const conv = t && fx.cur !== currency ? convert(t.price * state.pax, currency, fx.cur, fx.rates) : null;
   return (
     <p ref={ref} aria-live="polite" className="rounded-[var(--radius-card)] bg-paper p-3 text-[0.875rem] text-charcoal-900">
       {!state.month ? 'Choose a date to see your price.'
-        : t ? <><strong className="text-forest-900">{fmt(t.price * state.pax, currency)}</strong> for {state.pax} ({fmt(t.price, currency)} each, {t.label}){t.park ? `, including ${fmt(t.park * state.pax, currency)} park fees` : ''}.</>
+        : t ? <><strong className="text-forest-900">{fmt(t.price * state.pax, currency)}</strong>{conv != null && ` (≈ ${approx(conv, fx.cur)})`} for {state.pax} ({fmt(t.price, currency)} each, {t.label}){t.park ? `, including ${fmt(t.park * state.pax, currency)} park fees` : ''}.</>
         : 'No set price for that month and group size. Send an enquiry instead.'}
     </p>
   );

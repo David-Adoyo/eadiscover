@@ -17,6 +17,8 @@ import { placeByKey } from '@/lib/guides/placeIndex';
 import { PriceHint } from '@/components/listing/PriceHint';
 import Image from 'next/image';
 import { asPhotos, photoUrl } from '@/lib/listingPhotos';
+import { getRates } from '@/lib/fx';
+import { Converted, CurrencyPicker, FxNote, FxRates } from '@/components/fx/Fx';
 
 const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`);
 
@@ -41,6 +43,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const { data: dates } = await sb.from('availability').select('id, start_date, seats, price_minor').eq('listing_id', l.id).gte('start_date', new Date().toISOString().slice(0, 10)).gt('seats', 0).order('start_date').limit(30);
   const cat = categories.find((c) => c.slug === l.category_slug) ?? categories[0]!;
   const market = MARKETS.find(([k]) => k === l.market)?.[1];
+  const rates = await getRates();
   const route = (l.itinerary ?? []) as RouteStop[];
   const photos = asPhotos(l.photos);
   const cover = photos[0];
@@ -53,6 +56,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const signIn = `/sign-in?next=${encodeURIComponent(`/listings/${slug}`)}`;
   return (
     <div className="pt-[var(--header-h)]">
+      <FxRates rates={rates} />
       <div className="wrap pb-20 pt-6">
         {/* Cover, with up to two more photos beside it on wide screens; the rest scroll below. */}
         <div className={`grid gap-3 ${side.length ? 'lg:grid-cols-[2fr_1fr]' : ''}`}>
@@ -144,7 +148,10 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             {tiers.length > 0 && (
               <section aria-labelledby="pr" className="mt-12">
                 <h2 id="pr" className="display text-[clamp(1.75rem,3vw,2.25rem)] text-forest-900">Prices per <em className="text-ochre-700">person</em></h2>
-                <p className="mt-2 text-[0.9375rem] text-stone-600">Set by {p.name}, in {l.currency}. Prices include park fees, permits and taxes, which go to the authorities.</p>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-[0.9375rem] text-stone-600">Set by {p.name}, in {l.currency}. Prices include park fees, permits and taxes, which go to the authorities.</p>
+                  {rates && <CurrencyPicker id="fxt" />}
+                </div>
                 <div role="region" aria-label="Prices by season and group size (scrolls sideways)" tabIndex={0} className="relative mt-5 overflow-x-auto rounded-[var(--radius-card)] bg-sand-100">
                   <table className="w-full min-w-[30rem] border-collapse text-left text-[0.9375rem]">
                     <thead><tr className="border-b border-forest-900/15"><th scope="col" className="p-3 font-semibold text-forest-900">Season</th>{groups.map((g) => <th key={`${g.min}-${g.max}`} scope="col" className="p-3 text-right font-semibold text-forest-900">{groupLabel(g)}</th>)}</tr></thead>
@@ -152,12 +159,13 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                       {seasons.map((se) => (
                         <tr key={`${se.label}${se.months.join()}`} className="border-b border-forest-900/10 last:border-0">
                           <th scope="row" className="p-3 font-normal"><span className="block font-medium text-forest-900">{se.label}</span><span className="text-[0.8125rem] text-stone-600">{monthsLabel(se.months)}</span></th>
-                          {groups.map((g) => { const c = cell(se, g); return <td key={`${g.min}-${g.max}`} className="p-3 text-right tabular-nums text-charcoal-900">{c ? money(c.price, l.currency) : <span className="text-stone-600">–</span>}</td>; })}
+                          {groups.map((g) => { const c = cell(se, g); return <td key={`${g.min}-${g.max}`} className="p-3 text-right tabular-nums text-charcoal-900">{c ? <>{money(c.price, l.currency)}<Converted minor={c.price} currency={l.currency} className="block text-[0.8125rem] text-stone-600" /></> : <span className="text-stone-600">–</span>}</td>; })}
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
+                <FxNote rates={rates} payCurrency={l.currency} className="mt-2" />
               </section>
             )}
             {l.price_includes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">What’s included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_includes}</p></>}
@@ -176,6 +184,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                 <>
                   <p className="text-[0.875rem] text-stone-600">From, per person</p>
                   <p className="text-[2rem] font-semibold tabular-nums text-forest-900">{money(l.from_price_minor, l.currency)}</p>
+                  <Converted minor={l.from_price_minor} currency={l.currency} className="block text-[1rem] tabular-nums text-charcoal-900" />
+                  {rates && <CurrencyPicker id="fxa" className="mt-3" />}
                   {l.pass_through_minor > 0 && <p className="mt-1 text-[0.875rem] text-stone-600">Includes {money(l.pass_through_minor, l.currency)} of park fees, permits and taxes{l.pass_through_note ? ` (${l.pass_through_note})` : ''}, paid on to the authorities.</p>}
                 </>
               )}
@@ -210,6 +220,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                   <p className="text-[0.8125rem] text-stone-600">{l.booking_mode === 'instant' ? 'Places are held for 30 minutes while you pay.' : 'The partner replies within 48 hours. You pay only once they accept.'}</p>
                 </ActionForm></div>
               )}
+              <FxNote rates={rates} payCurrency={l.currency} className="mt-4" />
               <div className="mt-4"><TestBadge /></div>
             </div>
             <p className="mt-3 text-[0.8125rem] text-stone-600">Questions first? <Link href="/contact" className="link-underline text-forest-900">Talk to us</Link></p>
@@ -219,7 +230,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
       {/* Phones: the booking panel sits below the trip, so keep the price and a shortcut in reach. */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-forest-900/10 bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
-          <p className="min-w-0 text-[0.875rem] text-stone-600">{l.from_price_minor != null ? <>From <strong className="text-[1.0625rem] tabular-nums text-forest-900">{money(l.from_price_minor, l.currency)}</strong> pp</> : l.title}</p>
+          <p className="min-w-0 text-[0.875rem] text-stone-600">{l.from_price_minor != null ? <>From <strong className="text-[1.0625rem] tabular-nums text-forest-900">{money(l.from_price_minor, l.currency)}</strong> pp <Converted minor={l.from_price_minor} currency={l.currency} className="whitespace-nowrap" prefix="(≈ " suffix=")" /></> : l.title}</p>
           <a href="#book" className="press inline-flex min-h-11 shrink-0 items-center rounded-full bg-forest-900 px-5 text-[0.9375rem] font-medium text-ivory-50">{l.booking_mode === 'enquire' ? 'Enquire' : 'Book'}</a>
         </div>
       </div>

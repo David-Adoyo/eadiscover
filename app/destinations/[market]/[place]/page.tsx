@@ -5,6 +5,8 @@ import { guideBySlug, guides } from '@/lib/guides';
 import { placeDetails } from '@/lib/guides/places';
 import { img } from '@/lib/images.generated';
 import { findTrips } from '@/lib/trips';
+import { getRates } from '@/lib/fx';
+import { FxRates } from '@/components/fx/Fx';
 
 export const dynamicParams = false;
 /** Partner trips can appear at any time; refresh the cached page every five minutes. */
@@ -39,5 +41,6 @@ export default async function Page({ params }: { params: Promise<{ market: strin
   const f = find(market, place);
   if (!f) notFound();
   const trips = await findTrips({ place: `${market}/${place}`, limit: 6 });
-  return <PlacePage {...f} trips={trips} />;
+  const rates = trips.length ? await getRates() : null;
+  return <>{trips.length > 0 && <FxRates rates={rates} />}<PlacePage {...f} trips={trips} /></>;
 }

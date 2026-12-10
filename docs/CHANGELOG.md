@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.2 — Currency converter for trip prices (Dec 2026)
+
+### Added
+- **Trip prices convert to the visitor's currency** (USD, GBP, EUR, KES, TZS, UGX, RWF): the partner's price stays first, with an approximate conversion beside it ("≈ €1,890"), rounded to three significant figures. Shown on the trip page price panel, price table, live booking price, sticky phone bar, and trip cards on `/experiences` and destination pages.
+- "Show prices in" pickers on the trip page and `/experiences`; the footer currency menu now does the same job. The choice is remembered on the device and shared across tabs.
+- Rates: mid-market reference rates from Exchange Rate API's free endpoint (`open.er-api.com`, no key), cached for 12 hours. If it is unreachable, pages simply show partner prices without conversions. Pages say conversions are a guide, that travellers pay in the partner's currency, and credit the provider as its terms require.
+- 3 unit tests for conversion and rounding (22 in total).
+
+### Checks
+- Browser test with a saved set of rates: 11 of 11 checks pass, and axe reports 0 issues at desktop and phone widths. The live rate service couldn't be reached from the build environment, so the first real fetch happens on Vercel.
+
 ## 0.7.1 — Partner trip photos (Dec 2026)
 
 ### Added

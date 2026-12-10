@@ -1,18 +1,17 @@
 'use client';
-import { useEffect, useState } from 'react';
 import { site, type Currency } from '@/config/site';
+import { setCurrency, useFx } from '@/lib/fxClient';
 
-/** Preference only: no prices are shown until partners publish real ones. */
+/** Site-wide display currency: trip prices show an approximate conversion into it. */
 export function CurrencySelect() {
-  const [cur, setCur] = useState<Currency>('USD');
-  useEffect(() => { const v = localStorage.getItem('ead:currency') as Currency | null; if (v && site.currencies.includes(v)) setCur(v); }, []);
+  const { cur } = useFx();
   return (
     <label className="inline-flex items-center gap-3 text-[0.875rem] text-stone-600">
       Currency
       <span className="relative">
         <select
           value={cur}
-          onChange={(e) => { const v = e.target.value as Currency; setCur(v); localStorage.setItem('ead:currency', v); }}
+          onChange={(e) => setCurrency(e.target.value as Currency)}
           className="min-h-11 appearance-none rounded-[10px] border border-forest-900/15 bg-paper py-2 pl-3 pr-9 text-forest-900 outline-none focus-visible:border-forest-900"
         >
           {site.currencies.map((c) => <option key={c} value={c} className="text-charcoal-900">{c}</option>)}
