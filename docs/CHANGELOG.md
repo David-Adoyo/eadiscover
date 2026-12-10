@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.1 — Partner trip photos (Dec 2026)
+
+### Added
+- **Photo uploads for trips** in the partner portal: up to 12 per trip, 3 at a time, resized in the browser first. Each photo is re-encoded on the server (WebP, up to 2400 px), which removes location data and other hidden metadata. Photos under about 1200 px are refused.
+- Partners confirm they own each photo or have permission, and that recognisable people agreed. They can add a description (used as alt text), make a photo the cover, reorder and delete it (the file is removed from storage too).
+- Photo changes on a live trip send it back to our editors, like any other change; editors see thumbnails in the listing review.
+- **Trip pages** use the partner's cover, with up to two more photos beside it on wide screens and a swipeable gallery for the rest. Trip cards on `/experiences` and destination pages use the cover. Without photos, the page uses a labelled illustrative photo of the trip's first destination.
+- Migration `20261210000900` adds `photos` to listings.
+
+### Checks
+- End-to-end trip test now 31 of 31, including EXIF removal, the size limit, cover, delete and re-review.
+- axe: 0 issues on the trip page, `/experiences` and the partner photo manager at desktop and phone widths.
+
 ## 0.7.0 — Partner trips: routes, seasonal and group pricing, trip discovery (Dec 2026)
 
 ### Added

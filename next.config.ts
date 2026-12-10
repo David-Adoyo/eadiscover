@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
     imageSizes: [96, 160, 256, 384],
     qualities: [60, 70, 75],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Partner photos, served from Supabase Storage's public bucket.
+    remotePatterns: supabase ? [{ protocol: 'https', hostname: new URL(supabase).hostname, pathname: '/storage/v1/object/public/public-media/**' }] : [],
   },
   async headers() {
     return [

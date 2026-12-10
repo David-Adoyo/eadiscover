@@ -10,6 +10,7 @@ import { CHECK_LABELS, KINDS, MARKETS, PARTNER_TERMS_VERSION, PRODUCT_TYPES, req
 import type { FormResult } from '@/app/account/actions';
 import { lowestTier, parseRoute, parseTiers, routeDays, routePlaces } from '@/lib/commerce/pricing';
 import { placeKeys } from '@/lib/guides/placeIndex';
+import { asPhotos, MAX_LISTING_PHOTOS, type ListingPhoto } from '@/lib/listingPhotos';
 
 const err = (message: string): FormResult => ({ status: 'error', message });
 const okMsg = (message: string): FormResult => ({ status: 'ok', message });
@@ -201,4 +202,71 @@ export async function completeBooking(fd: FormData): Promise<void> {
   const { markCompleted } = await import('@/lib/commerce/bookings');
   await markCompleted(viewer.id, str(fd, 'id', 40), false);
   revalidatePath('/partner/bookings');
+}
+
+// ── Trip photos ─────────────────────────────────────────────────────────
+async function ownListing(id: string) {
+  const { partner } = await requirePartner();
+  const sb = await supabaseServer();
+  const { data } = await sb.from('listings').select('id, status, photos').eq('id', id).eq('partner_id', partner.id).is('deleted_at', null).maybeSingle();
+  return data ? { sb, l: data as { id: string; status: string; photos: unknown } } : null;
+}
+/** Photo changes on a live trip go back to our editors, like any other change. */
+async function savePhotos(sb: Awaited<ReturnType<typeof supabaseServer>>, l: { id: string; status: string }, photos: ListingPhoto[]) {
+  const relist = l.status === 'published';
+  const { error } = await sb.from('listings').update(relist ? { photos, status: 'in_review' } : { photos }).eq('id', l.id);
+  revalidatePath(`/partner/listings/${l.id}`);
+  return { error, relist };
+}
+
+export async function uploadListingPhotos(_p: FormResult, fd: FormData): Promise<FormResult> {
+  const { viewer } = await requirePartner();
+  if (!(await rateLimit('listing-photos', 30, 3600, viewer.id))) return err('Too many uploads. Please try again in a while.');
+  const own = await ownListing(str(fd, 'listing_id', 40));
+  if (!own) return err('Listing not found.');
+  if (fd.get('rights') !== 'on') return err('Confirm you own these photos or have permission to use them.');
+  const current = asPhotos(own.l.photos);
+  const files = fd.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0);
+  if (!files.length) return err('Choose at least one photo.');
+  if (current.length + files.length > MAX_LISTING_PHOTOS) return err(`A trip can have up to ${MAX_LISTING_PHOTOS} photos. Remove some first.`);
+  const sharp = (await import('sharp')).default;
+  const admin = supabaseAdmin();
+  const added: ListingPhoto[] = [];
+  for (const f of files) {
+    if (f.size > 4.5 * 1024 * 1024) return err('Each photo must be under 4.5 MB.');
+    let out: { data: Buffer; info: { width: number; height: number } };
+    try {
+      // Re-encoding drops EXIF (including GPS) and anything hidden in the file.
+      out = await sharp(Buffer.from(await f.arrayBuffer())).rotate().resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
+    } catch { return err(`“${f.name.slice(0, 60)}” isn’t a photo we can read. Use JPEG, PNG or WebP.`); }
+    if (out.info.width < 800 && out.info.height < 800) return err(`“${f.name.slice(0, 60)}” is too small. Use photos at least 1200 pixels wide.`);
+    const path = `listings/${own.l.id}/${randomUUID()}.webp`;
+    const { error } = await admin.storage.from('public-media').upload(path, out.data, { contentType: 'image/webp', cacheControl: '31536000' });
+    if (error) return err('We couldn’t store a photo. Please try again.');
+    added.push({ path, w: out.info.width, h: out.info.height, alt: '' });
+  }
+  const { error, relist } = await savePhotos(own.sb, own.l, [...current, ...added]);
+  if (error) { await admin.storage.from('public-media').remove(added.map((a) => a.path)); return err('We couldn’t save the photos.'); }
+  await audit(viewer.id, 'photos_added', 'listings', own.l.id, { count: added.length });
+  return okMsg(`${added.length} photo${added.length === 1 ? '' : 's'} added. Add a short description to each${relist ? '. The trip will be live again once our editors approve the change' : ''}.`);
+}
+
+export async function editListingPhoto(fd: FormData): Promise<void> {
+  const own = await ownListing(str(fd, 'listing_id', 40));
+  if (!own) return;
+  const photos = asPhotos(own.l.photos);
+  const i = photos.findIndex((p) => p.path === str(fd, 'path', 200));
+  if (i < 0) return;
+  const op = str(fd, 'op', 10);
+  if (op === 'alt') photos[i] = { ...photos[i]!, alt: str(fd, 'alt', 200) };
+  else if (op === 'cover') photos.unshift(...photos.splice(i, 1));
+  else if (op === 'left' && i > 0) [photos[i - 1], photos[i]] = [photos[i]!, photos[i - 1]!];
+  else if (op === 'right' && i < photos.length - 1) [photos[i + 1], photos[i]] = [photos[i]!, photos[i + 1]!];
+  else if (op === 'delete') {
+    const [gone] = photos.splice(i, 1);
+    const { error } = await savePhotos(own.sb, own.l, photos);
+    if (!error) await supabaseAdmin().storage.from('public-media').remove([gone!.path]);
+    return;
+  } else return;
+  await savePhotos(own.sb, own.l, photos);
 }

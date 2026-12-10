@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Photo } from '@/components/ui/Photo';
+import { photoUrl } from '@/lib/listingPhotos';
 import { money } from '@/lib/commerce/commission';
 import type { Trip } from '@/lib/trips';
 
@@ -9,8 +11,10 @@ export function TripCard({ t, sizes = '(min-width:1024px) 33vw, (min-width:768px
   return (
     <li className="group relative overflow-hidden rounded-[var(--radius-panel)] bg-forest-900">
       <Link href={`/listings/${t.slug}`} className="flex h-full min-h-[22rem] flex-col justify-end">
-        <div className="absolute inset-0"><Photo id={t.image} sizes={sizes} alt="" className="transition-transform duration-[1200ms] group-hover:scale-[1.05]" /></div>
-        {t.imagePlace && <span className="absolute left-3 top-3 rounded-full bg-forest-950/70 px-3 py-1 text-[0.75rem] text-ivory-50">{t.imagePlace}</span>}
+        <div className="absolute inset-0">{t.photo
+          ? <Image src={photoUrl(t.photo.path)} alt="" fill sizes={sizes} quality={70} className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.05]" />
+          : <Photo id={t.image} sizes={sizes} alt="" className="transition-transform duration-[1200ms] group-hover:scale-[1.05]" />}</div>
+        {!t.photo && t.imagePlace && <span className="absolute left-3 top-3 rounded-full bg-forest-950/70 px-3 py-1 text-[0.75rem] text-ivory-50">{t.imagePlace}</span>}
         <span className="relative m-2 rounded-[var(--radius-card)] bg-paper p-4 text-forest-900">
           <span className="block text-[0.8125rem] text-stone-600">{[len, t.partner].filter(Boolean).join(' · ')}</span>
           <span className="mt-0.5 block text-[1.125rem] font-semibold leading-tight tracking-[-0.02em]">{t.title}</span>

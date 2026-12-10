@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import { asPhotos, photoUrl } from '@/lib/listingPhotos';
 import { groupLabel, monthsLabel, type PriceTier, type RouteStop } from '@/lib/commerce/pricing';
 import { placeByKey } from '@/lib/guides/placeIndex';
 import { requireStaff } from '@/lib/auth';
@@ -15,7 +17,7 @@ export const metadata: Metadata = { title: 'Listings · Admin', robots: { index:
 export default async function AdminListings({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
   await requireStaff();
   const sp = await searchParams;
-  const { data } = await supabaseAdmin().from('listings').select('id, slug, title, summary, body, status, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, itinerary, price_tiers, price_excludes, departure_point, updated_at, is_demo, partners!inner(name, status)').is('deleted_at', null).in('status', ['in_review', 'published', 'paused']).order('updated_at', { ascending: false }).limit(200);
+  const { data } = await supabaseAdmin().from('listings').select('id, slug, title, summary, body, status, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, itinerary, price_tiers, price_excludes, photos, departure_point, updated_at, is_demo, partners!inner(name, status)').is('deleted_at', null).in('status', ['in_review', 'published', 'paused']).order('updated_at', { ascending: false }).limit(200);
   const queue = (data ?? []).filter((l) => l.status === 'in_review'), live = (data ?? []).filter((l) => l.status !== 'in_review');
   return (
     <PortalShell eyebrow="Admin" title="Listings" nav={adminNav} active="/admin/listings" intro="Check the facts, the price split and the wording (UK English, no banned clichés) before publishing.">
@@ -27,6 +29,11 @@ export default async function AdminListings({ searchParams }: { searchParams: Pr
             <li key={l.id} className="grid gap-3 py-5">
               <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-[1.125rem] font-semibold text-forest-900">{l.title}</p><p className="text-[0.8125rem] text-stone-600">{p.name} ({p.status}) · {l.booking_mode} · updated {fmtDate(l.updated_at)}</p></div><Pill s={l.status} /></div>
               {l.summary && <p className="text-[0.9375rem]">{l.summary}</p>}
+              {asPhotos(l.photos).length > 0 && (
+                <ul aria-label="Photos" className="flex flex-wrap gap-2">{asPhotos(l.photos).map((ph) => (
+                  <li key={ph.path}><a href={photoUrl(ph.path)} target="_blank" rel="noopener" className="relative block h-20 w-28 overflow-hidden rounded-[8px] bg-sand-200"><Image src={photoUrl(ph.path)} alt={ph.alt || 'Partner photo'} fill sizes="112px" quality={60} className="object-cover" /></a></li>
+                ))}</ul>
+              )}
               {((l.itinerary as RouteStop[])?.length > 0 || (l.price_tiers as PriceTier[])?.length > 0) && (
                 <details><summary className="cursor-pointer text-[0.875rem] font-medium text-forest-900">Route and prices</summary>
                   <ol className="mt-2 grid gap-1 text-[0.9375rem]">{(l.itinerary as RouteStop[]).map((r, i) => <li key={i}>{r.d2 ? `Days ${r.d1}–${r.d2}` : `Day ${r.d1}`}: {placeByKey(r.place)?.name ?? r.name}{r.title ? ` · ${r.title}` : ''}{r.stay ? ` · ${r.stay}` : ''}</li>)}</ol>

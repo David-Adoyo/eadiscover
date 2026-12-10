@@ -15,12 +15,14 @@ import { bookListing, enquireListing } from '../actions';
 import { groupLabel, monthsLabel, type PriceTier, type RouteStop } from '@/lib/commerce/pricing';
 import { placeByKey } from '@/lib/guides/placeIndex';
 import { PriceHint } from '@/components/listing/PriceHint';
+import Image from 'next/image';
+import { asPhotos, photoUrl } from '@/lib/listingPhotos';
 
 const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`);
 
 async function load(slug: string) {
   const sb = await supabaseServer();
-  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, cancellation_policy, capacity, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
+  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
   return data;
 }
 
@@ -40,6 +42,9 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const cat = categories.find((c) => c.slug === l.category_slug) ?? categories[0]!;
   const market = MARKETS.find(([k]) => k === l.market)?.[1];
   const route = (l.itinerary ?? []) as RouteStop[];
+  const photos = asPhotos(l.photos);
+  const cover = photos[0];
+  const side = photos.slice(1, 3);
   const tiers = (l.price_tiers ?? []) as PriceTier[];
   const groups = [...new Map(tiers.map((t) => [`${t.min}-${t.max}`, { min: t.min, max: t.max }])).values()].sort((a, b) => a.min - b.min);
   const seasons = [...new Map(tiers.map((t) => [`${t.label}|${t.months.join(',')}`, { label: t.label, months: t.months }])).values()];
@@ -49,10 +54,59 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   return (
     <div className="pt-[var(--header-h)]">
       <div className="wrap pb-20 pt-6">
-        <div className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-panel)] max-md:aspect-[4/3]">
-          <Photo id={cat.image} sizes="(min-width: 1440px) 1344px, 94vw" priority alt="" />
-          <span className="absolute bottom-3 left-3 rounded-full bg-forest-950/70 px-3 py-1 text-[0.75rem] text-ivory-50">Illustrative photo</span>
+        {/* Cover, with up to two more photos beside it on wide screens; the rest scroll below. */}
+        <div className={`grid gap-3 ${side.length ? 'lg:grid-cols-[2fr_1fr]' : ''}`}>
+          <div className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-panel)] max-md:aspect-[4/3] lg:aspect-auto lg:h-[min(36rem,60svh)]">
+            {cover ? (
+              <Image src={photoUrl(cover.path)} alt={cover.alt || l.title} fill priority sizes={side.length ? '(min-width: 1024px) 64vw, 94vw' : '(min-width: 1440px) 1344px, 94vw'} quality={75} className="object-cover" />
+            ) : (
+              <>
+                <Photo id={placeByKey(route.find((r) => r.place)?.place ?? l.destination_slug)?.image ?? cat.image} sizes="(min-width: 1440px) 1344px, 94vw" priority alt="" />
+                <span className="absolute bottom-3 left-3 rounded-full bg-forest-950/70 px-3 py-1 text-[0.75rem] text-ivory-50">Illustrative photo</span>
+              </>
+            )}
+          </div>
+          {side.length > 0 && (
+            <div className="hidden gap-3 lg:grid" style={{ gridTemplateRows: `repeat(${side.length}, minmax(0, 1fr))` }}>
+              {side.map((ph) => (
+                <a key={ph.path} href={photoUrl(ph.path)} target="_blank" rel="noopener" className="group relative block overflow-hidden rounded-[var(--radius-panel)] bg-sand-200">
+                  <Image src={photoUrl(ph.path)} alt={ph.alt || `Photo from ${l.title}`} fill sizes="32vw" quality={70} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  <span className="sr-only"> (opens full size in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
+        {photos.length > 1 && (
+          <section aria-label={`Photos from ${p.name}`} className="mt-3">
+            {photos.length > 1 + side.length && (
+              <ul className="snap-row gap-3 [grid-auto-columns:minmax(15rem,22rem)]" tabIndex={0} aria-label="Photo gallery (scrolls sideways)">
+                {photos.slice(1).map((ph, i) => (
+                  <li key={ph.path} className={`snap-start ${i < side.length ? 'lg:hidden' : ''}`}>
+                    <a href={photoUrl(ph.path)} target="_blank" rel="noopener" className="relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-sand-200">
+                      <Image src={photoUrl(ph.path)} alt={ph.alt || `Photo from ${l.title}`} fill sizes="22rem" quality={70} className="object-cover transition-transform duration-700 hover:scale-[1.04]" />
+                      <span className="sr-only"> (opens full size in a new tab)</span>
+                    </a>
+                    {ph.alt && <p className="mt-1.5 text-[0.8125rem] text-stone-600">{ph.alt}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {photos.length <= 1 + side.length && (
+              <ul className="snap-row gap-3 [grid-auto-columns:minmax(15rem,22rem)] lg:hidden" tabIndex={0} aria-label="Photo gallery (scrolls sideways)">
+                {side.map((ph) => (
+                  <li key={ph.path} className="snap-start">
+                    <a href={photoUrl(ph.path)} target="_blank" rel="noopener" className="relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-sand-200">
+                      <Image src={photoUrl(ph.path)} alt={ph.alt || `Photo from ${l.title}`} fill sizes="22rem" quality={70} className="object-cover" />
+                      <span className="sr-only"> (opens full size in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-2 text-[0.8125rem] text-stone-600">Photos by {p.name}.</p>
+          </section>
+        )}
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_26rem]">
           <article className="min-w-0">
             <p className="text-[0.9375rem] font-medium text-ochre-700">{cat.name} · {market}{l.duration_label ? ` · ${l.duration_label}` : ''}</p>

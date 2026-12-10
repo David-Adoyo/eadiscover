@@ -2,14 +2,15 @@
 import { useState } from 'react';
 import { fieldCls } from './fields';
 
-const MAX_EDGE = 2000, QUALITY = 0.85, MAX_FILES = 3;
+const MAX_EDGE = 2000, QUALITY = 0.85;
 
 /**
  * Resizes photos in the browser before upload so a submission stays under the
  * hosting platform's request limit (about 4.5 MB). Re-encoding through a canvas
  * also drops EXIF data; the server strips metadata again regardless.
  */
-export function PhotoInput({ id, name }: { id: string; name: string }) {
+export function PhotoInput({ id, name, max = 3, hint }: { id: string; name: string; max?: number; hint?: string }) {
+  const MAX_FILES = max;
   const [note, setNote] = useState('');
   async function shrink(f: File): Promise<File> {
     if (!f.type.startsWith('image/') || f.type === 'image/heic' || f.type === 'image/heif') return f;
@@ -36,7 +37,7 @@ export function PhotoInput({ id, name }: { id: string; name: string }) {
   return (
     <>
       <input id={id} name={name} type="file" multiple required accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={onChange} className={`${fieldCls} py-2.5`} aria-describedby={`${id}-n`} />
-      <p id={`${id}-n`} aria-live="polite" className="mt-1 text-[0.8125rem] text-stone-600">{note || `Up to ${MAX_FILES} photos. We remove location data and other hidden details from every photo.`}</p>
+      <p id={`${id}-n`} aria-live="polite" className="mt-1 text-[0.8125rem] text-stone-600">{note || hint || `Up to ${MAX_FILES} photos. We remove location data and other hidden details from every photo.`}</p>
     </>
   );
 }
