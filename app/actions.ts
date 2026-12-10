@@ -1,4 +1,5 @@
 'use server';
+import { rateLimit } from '@/lib/guard';
 import { storeSubmission, type Submission } from '@/lib/store';
 
 export type FormState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name', string>>; values?: { email?: string; name?: string } };
@@ -14,6 +15,7 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
   const consent = fd.get('consent') === 'on';
   const consentText = String(fd.get('consent_text') ?? '').slice(0, 300) || 'Email me about this.';
   if (fd.get('company')) return { status: 'ok', message: 'Thank you.' }; // honeypot
+  if (!(await rateLimit('form', 20, 3600))) return { status: 'error', message: 'Too many messages from this connection. Please try again later.' };
 
   const fieldErrors: FormState['fieldErrors'] = {};
   if (!EMAIL.test(email)) fieldErrors.email = 'Enter an email address like name@example.com';
@@ -35,6 +37,7 @@ const one = (fd: FormData, k: string, max = 80) => String(fd.get(k) ?? '').trim(
 /** Trip request from /plan. Stored as an enquiry with the trip details as a readable message. */
 export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanState> {
   if (fd.get('company')) return { status: 'ok', message: 'Thank you.' };
+  if (!(await rateLimit('plan', 10, 3600))) return { status: 'error', message: 'Too many requests from this connection. Please try again later.' };
   const where = fd.getAll('where').map(String).filter((w) => MARKETS.includes(w));
   const interests = fd.getAll('interest').map((s) => String(s).slice(0, 40)).slice(0, 12);
   const email = one(fd, 'email', 200);

@@ -31,7 +31,7 @@ export default async function AdminCommission({ searchParams }: { searchParams: 
   const live = raw.filter((r) => r.effective_from <= today() && (!r.effective_to || today() < r.effective_to));
   return (
     <PortalShell eyebrow="Admin" title="Commission" nav={adminNav} active="/admin/commission" intro={<span className="flex flex-wrap items-center gap-3">Rates are versioned: a change adds a new rule with a start date and never alters past bookings. <TestBadge /></span>}>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-2">
         <Panel title="Settings" id="set">
           <ActionForm action={updateSettings} submit={isAdmin ? 'Save settings' : 'Admins only'}>
             <div className="grid gap-4 sm:grid-cols-2">

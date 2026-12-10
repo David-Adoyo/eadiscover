@@ -21,10 +21,10 @@ export async function shareMoment(_p: FormResult, fd: FormData): Promise<FormRes
   const display_name = str(fd, 'display_name', 60), place = str(fd, 'place', 120), description = str(fd, 'description', 1200), market = str(fd, 'market', 20);
   if (!display_name || place.length < 2) return { status: 'error', message: 'Add the name to show and where this was.' };
   if (fd.get('consent_publish') !== 'on' || fd.get('consent_people') !== 'on') return { status: 'error', message: 'Please confirm both consents to share.' };
-  const files = fd.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 4);
+  const files = fd.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 3);
   if (!files.length) return { status: 'error', message: 'Add at least one photo.' };
   for (const f of files) {
-    if (f.size > 15 * 1024 * 1024) return { status: 'error', message: 'Each photo must be 15 MB or smaller.' };
+    if (f.size > 4.5 * 1024 * 1024) return { status: 'error', message: 'Each photo must be under 4.5 MB.' };
     if (!['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'].includes(f.type)) return { status: 'error', message: 'Photos must be JPEG, PNG, WebP or HEIC.' };
   }
   const month = Number(str(fd, 'trip_month', 2)) || null, year = Number(str(fd, 'trip_year', 4)) || null;

@@ -39,7 +39,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
       {sp.new && <p role="status" className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900">{b.status === 'requested' ? 'Request sent.' : 'Places held for 30 minutes.'} {NOTE[b.status]}</p>}
       {sp.paid === '1' && b.status === 'confirmed' && <p role="status" className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900">Payment received. Your booking is confirmed.</p>}
       {(sp.paid === '0' || sp.payerr) && <p role="alert" className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900">The payment didn’t go through. Nothing was charged; you can try again.</p>}
-      <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_24rem]">
         <Panel title="Trip" id="trip">
           <dl className="grid gap-3 text-[0.9375rem] sm:grid-cols-2">
             {[['Status', NOTE[b.status] ?? b.status], ['Date', b.start_date ? fmtDate(b.start_date) : 'To confirm with the partner'], ['Travellers', String(b.travellers)], ['Lead traveller', b.traveller_name], ['Booked', fmtDate(b.created_at)], ...(b.hold_expires_at && ['requested', 'awaiting_payment'].includes(b.status) ? [['Hold ends', new Date(b.hold_expires_at).toLocaleString('en-GB', { timeZone: 'Africa/Nairobi', dateStyle: 'medium', timeStyle: 'short' }) + ' EAT']] : [])].map(([k, val]) => (

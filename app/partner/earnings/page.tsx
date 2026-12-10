@@ -52,7 +52,7 @@ export default async function Earnings() {
       <Panel title="Commission ledger" id="lg">
         {ledger?.length ? <Table caption="Commission ledger" head={['Date', 'Entry', 'Booking', 'Amount']} rows={ledger.map((e) => [fmtDate(e.created_at), <span key="k" className="capitalize">{e.kind}{e.note ? <span className="block text-[0.8125rem] normal-case text-stone-600">{e.note}</span> : null}</span>, (e.bookings as unknown as { reference: string } | null)?.reference ?? '—', <span key="a" className="tabular-nums">{money(e.amount_minor, e.currency)}</span>])} /> : <Empty>No entries yet.</Empty>}
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-2">
         <Panel title="Report a booking made off the platform" id="op">
           <p className="mb-4 text-[0.9375rem] text-charcoal-900">If a traveller who found you here books with you directly, report it{settings.offplatform_reporting_days ? ` within ${settings.offplatform_reporting_days} days` : ''}. We’ll invoice the usual commission on your own services only.</p>
           <ActionForm action={reportOffPlatform} submit="Report" resetOnOk>

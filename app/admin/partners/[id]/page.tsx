@@ -26,7 +26,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ id: s
   return (
     <PortalShell eyebrow="Admin · Partner" title={p.name} nav={adminNav} active="/admin/partners"
       intro={<span className="flex flex-wrap items-center gap-3"><Pill s={p.status} />{KINDS.find(([k]) => k === p.kind)?.[1]} · {MARKETS.find(([k]) => k === p.market)?.[1]}{p.founding_partner_until ? ` · founding until ${p.founding_partner_until}` : ''}</span>}>
-      <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_24rem]">
         <Panel title="Checks" id="ck">
           <ul className="divide-y divide-forest-900/10">{(checks ?? []).sort(byCheck).map((c) => (
             <li key={c.id} className="grid gap-3 py-4">
@@ -45,7 +45,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ id: s
               </form>
             </li>))}</ul>
         </Panel>
-        <div className="grid content-start gap-4">
+        <div className="grid min-w-0 content-start gap-4">
           <Panel title="Decision" id="dc"><PartnerStatusForm id={p.id} current={p.status} founding={!!p.founding_partner_until} /></Panel>
           <Panel title="Details" id="dt">
             <dl className="grid gap-3 text-[0.9375rem]">

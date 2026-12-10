@@ -13,7 +13,7 @@ export const site = {
   description:
     'Discover Kenya, Tanzania, Zanzibar, Uganda and Rwanda with verified local experts. Safaris, mountains, coast and culture, planned around you.',
   domain: '{{DOMAIN}}',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000'),
   locale: 'en-GB',
   timeZone: 'Africa/Nairobi', // EAT, UTC+3, no daylight saving
   heroCity: 'Nairobi',

@@ -57,7 +57,7 @@ export async function uploadEvidence(_p: FormResult, fd: FormData): Promise<Form
   const file = fd.get('file');
   if (!CHECK_LABELS[check]) return err('Unknown check.');
   if (!(file instanceof File) || file.size === 0) return err('Choose a file to upload.');
-  if (file.size > 15 * 1024 * 1024) return err('Files must be 15 MB or smaller.');
+  if (file.size > 4 * 1024 * 1024) return err('Files must be 4 MB or smaller. Scan at a lower resolution or upload each page separately.');
   const ext = EVIDENCE_TYPES[file.type];
   if (!ext) return err('Upload a PDF, JPEG, PNG or WebP file.');
   if (!(await rateLimit('evidence', 30, 3600, viewer.id))) return err('Too many uploads. Please try again later.');

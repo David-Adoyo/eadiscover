@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { supabaseServer } from '@/lib/supabase/server';
 import { safeNext } from '@/lib/auth';
+import { rateLimit } from '@/lib/guard';
 
 export type SignInState = { status: 'idle' | 'sent' | 'error'; message?: string; email?: string };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -12,6 +13,7 @@ export async function sendSignInLink(_prev: SignInState, fd: FormData): Promise<
   const next = safeNext(fd.get('next'));
   if (!EMAIL.test(email)) return { status: 'error', message: 'Enter an email address like name@example.com', email };
   if (fd.get('company')) return { status: 'sent', email };
+  if (!(await rateLimit('signin-ip', 10, 3600)) || !(await rateLimit('signin-email', 3, 900, email))) return { status: 'error', email, message: 'Too many sign-in emails have been requested. Please try again a little later.' };
   const h = await headers();
   const origin = `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('x-forwarded-host') ?? h.get('host')}`;
   const sb = await supabaseServer();

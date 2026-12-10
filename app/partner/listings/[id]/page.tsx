@@ -42,9 +42,9 @@ export default async function EditListing({ params, searchParams }: { params: Pr
           <form key={to} action={setListingStatus}><input type="hidden" name="id" value={l.id} /><input type="hidden" name="to" value={to} /><Button type="submit" variant={to === 'in_review' ? 'primary' : 'sand'}>{label}</Button></form>
         ))}
       </div>
-      <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_24rem]">
         <Panel title="Details" id="det"><ListingForm l={l} defaultMarket={partner.market} /></Panel>
-        <div className="grid content-start gap-4">
+        <div className="grid min-w-0 content-start gap-4">
           <Panel title="Per person, you receive" id="split">
             {q ? (
               <dl className="divide-y divide-forest-900/10 text-[0.9375rem]">
@@ -56,7 +56,7 @@ export default async function EditListing({ params, searchParams }: { params: Pr
           </Panel>
           <Panel title="Dates" id="dates">
             {dates?.length ? (
-              <Table caption="Open dates" head={['Starts', 'Seats', '']} rows={dates.map((d) => [fmtDate(d.start_date), String(d.seats),
+              <Table minWidth={0} caption="Open dates" head={['Starts', 'Seats', '']} rows={dates.map((d) => [fmtDate(d.start_date), String(d.seats),
                 <form key="x" action={removeAvailability}><input type="hidden" name="id" value={d.id} /><input type="hidden" name="listing_id" value={l.id} /><button className="min-h-11 text-[0.875rem] font-medium text-error underline-offset-4 hover:underline">Remove</button></form>])} />
             ) : <Empty>No dates yet.</Empty>}
             <div className="mt-5">

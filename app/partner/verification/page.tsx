@@ -37,11 +37,11 @@ export default async function Verification({ searchParams }: { searchParams: Pro
           ))}
         </ul>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-2">
         <Panel title="Upload a document" id="up">
           <ActionForm action={uploadEvidence} submit="Upload" resetOnOk>
             <div><label htmlFor="ct" className={labelCls}>Which check</label><select id="ct" name="check_type" className={fieldCls}>{list.filter((c) => c.status !== 'passed').map((c) => <option key={c.id} value={c.check_type}>{CHECK_LABELS[c.check_type]}</option>)}</select></div>
-            <div><label htmlFor="ef" className={labelCls}>File (PDF or image, up to 15 MB)</label><input id="ef" name="file" type="file" required accept="application/pdf,image/jpeg,image/png,image/webp" className={`${fieldCls} py-2.5`} /></div>
+            <div><label htmlFor="ef" className={labelCls}>File (PDF or image, up to 4 MB)</label><input id="ef" name="file" type="file" required accept="application/pdf,image/jpeg,image/png,image/webp" className={`${fieldCls} py-2.5`} /></div>
           </ActionForm>
         </Panel>
         <Panel title="Send for review" id="send">

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.0 — Stages 4–6: accounts, partners, admin, Moments, bookings, test payments, launch readiness (Dec 2026)
+
+### Added
+- Supabase Auth email sign-in, traveller account, synced saves.
+- Partner application, verification evidence, partner portal (listings, availability, bookings, earnings, CSV statement, off-platform reporting).
+- Admin portal: verification, listing review, bookings and refunds, inbox, Moments moderation, commission rules and settings, roles, audit log.
+- Moments with eligibility checks, EXIF stripping and moderation.
+- Bookings with seat holds, a sandbox payment provider with signed webhooks, refunds, and the commission engine with unit tests (`pnpm test`).
+- `docs/payments-comparison.md`, `docs/LAUNCH-CHECKLIST.md`, `docs/email-templates/magic-link.html`.
+
+### Security
+- Fixed guard triggers that treated every caller as privileged (they now check the request's role).
+- Security headers, no-index and no-store on private pages, rate limits, `robots.txt` updated.
+
+### Fixed
+- Portal tables are keyboard-scrollable on phones and no longer push the page sideways.
+- `/partners` is no longer marked no-index.
+
 ## 0.5.0 — Stage 3: all country guides, 26 destination pages, seasons and trip planning (Dec 2026)
 
 ### Added

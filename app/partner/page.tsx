@@ -39,7 +39,7 @@ export default async function PartnerHome({ searchParams }: { searchParams: Prom
           <Link key={t} href={h!} className="press block rounded-[var(--radius-panel)] bg-sand-100 p-6 hover:bg-sand-200"><p className="text-[0.8125rem] font-semibold text-stone-600">{t}</p><p className="mt-2 text-[1.0625rem] font-medium text-forest-900">{b}</p></Link>
         ))}
       </div>
-      <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_24rem]">
         <Panel title="Your public profile" id="pp">
           <ActionForm action={updatePartnerProfile} submit="Save profile">
             <div className="grid gap-4 sm:grid-cols-2">

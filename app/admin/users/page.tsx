@@ -17,7 +17,7 @@ export default async function Users() {
   const email = new Map(list?.users.map((u) => [u.id, u.email]) ?? []);
   return (
     <PortalShell eyebrow="Admin" title="Users" nav={adminNav} active="/admin/users" intro={`${list?.users.length ?? 0} accounts. Editors can moderate; only admins can change rates, settings and roles.`}>
-      <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_24rem]">
         <Panel title="Staff and partners" id="st"><Table caption="Staff and partner accounts" head={['Email', 'Name', 'Role', 'Joined']} rows={(staff ?? []).map((p) => [email.get(p.id) ?? '—', p.display_name ?? '—', p.role, fmtDate(p.created_at)])} /></Panel>
         <Panel title="Change a role" id="cr">
           <ActionForm action={setRole} submit="Update role">

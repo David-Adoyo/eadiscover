@@ -1,0 +1,29 @@
+# Launch checklist
+
+Everything below needs the owner. Code-side launch work (Stage 6) is done; see `STATUS.md`.
+
+## Must do before going public
+- [ ] **Rotate the Supabase JWT secret** (Project Settings > API > JWT Keys). It appeared once in a tool log during the build. It was never committed or shared, but rotating is the safe step. Then copy the new publishable and secret keys into Vercel's environment variables and redeploy.
+- [ ] **Email sending:** Supabase's built-in email is limited to a few messages an hour. Set up custom SMTP (for example Resend) under Authentication > Emails > SMTP, using a sending domain you own.
+- [ ] **Branded sign-in email:** paste `docs/email-templates/magic-link.html` into Authentication > Email Templates > Magic Link (and Confirm signup). Set Site URL to the real domain and add it to the redirect allow list.
+- [ ] **First admin:** sign in once on the live site, then in Supabase SQL editor run
+      `update profiles set role = 'admin' where id = (select id from auth.users where email = '<your email>');`
+- [ ] **Domain:** add `{{DOMAIN}}` in Vercel, then set `NEXT_PUBLIC_SITE_URL`. Turn off Vercel Authentication only when ready to go public.
+- [ ] **Fill the placeholders** listed in `STATUS.md` (company name, contact email, WhatsApp, social handles, terms URLs, Moments rules).
+- [ ] **Partner terms and traveller terms:** have a lawyer write them. The site currently shows `draft-2026-12` as the terms version.
+- [ ] **Commission tax treatment** (`{{COMMISSION_TAX_RULES}}`): VAT/withholding on commission differs per country. Get accounting advice before the first invoice.
+
+## Payments (before taking real money)
+- [ ] Choose a provider from `docs/payments-comparison.md` and open a merchant account (KYC takes weeks).
+- [ ] Build the live adapter behind the existing `PaymentProvider` interface (`lib/payments/index.ts`), add its webhook secret to Vercel, and set `payments_live = true` in `platform_settings`.
+- [ ] Test one real low-value payment and one refund end to end.
+
+## Content
+- [ ] Local experts read the country guides, destination pages and seasons.
+- [ ] Confirm gorilla permit prices with UWA and RDB directly.
+- [ ] Re-check entry, health and safety rules (checked 10 Dec 2026).
+- [ ] Verify and publish the first real partners. Sample listings are labelled and cannot be booked.
+
+## Monitoring
+- [ ] Turn on Vercel Analytics / Speed Insights, and an error tracker (for example Sentry) with alerts.
+- [ ] Turn on Supabase Point-in-Time Recovery or daily backups (Pro plan).

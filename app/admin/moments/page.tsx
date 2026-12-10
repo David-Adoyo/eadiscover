@@ -48,7 +48,7 @@ export default async function AdminMoments() {
             </form>
           </li>))}</ul> : <Empty>No moments yet. They appear here once travellers share them.</Empty>}
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-2">
         <Panel title="Invite a traveller" id="inv"><InviteForm /></Panel>
         <Panel title="Invitations" id="il">
           {invites?.length ? <Table caption="Invitations" head={['Created', 'For', 'State', '']} rows={invites.map((i) => {

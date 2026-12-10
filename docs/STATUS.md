@@ -1,4 +1,27 @@
-# Status — Stage 3 started: Kenya guide ready for review
+# Status — all six stages built; launch needs the owner
+
+## Stages 4–6 (v0.6.0, 10 Dec 2026)
+
+**Stage 4 — accounts and partners**
+- Email sign-in links (Supabase Auth), traveller account (`/account`): profile, saved places synced across devices, bookings, trip requests, help cases.
+- Partner programme: `/partners` landing, `/partners/apply`, and a partner portal (`/partner`) with verification evidence uploads (private storage), listings (sent for review before they go live), availability, bookings and earnings with a CSV statement.
+- Admin (`/admin`): partner verification checks, listing review, bookings, enquiry inbox, Moments moderation, commission rules and settings, users and roles, audit log. Staff-only, every action audited.
+- Moments (`/moments`): only travellers with a completed booking or a staff invitation can share. Photos are re-encoded with location data removed, kept private until approved, and only approved Moments show. The page is honestly empty today.
+
+**Stage 5 — bookings and payments**
+- Instant bookings hold seats for 30 minutes; request bookings hold for 48 hours until the partner decides.
+- The commission engine (`lib/commerce/commission.ts`) follows Section 10.1: launch/target rates, founding-partner rate for 12 months, overrides, pass-through items excluded, rate locked at booking, full and partial refunds reverse commission proportionally. 9 unit tests.
+- **Payments are test mode only.** A sandbox provider with signed webhooks stands in until a real provider is chosen; every screen says "Test mode — no money moves". The comparison is in `docs/payments-comparison.md`.
+- Bookings only work for verified partners' published listings. Sample listings cannot be booked.
+
+**Stage 6 — launch readiness**
+- Security headers (CSP, HSTS, frame blocking), private/no-index on account, partner, admin and payment pages, rate limits on sign-in and forms, database guard triggers so users can't change their own role, verification or commission.
+- Row-level security on every table; Supabase's security advisor reports no issues.
+- End-to-end test of the whole flow (apply → verify → publish → book → pay → refund → statement → Moment) passed 26 of 26 checks, including attempts to self-verify, self-promote and write bookings directly.
+- axe: 0 issues on every public, traveller, partner and admin page at desktop and phone widths.
+- Lighthouse (local production build): desktop 99–100 everywhere; phone 92–97 on guides, partners and listings, 87–94 on the homepage (varies between runs; largest image 2.5–4.0 s on a throttled phone). Accessibility, best practices and SEO 100.
+- JavaScript 168–174 KB, at or slightly over the 170 KB budget; most of it is the Next.js/React framework.
+- What the owner must do before launch is in `docs/LAUNCH-CHECKLIST.md`.
 
 ## Stage 3 progress (v0.5.0, 10 Dec 2026)
 
@@ -188,12 +211,13 @@ How the UI handles them meanwhile:
 - The responsible-travel section says commitments are coming.
 
 ## Known limitations
-- **Forms:** submissions are stored in `./data/*.ndjson`. Hosts without a writable disk (for example Vercel) will show an honest error until Supabase is connected in Stage 4. No newsletter is sent until `{{NEWSLETTER_PROVIDER}}` is chosen.
+- **Forms:** all forms save to Supabase. No newsletter is sent until `{{NEWSLETTER_PROVIDER}}` is chosen.
 - **Seasons sources:** these are reputable operator and guide pages, not official park authorities. They need an editorial review before launch.
-- **No live deployment yet.** Vercel access is available but was not used without approval.
+- **Deployment:** private on Vercel (Vercel Authentication on).
 - **View Transitions** (card → hero morph) are deferred to Stage 3, when detail pages exist.
 - **Journey map:** labels touch the route line in places at 1440 px. Minor, and it will be refined with the Stage 3 composer map.
-- **Header icons:** the Account icon links to an honest "coming soon" page; sign-in arrives in Stage 4.
+- **Payments:** test mode only until a provider is chosen and contracted.
+- **Still "opening soon":** experiences, journeys, stories, local experts, about, trust and FAQ pages. They need real partners, stories or owner details.
 
 ## Proposed Stage 3 plan
 1. Prove the **Kenya** country hub and the **Maasai Mara** destination page to full quality: editorial long-form, seasons, sample listings, a map in the brand style, and moments strips (hidden until real). Get approval, then roll out to Tanzania, Zanzibar, Uganda and Rwanda.

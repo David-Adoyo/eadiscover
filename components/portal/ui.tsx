@@ -22,7 +22,7 @@ export function PortalShell({ eyebrow, title, intro, nav, active, children, acti
             ))}
           </nav>
         )}
-        <div className="mt-8 grid gap-4">{children}</div>
+        <div className="mt-8 grid min-w-0 gap-4 [&>*]:min-w-0">{children}</div>
       </div>
     </div>
   );
@@ -30,7 +30,7 @@ export function PortalShell({ eyebrow, title, intro, nav, active, children, acti
 
 export function Panel({ title, id, children, aside, className = '' }: { title?: ReactNode; id?: string; children: ReactNode; aside?: ReactNode; className?: string }) {
   return (
-    <section aria-labelledby={title && id ? id : undefined} className={`rounded-[var(--radius-panel)] bg-sand-100 p-6 md:p-8 ${className}`}>
+    <section aria-labelledby={title && id ? id : undefined} className={`min-w-0 rounded-[var(--radius-panel)] bg-sand-100 p-6 md:p-8 ${className}`}>
       {title && (
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
           <h2 id={id} className="text-[1.375rem] font-semibold tracking-[-0.02em] text-forest-900">{title}</h2>
@@ -52,12 +52,12 @@ export const Pill = ({ s }: { s: string }) => (
 
 export const Empty = ({ children }: { children: ReactNode }) => <p className="text-charcoal-900">{children}</p>;
 
-export function Table({ head, rows, caption }: { head: string[]; rows: ReactNode[][]; caption: string }) {
+export function Table({ head, rows, caption, minWidth = 560 }: { head: string[]; rows: ReactNode[][]; caption: string; minWidth?: number }) {
   return (
-    <div className="-mx-2 overflow-x-auto">
-      <table className="w-full min-w-[560px] border-collapse text-left text-[0.9375rem]">
+    <div className="relative -mx-2 overflow-x-auto" tabIndex={0} role="region" aria-label={`${caption} (scrolls sideways)`}>
+      <table style={{ minWidth }} className="w-full border-collapse text-left text-[0.9375rem]">
         <caption className="sr-only">{caption}</caption>
-        <thead><tr>{head.map((h) => <th key={h} scope="col" className="px-2 pb-3 text-[0.8125rem] font-semibold text-stone-600">{h}</th>)}</tr></thead>
+        <thead><tr>{head.map((h, i) => <th key={h || i} scope="col" className="px-2 pb-3 text-[0.8125rem] font-semibold text-stone-600">{h || <span className="sr-only">Actions</span>}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-forest-900/10 align-top">{r.map((c, j) => <td key={j} className="px-2 py-3 text-charcoal-900">{c}</td>)}</tr>)}</tbody>
       </table>
     </div>

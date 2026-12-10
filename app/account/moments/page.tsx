@@ -8,6 +8,7 @@ import { ActionForm } from '@/components/account/ActionForm';
 import { fieldCls, labelCls } from '@/components/account/fields';
 import { Button } from '@/components/ui/Button';
 import { MARKETS } from '@/lib/partner';
+import { PhotoInput } from '@/components/account/PhotoInput';
 import { shareMoment, withdrawMoment } from './actions';
 
 export const metadata: Metadata = { title: 'My moments', robots: { index: false } };
@@ -24,7 +25,7 @@ export default async function MyMoments({ searchParams }: { searchParams: Promis
     <PortalShell eyebrow="Your account" title={<>My <em className="text-ochre-700">moments</em></>} intro="Share a photo and a few words from a trip you took with us. Our editors check every moment before it’s published, and you can withdraw it at any time.">
       {sp.sent && <p role="status" className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900">Thank you. Your moment is with our editors.</p>}
       {sp.invite && <p role={sp.invite === 'ok' ? 'status' : 'alert'} className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900">{INVITE[sp.invite]}</p>}
-      <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+      <div className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_24rem]">
         <Panel title="Share a moment" id="share">
           {options.length ? (
             <ActionForm action={shareMoment} submit="Send to our editors">
@@ -39,8 +40,7 @@ export default async function MyMoments({ searchParams }: { searchParams: Promis
                 </div>
               </div>
               <div><label htmlFor="mds" className={labelCls}>A few words</label><textarea id="mds" name="description" rows={4} maxLength={1200} className={`${fieldCls} py-3`} /></div>
-              <div><label htmlFor="mph" className={labelCls}>Photos (up to 4)</label><input id="mph" name="photos" type="file" multiple required accept="image/jpeg,image/png,image/webp,image/heic,image/heif" className={`${fieldCls} py-2.5`} />
-                <p className="mt-1 text-[0.8125rem] text-stone-600">We remove location data and other hidden details from every photo.</p></div>
+              <div><label htmlFor="mph" className={labelCls}>Photos</label><PhotoInput id="mph" name="photos" /></div>
               <fieldset className="grid gap-2"><legend className="sr-only">Consent</legend>
                 <label className="flex min-h-11 items-start gap-3 text-[0.875rem]"><input type="checkbox" name="consent_publish" required className="mt-0.5 h-5 w-5 accent-forest-900" />I took these photos (or have the photographer’s permission) and agree that East Africa Discover may publish this moment on its website.</label>
                 <label className="flex min-h-11 items-start gap-3 text-[0.875rem]"><input type="checkbox" name="consent_people" required className="mt-0.5 h-5 w-5 accent-forest-900" />Anyone who can be recognised has agreed to appear, including parents or guardians for children.</label>
