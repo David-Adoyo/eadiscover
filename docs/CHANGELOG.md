@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0 — Stage 3 begins: the Kenya country guide (Dec 2026)
+
+### Added
+- **`/destinations/kenya`**, the first full country guide, replacing its "opening soon" page. Indexable and in the sitemap.
+  - Hero: "*Kenya,* wide open" over an inset Maasai Mara dawn photograph, with a facts card (capital, languages, currency, time, main airport).
+  - Sticky in-page contents (Places · When to go · Before you go · Questions) that highlights the section in view.
+  - **Nine places**, grouped into the southern savannah, highlands and the north, and the Swahili coast. Each has its own photograph, original copy and a numbered pin on **our own map of Kenya** (outline from Natural Earth, public domain). Pointing at or focusing a card lights its pin (CSS only).
+  - **When to go**: a 12-month strip (dry season, long rains, short rains, likely Mara crossings) that opens on the current month in East Africa; arrow keys move between months. Sourced to the Kenya Meteorological Department and serengeti.com, with a "seasons vary" note.
+  - **Before you go**: eTA, the new Kenyan government travel health insurance (required since 5 October 2026), vaccines and malaria, health updates, and where the UK advises against travel. Each links to the official page and shows the date checked (10 December 2026).
+  - Responsible travel (Mara conservancies), a coast interlude (Lamu Old Town, UNESCO 2001), one clearly labelled sample listing, seven genuine questions, a closing "Plan Kenya" panel, and a list of every source.
+  - Structured data: BreadcrumbList, TouristDestination (with nine attractions) and FAQPage.
+- **Ten Kenya photographs** (Unsplash Licence, each confirmed free, not Unsplash+): Mara dawn and lioness, Amboseli, Tsavo, Nairobi National Park, Lewa with Mount Kenya, Samburu, Lake Naivasha, Diani, Lamu dhow and Lamu Town. Recorded in `docs/asset-register.csv`.
+- Kenya now lists nine places (adds Tsavo, Laikipia and Mount Kenya, Lake Naivasha and Nairobi); each place's "guide coming" page uses its own photograph.
+
+### Checks
+- axe: 0 violations on 11 pages at 1440 and 390 wide, plus the Talk drawer.
+- Lighthouse on `/destinations/kenya`: mobile 88 (cold run), 97, 98; desktop 100. Accessibility, best practices and SEO 100. LCP 1.6 s mobile, 0.4 s desktop; CLS 0–0.002. JavaScript 160–168 KB.
+
 ## 0.3.0 — Redesign after the Pebble reference (Dec 2026)
 
 Owner direction: "redo the stages done strictly adhering to the design and layout of pebblelife.com… only 4 scrollable pages on the homepage… grab attention in a clickable instance." Layout and interaction patterns were adapted; no Pebble text, imagery, logo or code was used.

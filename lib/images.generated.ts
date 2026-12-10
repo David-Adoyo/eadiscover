@@ -136,6 +136,111 @@ export const img = {
       "height": 1373
     }
   },
+  "keMaraDawn": {
+    "src": "/images/destinations/kenya/maasai-mara-acacia-dawn.jpg",
+    "width": 1800,
+    "height": 1197,
+    "alt": "A lone acacia stands in silhouette against an orange dawn over the Maasai Mara",
+    "credit": "Catherine Merlin",
+    "ref": "https://unsplash.com/photos/Q4QXdCCbVzI",
+    "location": "Maasai Mara National Reserve, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIF/8QAHhAAAgAGAwAAAAAAAAAAAAAAAAIBAwQSEzFRUqH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDDeqktC1csF4tXZGen6zfACYa//9k=",
+    "portrait": {
+      "src": "/images/destinations/kenya/maasai-mara-acacia-dawn-portrait.jpg",
+      "width": 1146,
+      "height": 1591
+    }
+  },
+  "keMaraLion": {
+    "src": "/images/destinations/kenya/maasai-mara-lioness-grass.jpg",
+    "width": 1055,
+    "height": 1585,
+    "alt": "A lioness stands alert in tall golden grass in the Maasai Mara",
+    "credit": "Simone Dinoia",
+    "ref": "https://unsplash.com/photos/x_JNkx_SY9Y",
+    "location": "Masai Mara National Reserve, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAPAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAD/8QAHxAAAQMDBQAAAAAAAAAAAAAAAQACAxESYRQhMnGh/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//EABcRAAMBAAAAAAAAAAAAAAAAAAABEgL/2gAMAwEAAhEDEQA/AEMkLm7xkHJVfj1A1F8QaakXBw7CzM7q8ihvQsI//9k="
+  },
+  "keSamburu": {
+    "src": "/images/destinations/kenya/samburu-giraffe-misty-sunrise.jpg",
+    "width": 1800,
+    "height": 1208,
+    "alt": "A young giraffe stands in a misty clearing just after sunrise in Samburu",
+    "credit": "Terry Granger",
+    "ref": "https://unsplash.com/photos/icZkvTek6Dg",
+    "location": "Samburu, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAGxABAAICAwAAAAAAAAAAAAAAAQADAhESIXH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAFREBAQAAAAAAAAAAAAAAAAAAAQD/2gAMAwEAAhEDEQA/AMPGipoOInrJGrDb2xEAWVC//9k="
+  },
+  "keLamuDhow": {
+    "src": "/images/destinations/kenya/lamu-dhow-sailing.jpg",
+    "width": 1800,
+    "height": 1149,
+    "alt": "A traditional dhow sails across the channel off Lamu, its single lateen sail filled with wind",
+    "credit": "Stanislav Lvovsky",
+    "ref": "https://unsplash.com/photos/88_hfUbp4g0",
+    "location": "Lamu, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAeEAABAwQDAAAAAAAAAAAAAAAAAQIDBREVISJSkf/EABUBAQEAAAAAAAAAAAAAAAAAAAME/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAEREgL/2gAMAwEAAhEDEQA/AKpWZLt4NTZXKTdWeAD5VZJvqI//2Q=="
+  },
+  "keLamuTown": {
+    "src": "/images/destinations/kenya/lamu-town-waterfront.jpg",
+    "width": 1800,
+    "height": 1136,
+    "alt": "Whitewashed and ochre houses line the Lamu Town waterfront above moored boats",
+    "credit": "Stanislav Lvovsky",
+    "ref": "https://unsplash.com/photos/I2JrrXqxsu0",
+    "location": "Lamu Island, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHxAAAQMDBQAAAAAAAAAAAAAAAgABAwQRIRNRU5Hh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQEAAwAAAAAAAAAAAAAAAAABAAJR/9oADAMBAAIRAxEAPwCc9YZUpAYg7PnA2u+6w60XG3XqInRdk7Bk/9k="
+  },
+  "keDiani": {
+    "src": "/images/destinations/kenya/diani-palms-white-sand.jpg",
+    "width": 1800,
+    "height": 1199,
+    "alt": "Tall coconut palms shade white sand and a beach daybed at Diani",
+    "credit": "Timothy K",
+    "ref": "https://unsplash.com/photos/c_g1U0XKiFg",
+    "location": "Diani Beach, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAHBAAAgIDAQEAAAAAAAAAAAAAAQIAAwQFMREi/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABcRAQEBAQAAAAAAAAAAAAAAAAEAESH/2gAMAwEAAhEDEQA/AK3U5+QzPSRSCOB+mZzaPYMxZkUkn0/YiIkxgPL/2Q=="
+  },
+  "keLewa": {
+    "src": "/images/destinations/kenya/lewa-oryx-mount-kenya.jpg",
+    "width": 1800,
+    "height": 1183,
+    "alt": "A herd of Beisa oryx crosses dry grassland at Lewa with the peaks of Mount Kenya on the horizon",
+    "credit": "David Clode",
+    "ref": "https://unsplash.com/photos/neMPqxWWO0w",
+    "location": "Lewa Conservancy, with Mount Kenya, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAgEEAwAAAAAAAAAAAAAAAAECBAUk8BGBkf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAITUf/aAAwDAQACEQMRAD8A1wncHBZO+EXOu5eSt6AIVfRyTD//2Q=="
+  },
+  "keNaivasha": {
+    "src": "/images/destinations/kenya/lake-naivasha-pelicans.jpg",
+    "width": 1800,
+    "height": 1200,
+    "alt": "Three great white pelicans swim on Lake Naivasha in front of drowned acacia trunks",
+    "credit": "Dmitrii Zhodzishskii",
+    "ref": "https://unsplash.com/photos/31krZXEDjsA",
+    "location": "Lake Naivasha, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAgIBBQAAAAAAAAAAAAAAAAEDBJICERIiMf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8Auq+jiu0ubM7rRb+yZMAab//Z"
+  },
+  "keTsavo": {
+    "src": "/images/destinations/kenya/tsavo-elephants-waterhole.jpg",
+    "width": 1800,
+    "height": 1158,
+    "alt": "A herd of red-dusted elephants gathers to drink at a waterhole in the Tsavo ecosystem",
+    "credit": "Evans Dims",
+    "ref": "https://unsplash.com/photos/9aIS6zFni5w",
+    "location": "Mgeno Wildlife Conservancy, Tsavo, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAgEAABAgUFAAAAAAAAAAAAAAAAAQIDBBEhJAUSFJHR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwC/H1B8NubtteiEFkZmq58TpfQBQn//2Q=="
+  },
+  "keNairobi": {
+    "src": "/images/destinations/kenya/nairobi-national-park-giraffe-skyline.jpg",
+    "width": 1800,
+    "height": 1199,
+    "alt": "A Maasai giraffe browses in Nairobi National Park with the city skyline rising behind it",
+    "credit": "Grace Nandi",
+    "ref": "https://unsplash.com/photos/7XA8SJ5ODq4",
+    "location": "Nairobi National Park, Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIF/8QAHBAAAwABBQAAAAAAAAAAAAAAAAECFCEiUWFj/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQT/xAAZEQACAwEAAAAAAAAAAAAAAAAAAQIDEVH/2gAMAwEAAhEDEQA/ANTPUxKmFu0T4JzfNPsAmd0+jiP/2Q=="
+  },
   "safari": {
     "src": "/images/experiences/safari/serengeti-sunrise-game-drive.jpg",
     "width": 1800,

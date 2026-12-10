@@ -1,4 +1,23 @@
-# Status — Stages 1–2 redone in the Pebble direction, paused for approval
+# Status — Stage 3 started: Kenya guide ready for review
+
+## Stage 3, step 1: Kenya country guide (v0.4.0, 10 Dec 2026)
+`/destinations/kenya` is built to full quality and paused for the owner's approval before the Maasai Mara page and the other countries follow the same pattern. Screenshots: `docs/screenshots/stage-3/`.
+
+| Check | Result |
+|---|---|
+| Lighthouse mobile (3 runs) | Performance 88 (cold run), 97, 98 · A11y 100 · Best practices 100 · SEO 100 |
+| Lighthouse desktop | 100 / 100 / 100 / 100 |
+| LCP / CLS | mobile 1.6 s / 0 · desktop 0.4 s / 0.002 |
+| JavaScript transferred | 160 KB mobile, 168 KB desktop (budget 170 KB) |
+| axe | 0 violations on 11 pages × 2 widths, plus the Talk drawer |
+
+**Needs an editorial check before launch:** every practical rule (eTA, the new mandatory Kenyan travel health insurance, yellow fever, FCDO areas to avoid, the October 2026 Ebola note) was taken from official pages on 10 Dec 2026 and will go out of date; re-check before launch and whenever FCDO updates. The place descriptions are original copy and should be read by a Kenya expert.
+
+**Known limits:** the map pins highlight on hover or focus of a card, which only helps on wide screens (the map sits above the list on phones). Place pages under Kenya are still "guide coming" pages.
+
+**Next (after approval):** the Maasai Mara destination page, then Tanzania, Zanzibar, Uganda and Rwanda as country guides.
+
+---
 
 ## Redesign (v0.3.0, 10 Dec 2026)
 The homepage is now four full-screen pages (Discover · Landscapes · Journeys · Begin) following pebblelife.com's layout and interaction patterns, with our own copy, photos and brand. Details in `docs/CHANGELOG.md`; screenshots at 390/768/1024/1440/1920 in `docs/screenshots/v2-pebble/`.

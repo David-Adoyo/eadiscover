@@ -30,6 +30,9 @@ const fixed: Record<string, Stub> = {
   account: S({ title: 'Your *account*', eyebrow: 'Account', intro: 'Sign-in, saved collections across devices and trip management are coming. Your saves are kept on this device until then.', image: 'xpDhow', stage: 4 }),
 };
 
+/** Markets with their own full page; the catch-all must not generate them. */
+const dedicated = new Set(['kenya']);
+
 export function resolveStub(seg: string[]): Stub | null {
   const key = seg.join('/');
   if (fixed[key]) return fixed[key]!;
@@ -37,10 +40,11 @@ export function resolveStub(seg: string[]): Stub | null {
   if (a === 'destinations' && b) {
     const m = marketBySlug(b);
     if (!m) return null;
+    if (!c && dedicated.has(m.slug)) return null;
     if (!c) return S({ title: m.kind === 'country' ? `*${m.name}*` : `*Zanzibar*, Tanzania`, eyebrow: m.kind === 'country' ? 'Country guide' : 'Featured destination · Tanzania', intro: m.line, image: m.image, market: m.slug, coming: m.topDestinations.map((d) => d.name), form: { topic: `market:${m.slug}`, cta: `Send me the ${m.name} guide` } });
     const d = m.topDestinations.find((x) => x.slug === c);
     if (!d || seg.length > 3) return null;
-    return S({ title: `*${d.name}*`, eyebrow: m.label, intro: `Our full guide to ${d.name} is being written with local experts. Leave your email and we’ll send it when it’s published.`, image: m.image, market: m.slug, form: { topic: `destination:${m.slug}/${d.slug}`, cta: 'Send me the guide' } });
+    return S({ title: `*${d.name}*`, eyebrow: m.label, intro: `Our full guide to ${d.name} is being written with local experts. Leave your email and we’ll send it when it’s published.`, image: d.image ?? m.image, market: m.slug, form: { topic: `destination:${m.slug}/${d.slug}`, cta: 'Send me the guide' } });
   }
   if (a === 'experiences' && b) {
     const cat = categoryBySlug(b);
@@ -65,7 +69,7 @@ export function resolveStub(seg: string[]): Stub | null {
 
 export function allStubPaths(): string[][] {
   const out: string[][] = Object.keys(fixed).map((k) => k.split('/'));
-  markets.forEach((m) => { out.push(['destinations', m.slug]); m.topDestinations.forEach((d) => out.push(['destinations', m.slug, d.slug])); });
+  markets.forEach((m) => { if (!dedicated.has(m.slug)) out.push(['destinations', m.slug]); m.topDestinations.forEach((d) => out.push(['destinations', m.slug, d.slug])); });
   categories.forEach((c) => out.push(['experiences', c.slug]));
   listings.forEach((l) => out.push(['experiences', l.category, l.id]));
   stories.forEach((s) => out.push(['stories', s.slug]));

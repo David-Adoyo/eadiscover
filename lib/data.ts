@@ -17,7 +17,7 @@ export type Market = {
   bestFor: string[];
   image: ImageId;
   href: string;
-  topDestinations: { name: string; slug: string }[];
+  topDestinations: { name: string; slug: string; image?: ImageId }[];
 };
 
 export const markets: Market[] = [
@@ -26,8 +26,10 @@ export const markets: Market[] = [
     line: 'Big-sky savannah, elephants beneath Kilimanjaro and a coast where Swahili history meets the reef.',
     bestFor: ['Safari', 'Coast', 'Culture'],
     topDestinations: [
-      { name: 'Maasai Mara', slug: 'maasai-mara' }, { name: 'Amboseli', slug: 'amboseli' },
-      { name: 'Samburu', slug: 'samburu' }, { name: 'Lamu', slug: 'lamu' }, { name: 'Diani', slug: 'diani' },
+      { name: 'Maasai Mara', slug: 'maasai-mara', image: 'keMaraLion' }, { name: 'Amboseli', slug: 'amboseli', image: 'kenya' },
+      { name: 'Samburu', slug: 'samburu', image: 'keSamburu' }, { name: 'Lamu', slug: 'lamu', image: 'keLamuDhow' }, { name: 'Diani', slug: 'diani', image: 'keDiani' },
+      { name: 'Tsavo', slug: 'tsavo', image: 'keTsavo' }, { name: 'Laikipia and Mount Kenya', slug: 'laikipia', image: 'keLewa' },
+      { name: 'Lake Naivasha', slug: 'naivasha', image: 'keNaivasha' }, { name: 'Nairobi', slug: 'nairobi', image: 'keNairobi' },
     ],
   },
   {

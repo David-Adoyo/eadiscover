@@ -181,3 +181,11 @@
   .hero-frame, .hero-lift { animation: none !important; }
   html:has(.home-pages) { scroll-snap-type: none; }
 }
+
+/* Kenya guide map: a pin lights up while its card is hovered or focused. */
+@layer components {
+  .ke-pin { --pin-on: 0; }
+  .ke-pin:hover { --pin-on: 1; }
+  .ke-pin-dot { transform-box: fill-box; transform-origin: center; transform: scale(calc(1 + var(--pin-on) * 0.35)); fill: color-mix(in oklab, var(--color-ochre-600) calc(var(--pin-on) * 100%), var(--color-forest-900)); transition: transform var(--duration-base) var(--ease-out-premium), fill var(--duration-base); }
+  .ke-pin-halo { transform-box: fill-box; transform-origin: center; fill: var(--color-ochre-500); opacity: calc(var(--pin-on) * 0.28); transform: scale(calc(0.6 + var(--pin-on) * 0.8)); transition: transform var(--duration-slow) var(--ease-out-premium), opacity var(--duration-base); }
+}
