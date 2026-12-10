@@ -40,7 +40,7 @@ export function MonthPicker({ months }: { months: M[] }) {
           </button>
         ))}
       </div>
-      <div id="month-panel" role="tabpanel" aria-labelledby={`month-tab-${sel}`} aria-live="polite" className="mt-4 grid gap-6 rounded-[var(--radius-panel)] bg-ivory-50 p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:p-9">
+      <div id="month-panel" role="tabpanel" aria-labelledby={`month-tab-${sel}`} aria-live="polite" className="mt-4 grid gap-6 rounded-[var(--radius-panel)] bg-sand-100 p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:p-9">
         <div>
           <p className="text-[0.875rem] text-stone-600">{sel === today ? 'This month' : 'Selected month'}</p>
           <p className="display mt-1 text-display-md text-forest-900">{cur.m}</p>

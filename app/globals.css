@@ -45,6 +45,7 @@
   --color-sand-800: #4e4331;
   --color-sand-900: #322b20;
 
+  --color-paper: #fdfcf9;
   --color-ivory-50: #f9f7f2;
   --color-charcoal-900: #252724;
   --color-stone-600: #5e625b;
@@ -110,7 +111,7 @@
   }
   html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: calc(var(--header-h) + 1rem); }
   body {
-    background: var(--color-sand-100);
+    background: var(--color-paper);
     color: var(--color-charcoal-900);
     font-family: var(--font-sans);
     font-size: var(--text-body);

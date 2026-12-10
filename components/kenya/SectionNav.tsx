@@ -24,7 +24,7 @@ export function SectionNav({ items }: { items: { id: string; label: string }[] }
             <a
               href={`#${i.id}`}
               aria-current={active === i.id ? 'location' : undefined}
-              className={`press inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-4 text-[0.875rem] font-medium transition-colors duration-[var(--duration-base)] ${active === i.id ? 'bg-ivory-50 text-forest-900' : 'text-ivory-50 hover:bg-ivory-50/15'}`}
+              className={`press inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-4 text-[0.875rem] font-medium transition-colors duration-[var(--duration-base)] ${active === i.id ? 'bg-paper text-forest-900' : 'text-ivory-50 hover:bg-ivory-50/15'}`}
             >
               {i.label}
             </a>

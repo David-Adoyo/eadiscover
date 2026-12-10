@@ -1,5 +1,11 @@
 # Status — Stage 3 started: Kenya guide ready for review
 
+## Colour and hero update (v0.4.2, 10 Dec 2026)
+
+- Page background lightened to warm ivory (#FDFCF9); sand kept for cards and bands.
+- Homepage hero now opens on the Zanzibar dhow at sunset at every hour. The four time-of-day photos remain in the image set but are no longer used on the hero.
+- axe 0 issues; Lighthouse homepage mobile 99, desktop 100.
+
 ## Stage 3, step 1: Kenya country guide (v0.4.0, 10 Dec 2026)
 `/destinations/kenya` is built to full quality and paused for the owner's approval before the Maasai Mara page and the other countries follow the same pattern. Screenshots: `docs/screenshots/stage-3/`.
 

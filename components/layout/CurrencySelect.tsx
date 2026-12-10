@@ -13,7 +13,7 @@ export function CurrencySelect() {
         <select
           value={cur}
           onChange={(e) => { const v = e.target.value as Currency; setCur(v); localStorage.setItem('ead:currency', v); }}
-          className="min-h-11 appearance-none rounded-[10px] border border-forest-900/15 bg-sand-100 py-2 pl-3 pr-9 text-forest-900 outline-none focus-visible:border-forest-900"
+          className="min-h-11 appearance-none rounded-[10px] border border-forest-900/15 bg-paper py-2 pl-3 pr-9 text-forest-900 outline-none focus-visible:border-forest-900"
         >
           {site.currencies.map((c) => <option key={c} value={c} className="text-charcoal-900">{c}</option>)}
         </select>

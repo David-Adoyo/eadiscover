@@ -62,7 +62,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
     <>
       <a href="#main" className="fixed left-4 top-3 z-[90] -translate-y-24 rounded-[10px] bg-forest-900 px-4 py-3 text-ivory-50 focus:translate-y-0">Skip to content</a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 text-forest-900 transition-[transform,background-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out-premium)] ${hidden ? '-translate-y-full' : ''} ${scrolled || mega ? 'bg-sand-100/85 shadow-[0_1px_0_rgba(23,45,41,0.07)] backdrop-blur-xl' : ''}`}
+        className={`fixed inset-x-0 top-0 z-50 text-forest-900 transition-[transform,background-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out-premium)] ${hidden ? '-translate-y-full' : ''} ${scrolled || mega ? 'bg-paper/85 shadow-[0_1px_0_rgba(23,45,41,0.07)] backdrop-blur-xl' : ''}`}
         onMouseLeave={scheduleClose}
       >
         <div className="wrap flex h-[var(--header-h)] items-center gap-4">
@@ -116,7 +116,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
         {/* Mega-menus */}
         {mega && (
           <div id={`mega-${mega}`} className="wrap hidden xl:block" onMouseEnter={() => clearTimeout(closeT.current)}>
-            <div className="mb-3 grid rounded-[var(--radius-panel)] bg-ivory-50 px-8 shadow-[0_30px_80px_-30px_rgba(15,30,27,0.35)] animate-[rise_var(--duration-base)_var(--ease-out-premium)_both] grid-cols-12 gap-8 py-10">
+            <div className="mb-3 grid rounded-[var(--radius-panel)] bg-sand-100 px-8 shadow-[0_30px_80px_-30px_rgba(15,30,27,0.35)] animate-[rise_var(--duration-base)_var(--ease-out-premium)_both] grid-cols-12 gap-8 py-10">
               {mega === 'destinations' ? (
                 <>
                   <div className="col-span-3">

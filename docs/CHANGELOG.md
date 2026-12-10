@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.2 — Lighter background and the dhow hero (Dec 2026)
+
+### Changed
+- **Background:** the page base is now a near-white warm ivory (`--color-paper`, #FDFCF9) instead of sand. Sand is kept for cards and bands: the mega menu, journey cards and arrows, the Kenya month panel, the "Before you go" band, the "opening soon" form card and the footer. Photos read brighter and sections separate more clearly.
+- **Homepage hero:** the opening "Now" slide uses the Zanzibar dhow at sunset (Mulberry Digital, Unsplash licence) at every hour, on desktop and phone, with the line "Off Zanzibar, a dhow sails home on the evening wind." It replaces the four time-of-day photos; the live Nairobi clock stays. A portrait crop centred between the sun and the dhow was added for phones.
+
+### Checks
+- axe: 0 issues on 11 pages at desktop and phone widths, plus the Talk to us panel.
+- Lighthouse homepage: mobile 99 (91 on the cold first run), desktop 100; accessibility 100; CLS 0.001.
+
 ## 0.4.1 — Photos no longer cut off (Dec 2026)
 
 Owner feedback: "some of the photos appear cropped". Every photo frame was measured against its image; the frames that hid a large part of the picture or its subject were changed.

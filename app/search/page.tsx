@@ -18,7 +18,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const total = r.places.length + r.categories.length + r.listings.length;
   return (
     <div className="pt-[var(--header-h)]">
-      <section className="bg-sand-100">
+      <section className="bg-paper">
         <div className="wrap py-12 md:py-16">
           <h1 className="display text-display-md text-forest-900">{where ? <>Results for <em>“{where}”</em></> : <>Search <em>East Africa</em></>}</h1>
           <p className="mt-3 text-stone-600" role="status">{total} result{total === 1 ? '' : 's'} · {when} · {adults} adult{adults === 1 ? '' : 's'}{children ? `, ${children} child${children === 1 ? '' : 'ren'}` : ''}</p>

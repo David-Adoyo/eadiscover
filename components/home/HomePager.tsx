@@ -20,7 +20,7 @@ export function HomePager() {
   }, []);
   return (
     <nav aria-label="Homepage sections" className="fixed right-2 top-1/2 z-40 hidden -translate-y-1/2 lg:block">
-      <ol className="flex flex-col gap-1 rounded-full bg-sand-100/80 p-1 shadow-[0_8px_30px_-12px_rgba(15,30,27,0.35)] backdrop-blur-md">
+      <ol className="flex flex-col gap-1 rounded-full bg-paper/80 p-1 shadow-[0_8px_30px_-12px_rgba(15,30,27,0.35)] backdrop-blur-md">
         {pages.map((p, i) => {
           const on = p.id === active;
           return (

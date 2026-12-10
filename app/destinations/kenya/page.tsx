@@ -218,7 +218,7 @@ export default function KenyaPage() {
       </section>
 
       {/* ── Before you go ──────────────────────────────────── */}
-      <section id="before" aria-labelledby="ke-before" className="section scroll-mt-24 bg-ivory-50">
+      <section id="before" aria-labelledby="ke-before" className="section scroll-mt-24 bg-sand-100">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="ke-before" className="display text-display-md text-forest-900">Before <em className="text-ochre-700">you go</em></h2>
@@ -226,7 +226,7 @@ export default function KenyaPage() {
           </div>
           <ul className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {practicals.map((p, i) => (
-              <li key={p.title} data-reveal style={{ ['--i' as string]: i }} className={`flex flex-col rounded-[var(--radius-panel)] p-6 md:p-7 ${p.urgent ? 'bg-forest-900 text-ivory-50' : 'bg-sand-100 text-forest-900'}`}>
+              <li key={p.title} data-reveal style={{ ['--i' as string]: i }} className={`flex flex-col rounded-[var(--radius-panel)] p-6 md:p-7 ${p.urgent ? 'bg-forest-900 text-ivory-50' : 'bg-paper text-forest-900'}`}>
                 {p.urgent && <span className="mb-4 inline-flex w-fit rounded-full bg-ochre-300 px-3 py-1 text-[0.75rem] font-semibold text-forest-950">New since October 2026</span>}
                 <h3 className="text-[1.25rem] font-semibold tracking-[-0.02em]">{p.title}</h3>
                 <p className={`mt-3 flex-1 ${p.urgent ? 'text-ivory-50/90' : 'text-charcoal-900'}`}>{p.body}</p>
@@ -238,7 +238,7 @@ export default function KenyaPage() {
                 <Link href={`/experiences/${l.category}/${l.id}`} className="flex h-full min-h-[18rem] flex-col justify-end">
                   <div className="absolute inset-0"><Photo id={l.image} sizes="(min-width:1024px) 33vw, 100vw" className="transition-transform duration-[1200ms] group-hover:scale-[1.05]" /></div>
                   <SampleBadge className="absolute left-3 top-3" />
-                  <span className="relative m-2 rounded-[var(--radius-card)] bg-sand-100 p-4 text-forest-900">
+                  <span className="relative m-2 rounded-[var(--radius-card)] bg-paper p-4 text-forest-900">
                     <span className="block text-[0.8125rem] text-stone-600">Experience idea · {l.duration}</span>
                     <span className="mt-0.5 block text-[1.125rem] font-semibold leading-tight tracking-[-0.02em]">{l.title}</span>
                   </span>

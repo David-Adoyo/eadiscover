@@ -11,7 +11,7 @@ if (!srcDir) throw new Error('Pass the source directory');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const out = {};
 const today = new Date().toISOString().slice(0, 10);
-const portraitIds = new Set(['heroDawn', 'heroDay', 'heroGolden', 'heroNight', 'kenya', 'tanzania', 'zanzibar', 'uganda', 'rwanda', 'keMaraDawn']);
+const portraitIds = new Set(['heroDawn', 'heroDay', 'heroGolden', 'heroNight', 'kenya', 'tanzania', 'zanzibar', 'uganda', 'rwanda', 'keMaraDawn', 'xpDhow']);
 const focus = { kenya: 0.55, tanzania: 0.5, zanzibar: 0.47, uganda: 0.35, rwanda: 0.5 };
 
 async function write(pipeline, rel) {

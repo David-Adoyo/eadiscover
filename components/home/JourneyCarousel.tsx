@@ -50,10 +50,10 @@ export function JourneyCarousel({ items }: { items: JourneyItem[] }) {
 
       <ul ref={track} aria-label="Journey stories" className="snap-row mt-5 auto-cols-[min(90vw,72rem)] gap-4 px-[calc((100vw-min(90vw,72rem))/2)] [scroll-snap-type:x_mandatory] md:mt-8 md:gap-6 [&>*]:[scroll-snap-align:center]">
         {items.map((it, i) => (
-          <li key={it.key} aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${it.tab}`} className={`relative after:pointer-events-none after:absolute after:inset-0 after:rounded-[var(--radius-panel)] after:bg-sand-100 after:transition-opacity after:duration-[600ms] ${i === active ? 'after:opacity-0' : 'cursor-pointer after:opacity-55'}`} onClick={() => i !== active && to(i)}>
-            <article className="relative overflow-hidden rounded-[var(--radius-panel)] bg-sand-200 md:h-[clamp(20rem,calc(100svh-29rem),36rem)] md:bg-ivory-50">
+          <li key={it.key} aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${it.tab}`} className={`relative after:pointer-events-none after:absolute after:inset-0 after:rounded-[var(--radius-panel)] after:bg-paper after:transition-opacity after:duration-[600ms] ${i === active ? 'after:opacity-0' : 'cursor-pointer after:opacity-55'}`} onClick={() => i !== active && to(i)}>
+            <article className="relative overflow-hidden rounded-[var(--radius-panel)] bg-sand-100 md:h-[clamp(20rem,calc(100svh-29rem),36rem)]">
               <div className="relative aspect-[4/3] overflow-hidden md:absolute md:inset-y-3 md:left-[calc(min(25rem,42%)+1.5rem)] md:right-3 md:aspect-auto md:rounded-[16px]">{it.image}</div>
-              <div className="flex flex-col p-5 md:absolute md:inset-y-3 md:left-3 md:w-[min(25rem,42%)] md:rounded-[16px] md:bg-sand-100 md:p-7 lg:p-8">
+              <div className="flex flex-col p-5 md:absolute md:inset-y-3 md:left-3 md:w-[min(25rem,42%)] md:rounded-[16px] md:p-7 lg:p-8">
                 <p className="text-[0.8125rem] font-medium text-stone-600">{it.label}</p>
                 <h3 className="mt-3 text-[1.5rem] font-semibold leading-[1.08] tracking-[-0.03em] text-forest-900 md:text-[1.875rem]">{it.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{it.body}</p>
@@ -69,8 +69,8 @@ export function JourneyCarousel({ items }: { items: JourneyItem[] }) {
       </ul>
 
       <div className="mx-auto mt-5 flex w-[min(90vw,72rem)] items-center gap-2">
-        <button type="button" onClick={() => to(Math.max(0, active - 1))} disabled={active === 0} className="press grid h-10 w-10 place-items-center rounded-[10px] bg-ivory-50 text-forest-900 shadow-[0_1px_2px_rgba(15,30,27,0.08)] disabled:opacity-40" aria-label="Previous journey"><Chevron dir="l" /></button>
-        <button type="button" onClick={() => to(Math.min(items.length - 1, active + 1))} disabled={active === items.length - 1} className="press grid h-10 w-10 place-items-center rounded-[10px] bg-ivory-50 text-forest-900 shadow-[0_1px_2px_rgba(15,30,27,0.08)] disabled:opacity-40" aria-label="Next journey"><Chevron dir="r" /></button>
+        <button type="button" onClick={() => to(Math.max(0, active - 1))} disabled={active === 0} className="press grid h-10 w-10 place-items-center rounded-[10px] bg-sand-100 text-forest-900 shadow-[0_1px_2px_rgba(15,30,27,0.08)] disabled:opacity-40" aria-label="Previous journey"><Chevron dir="l" /></button>
+        <button type="button" onClick={() => to(Math.min(items.length - 1, active + 1))} disabled={active === items.length - 1} className="press grid h-10 w-10 place-items-center rounded-[10px] bg-sand-100 text-forest-900 shadow-[0_1px_2px_rgba(15,30,27,0.08)] disabled:opacity-40" aria-label="Next journey"><Chevron dir="r" /></button>
         <p className="ml-3 text-[0.8125rem] font-medium tabular-nums text-stone-600" aria-live="polite">{String(active + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</p>
       </div>
     </div>

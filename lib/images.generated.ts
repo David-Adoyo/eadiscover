@@ -369,7 +369,12 @@ export const img = {
     "credit": "Mulberry Digital",
     "ref": "https://unsplash.com/photos/e5hzQubIb68",
     "location": "Zanzibar, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHxAAAgECBwAAAAAAAAAAAAAAAAIBBAUDERIhM3Gh/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//EABcRAQEBAQAAAAAAAAAAAAAAAAEAAwL/2gAMAwEAAhEDEQA/AKKq9UyLsmqepM+b5g58K+gAGfLM6Jf/2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHxAAAgECBwAAAAAAAAAAAAAAAAIBBAUDERIhM3Gh/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//EABcRAQEBAQAAAAAAAAAAAAAAAAEAAwL/2gAMAwEAAhEDEQA/AKKq9UyLsmqepM+b5g58K+gAGfLM6Jf/2Q==",
+    "portrait": {
+      "src": "/images/experiences/water/zanzibar-dhow-sunset-sail-portrait.jpg",
+      "width": 1146,
+      "height": 1591
+    }
   },
   "xpStoneTown": {
     "src": "/images/experiences/culture/stone-town-aerial-shoreline.jpg",
