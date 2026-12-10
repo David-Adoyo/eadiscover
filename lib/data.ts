@@ -33,7 +33,7 @@ export const markets: Market[] = [
     ],
   },
   {
-    slug: 'tanzania', name: 'Tanzania', kind: 'country', label: 'Tanzania', image: 'tanzania', href: '/destinations/tanzania',
+    slug: 'tanzania', name: 'Tanzania', kind: 'country', label: 'Tanzania', image: 'tzSerengetiLion', href: '/destinations/tanzania',
     line: 'The Serengeti’s great herds, the Ngorongoro Crater and Africa’s highest summit.',
     bestFor: ['Migration', 'Mountains', 'Safari'],
     topDestinations: [
@@ -42,7 +42,7 @@ export const markets: Market[] = [
     ],
   },
   {
-    slug: 'zanzibar', name: 'Zanzibar', kind: 'featured-region', parent: 'tanzania', label: 'Zanzibar, Tanzania', image: 'zanzibar', href: '/destinations/zanzibar',
+    slug: 'zanzibar', name: 'Zanzibar', kind: 'featured-region', parent: 'tanzania', label: 'Zanzibar, Tanzania', image: 'zbJambianiDhow', href: '/destinations/zanzibar',
     line: 'Coral-stone lanes, dhows at dusk and lagoons the colour of sea glass.',
     bestFor: ['Beaches', 'Heritage', 'Food'],
     topDestinations: [

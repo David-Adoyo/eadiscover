@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.2 — New Tanzania and Zanzibar photos (Dec 2026)
+
+- **Tanzania:** a male lion on a granite kopje in the Serengeti (Mike Holford, Unsplash) replaces the river-crossing photo on the homepage hero, menus and destination grids. The river crossing stays on the migration journey and the Tanzania guide, where it fits the story.
+- **Zanzibar:** a dhow sails past as a woman crosses the low-tide flats at Jambiani (Aron Marinelli, Unsplash), replacing the owner-supplied jetty aerial on the hero, menus and grids. Both have tall crops for phones.
+
 ## 0.8.1 — Kenya photo shows Kenyan wildlife (Dec 2026)
 
 - The Kenya photo on the homepage hero, menus and destination grids is now red-dusted elephants at a Tsavo waterhole, with a tall crop for phones. It replaces the Amboseli view of Kilimanjaro, which sits in Tanzania. The Amboseli card keeps its own Kilimanjaro view, since that is the real view from Amboseli.

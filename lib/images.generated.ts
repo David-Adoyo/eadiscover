@@ -106,6 +106,36 @@ export const img = {
       "height": 1333
     }
   },
+  "tzSerengetiLion": {
+    "src": "/images/destinations/tanzania/serengeti-lion-kopje.jpg",
+    "width": 2560,
+    "height": 1706,
+    "alt": "A male lion lies on top of a granite kopje above the Serengeti plains, his mane lifted by the wind",
+    "credit": "Mike Holford",
+    "ref": "https://unsplash.com/photos/xHnb8UeZnmg",
+    "location": "Serengeti National Park, Tanzania",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAdEAABBAMBAQAAAAAAAAAAAAABAAIDEQQFITFy/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//EABcRAAMBAAAAAAAAAAAAAAAAAAABEgL/2gAMAwEAAhEDEQA/ALyb7HiDBHG54d7fFE76O+Yzq+giI7YsZP/Z",
+    "portrait": {
+      "src": "/images/destinations/tanzania/serengeti-lion-kopje-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
+  },
+  "zbJambianiDhow": {
+    "src": "/images/destinations/zanzibar/jambiani-low-tide-dhow.jpg",
+    "width": 2560,
+    "height": 1706,
+    "alt": "At low tide in Jambiani, a woman carries a bundle on her head across the white flats while a dhow sails past on the turquoise lagoon",
+    "credit": "Aron Marinelli",
+    "ref": "https://unsplash.com/photos/CWbE5dUEhpE",
+    "location": "Jambiani, Zanzibar, Tanzania",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEE/8QAHBAAAgAHAAAAAAAAAAAAAAAAAAECBBRDU5Ki/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAWEQADAAAAAAAAAAAAAAAAAAAAARL/2gAMAwEAAhEDEQA/ANqk0ri1LSQ5eQCKYlH/2Q==",
+    "portrait": {
+      "src": "/images/destinations/zanzibar/jambiani-low-tide-dhow-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
+  },
   "uganda": {
     "src": "/images/destinations/uganda/bwindi-mountain-gorilla-ferns.jpg",
     "width": 2560,
