@@ -12,7 +12,7 @@ const cards: { title: string; line: string; places: string; where: string; image
 /** Page 2: three tall cards that widen as you point at them (Pebble-style inset captions). */
 export function Landscapes() {
   return (
-    <section id="landscapes" aria-labelledby="landscapes-title" className="home-page flex flex-col justify-center pb-[clamp(2rem,5svh,3.5rem)] pt-[calc(var(--header-h)+clamp(1rem,4svh,3rem))] lg:h-[100svh] lg:min-h-[46rem]">
+    <section id="landscapes" aria-labelledby="landscapes-title" className="home-page flex flex-col justify-center pb-[clamp(2rem,5svh,3.5rem)] pt-[calc(var(--header-hc)+clamp(1rem,4svh,3rem))] lg:h-[100svh] lg:min-h-[46rem]">
       <div className="wrap text-center">
         <h2 id="landscapes-title" data-reveal className="display mx-auto max-w-[22ch] text-display-md text-forest-900">The plains, the forest, <em className="text-ochre-700">the coast.</em></h2>
         <p data-reveal style={{ ['--i' as string]: 1 }} className="mx-auto mt-4 max-w-[60ch] text-lead text-stone-600">Most journeys here are made of three landscapes. Start with the one that pulls hardest.</p>

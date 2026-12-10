@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — Pebble navigation and hero scroll behaviour (Dec 2026)
+- **Navigation:** tall bar at the top of every page (112px desktop, 88px mobile). After ~48px of scroll it condenses into a 64px frosted floating bar, inset from the edges with rounded bottom corners, a hairline outline and soft shadow; the small labels over "Talk to us" and "Plan a journey" fold away. 450ms decelerate easing; the bar stays pinned rather than hiding. Secondary links (Local experts, Saved) on wide screens; icon-only logo between 1024 and 1279px.
+- **Hero:** the headline and destination chips stay pinned below the bar while a full-viewport photo frame rises underneath. The frame starts inset with rounded top corners and widens to full bleed as it reaches the top; the headline is drawn twice and cross-clipped so it turns white exactly where the photo passes behind it, then fades. The story card rides the bottom of the screen until the frame settles. Reduced motion: no pinning, no scroll effects.
+- Scroll snapping removed from the homepage (it fought the scroll choreography).
+- Recording: `docs/screenshots/v2-pebble/hero-scroll-1440.webm`.
+
 ## 0.3.0 — Redesign after the Pebble reference (Dec 2026)
 
 Owner direction: "redo the stages done strictly adhering to the design and layout of pebblelife.com… only 4 scrollable pages on the homepage… grab attention in a clickable instance." Layout and interaction patterns were adapted; no Pebble text, imagery, logo or code was used.

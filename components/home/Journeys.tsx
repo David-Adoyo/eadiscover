@@ -15,7 +15,7 @@ const journeys: (Omit<JourneyItem, 'image'> & { image: ImageId; position?: strin
 export function Journeys() {
   const items: JourneyItem[] = journeys.map(({ image, position, ...j }) => ({ ...j, image: <Photo id={image} sizes="(min-width:768px) 72rem, 90vw" position={position} /> }));
   return (
-    <section id="journeys" aria-labelledby="journeys-title" className="home-page flex flex-col justify-center overflow-hidden pb-[clamp(2rem,5svh,3.5rem)] pt-[calc(var(--header-h)+clamp(1rem,4svh,3rem))]">
+    <section id="journeys" aria-labelledby="journeys-title" className="home-page flex flex-col justify-center overflow-hidden pb-[clamp(2rem,5svh,3.5rem)] pt-[calc(var(--header-hc)+clamp(1rem,4svh,3rem))]">
       <div className="wrap text-center">
         <h2 id="journeys-title" data-reveal className="display mx-auto text-display-md text-forest-900">One region. <em className="text-ochre-700">Many journeys.</em></h2>
         <p data-reveal style={{ ['--i' as string]: 1 }} className="mx-auto mt-4 max-w-[56ch] text-lead text-stone-600">Five ways people travel East Africa. Pick one to see how it comes together.</p>
