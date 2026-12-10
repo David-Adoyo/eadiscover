@@ -6,7 +6,7 @@ import { TalkButton } from '@/components/layout/TalkButton';
 /** Page 4: the closing panel. One photograph, one promise, two ways to start. */
 export function Begin() {
   return (
-    <section id="begin" aria-labelledby="begin-title" className="home-page flex flex-col pb-3 pt-[calc(var(--header-hc)+0.25rem)]">
+    <section id="begin" aria-labelledby="begin-title" className="home-page flex flex-col pb-3 pt-[calc(var(--header-h)+0.25rem)]">
       <div className="panel on-dark relative mx-3 flex flex-1 flex-col bg-forest-900 text-ivory-50 md:mx-[var(--gutter)]">
         <div className="absolute inset-0 -z-10"><Photo id="serengetiGold" sizes="100vw" position="50% 8%" /></div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_32%,rgba(15,30,27,0.62),transparent_75%),linear-gradient(to_bottom,rgba(15,30,27,0.7)_0%,rgba(15,30,27,0.3)_50%,rgba(15,30,27,0.05)_72%,rgba(15,30,27,0.4)_100%)]" />
