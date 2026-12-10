@@ -4,7 +4,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import type { ImageId } from '@/lib/images.generated';
 
 const cards: { title: string; line: string; places: string; where: string; image: ImageId; href: string; position?: string }[] = [
-  { title: 'Plains & the great herds', line: 'Game drives with guides who read the land.', places: 'Maasai Mara · Serengeti · Amboseli · Tarangire', where: 'Kenya · Tanzania', image: 'safari', href: '/experiences/safari' },
+  { title: 'Plains & the great herds', line: 'Game drives with guides who read the land.', places: 'Maasai Mara · Serengeti · Amboseli · Tarangire', where: 'Kenya · Tanzania', image: 'safari', href: '/experiences/safari', position: '30% 50%' },
   { title: 'Forests & summits', line: 'Gorilla treks at first light. Peaks above the cloud.', places: 'Bwindi · Volcanoes · Kilimanjaro · Rwenzori', where: 'Uganda · Rwanda · Tanzania', image: 'xpGorilla', href: '/experiences/adventure', position: '50% 30%' },
   { title: 'Islands & the coast', line: 'Reef water, dhows and old Swahili towns.', places: 'Zanzibar · Lamu · Diani · Mnemba', where: 'Zanzibar · Kenya coast', image: 'xpDhow', href: '/experiences/beaches' },
 ];

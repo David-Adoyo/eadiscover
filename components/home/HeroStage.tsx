@@ -17,7 +17,7 @@ export function HeroStage({ now, force }: { now: Date; force?: HeroState }) {
   const slides: HeroSlide[] = [
     {
       key: 'now', chip: 'Now', word: 'East Africa', eyebrow: '', line: st.line, href: '/destinations', cta: 'Explore East Africa',
-      image: <ArtDirected id={st.image} position={statePos[state]} />, thumb: thumbOf(st.image),
+      image: <ArtDirected id={st.image} desktopId={st.desktop} position={statePos[state]} />, thumb: thumbOf(st.desktop),
     },
     ...markets.map((m) => ({
       key: m.slug, chip: m.name, word: m.name, eyebrow: `${m.label} · ${m.bestFor.join(', ')}`, line: m.line, href: m.href, cta: `Explore ${m.name}`,

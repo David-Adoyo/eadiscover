@@ -51,8 +51,8 @@ export function JourneyCarousel({ items }: { items: JourneyItem[] }) {
       <ul ref={track} aria-label="Journey stories" className="snap-row mt-5 auto-cols-[min(90vw,72rem)] gap-4 px-[calc((100vw-min(90vw,72rem))/2)] [scroll-snap-type:x_mandatory] md:mt-8 md:gap-6 [&>*]:[scroll-snap-align:center]">
         {items.map((it, i) => (
           <li key={it.key} aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${it.tab}`} className={`relative after:pointer-events-none after:absolute after:inset-0 after:rounded-[var(--radius-panel)] after:bg-sand-100 after:transition-opacity after:duration-[600ms] ${i === active ? 'after:opacity-0' : 'cursor-pointer after:opacity-55'}`} onClick={() => i !== active && to(i)}>
-            <article className="relative overflow-hidden rounded-[var(--radius-panel)] bg-sand-200 md:h-[clamp(20rem,calc(100svh-29rem),36rem)] md:bg-forest-900">
-              <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">{it.image}</div>
+            <article className="relative overflow-hidden rounded-[var(--radius-panel)] bg-sand-200 md:h-[clamp(20rem,calc(100svh-29rem),36rem)] md:bg-ivory-50">
+              <div className="relative aspect-[4/3] overflow-hidden md:absolute md:inset-y-3 md:left-[calc(min(25rem,42%)+1.5rem)] md:right-3 md:aspect-auto md:rounded-[16px]">{it.image}</div>
               <div className="flex flex-col p-5 md:absolute md:inset-y-3 md:left-3 md:w-[min(25rem,42%)] md:rounded-[16px] md:bg-sand-100 md:p-7 lg:p-8">
                 <p className="text-[0.8125rem] font-medium text-stone-600">{it.label}</p>
                 <h3 className="mt-3 text-[1.5rem] font-semibold leading-[1.08] tracking-[-0.03em] text-forest-900 md:text-[1.875rem]">{it.title}</h3>

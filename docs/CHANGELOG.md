@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.1 — Photos no longer cut off (Dec 2026)
+
+Owner feedback: "some of the photos appear cropped". Every photo frame was measured against its image; the frames that hid a large part of the picture or its subject were changed.
+
+### Fixed
+- **Homepage hero, dawn:** wide screens now use the Maasai Mara acacia at dawn, which suits the wide frame; phones keep the balloon-and-zebras photo, which suits the tall frame. The line now reads "First light on the Mara: mist on the grass and the plains waking up."
+- **Homepage journeys:** the photo now sits beside the story panel instead of behind it, so the panel no longer covers a third of it. The gorilla journey uses a landscape photo (only 25% of the portrait one was visible).
+- **Homepage landscapes:** the safari card is re-framed to keep the vehicle in view.
+- **Kenya guide:** the facts card now sits below the hero photo instead of covering its lower part; the phone hero frame matches the photo's shape; the Maasai Mara card shows the whole lioness; the Lamu panel and the closing "Plan Kenya" panel stack photo above text on phones (previously only about a third of each photo showed) and the closing panel is now photo beside text on wide screens.
+- **"Coming soon" pages:** the photo frame follows a 16:9 shape on wide screens and 4:3 on phones.
+
+### Checks
+- axe: 0 violations on 11 pages at two widths, plus the drawer. Lighthouse: home 100 mobile / 100 desktop; Kenya 99 / 100; accessibility 100.
+
 ## 0.4.0 — Stage 3 begins: the Kenya country guide (Dec 2026)
 
 ### Added

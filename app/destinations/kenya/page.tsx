@@ -90,18 +90,17 @@ export default function KenyaPage() {
           <WordReveal id="ke-title" text="*Kenya,* wide open" className="display mx-auto mt-4 max-w-[14ch] text-display-xl text-forest-900" />
           <p className="mx-auto mt-5 max-w-[46ch] text-lead text-stone-600">From the grass of the Maasai Mara to the dhows of Lamu: a country guide, with the seasons and the rules that matter before you fly.</p>
         </div>
-        <div className="panel on-dark relative mx-3 h-[min(78svh,50rem)] min-h-[26rem] bg-forest-900 md:mx-[var(--gutter)]">
+        <div className="panel on-dark relative mx-3 aspect-[4/5] bg-forest-900 md:mx-[var(--gutter)] md:aspect-auto md:h-[min(78svh,50rem)] md:min-h-[26rem]">
           <div className="absolute inset-0 -z-10 animate-hero-settle"><ArtDirected id="keMaraDawn" position="50% 62%" /></div>
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(15,30,27,0.6),transparent_45%)]" />
-          <dl className="absolute inset-x-2 bottom-2 grid grid-cols-2 gap-x-4 gap-y-3 rounded-[var(--radius-card)] bg-sand-100 p-4 text-forest-900 sm:grid-cols-3 md:inset-x-3 md:bottom-3 md:grid-cols-5 md:p-5">
-            {facts.map((f) => (
-              <div key={f.label} className="min-w-0">
-                <dt className="text-[0.75rem] text-stone-600">{f.label}</dt>
-                <dd className="mt-0.5 text-[0.9375rem] font-semibold tracking-[-0.01em]">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
+        <dl className="wrap mt-5 grid grid-cols-2 gap-x-4 gap-y-4 text-forest-900 sm:grid-cols-3 md:grid-cols-5">
+          {facts.map((f) => (
+            <div key={f.label} className="min-w-0 border-t border-forest-900/15 pt-3">
+              <dt className="text-[0.75rem] text-stone-600">{f.label}</dt>
+              <dd className="mt-0.5 text-[0.9375rem] font-semibold tracking-[-0.01em]">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <div className="relative z-30 -mb-14 mt-6"><SectionNav items={nav} /></div>
@@ -170,9 +169,9 @@ export default function KenyaPage() {
 
       {/* ── Interlude: the coast ───────────────────────────── */}
       <section aria-labelledby="ke-coast" className="px-3 md:px-[var(--gutter)]">
-        <div className="panel on-dark relative flex min-h-[min(80svh,46rem)] items-end bg-forest-900 text-ivory-50">
-          <div className="absolute inset-0 -z-10"><Photo id="keLamuTown" sizes="100vw" position="50% 40%" /></div>
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(15,30,27,0.82)_0%,rgba(15,30,27,0.35)_45%,transparent_70%)]" />
+        <div className="panel on-dark relative bg-forest-900 text-ivory-50 md:flex md:min-h-[min(80svh,46rem)] md:items-end">
+          <div className="relative aspect-[3/2] md:absolute md:inset-0 md:-z-10 md:aspect-auto"><Photo id="keLamuTown" sizes="100vw" position="50% 45%" /></div>
+          <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(to_top,rgba(15,30,27,0.82)_0%,rgba(15,30,27,0.35)_45%,transparent_70%)] md:block" />
           <div className="grid w-full gap-6 p-6 md:grid-cols-12 md:p-12">
             <h2 id="ke-coast" data-reveal className="display text-display-lg md:col-span-7">Finish where <em className="text-ochre-300">the dhows</em> still sail.</h2>
             <div data-reveal style={{ ['--i' as string]: 1 }} className="md:col-span-4 md:col-start-9 md:self-end">
@@ -278,14 +277,15 @@ export default function KenyaPage() {
 
       {/* ── Begin ──────────────────────────────────────────── */}
       <section aria-labelledby="ke-begin" className="px-3 pb-3 md:px-[var(--gutter)]">
-        <div className="panel on-dark relative flex min-h-[min(70svh,40rem)] flex-col items-center justify-center bg-forest-900 px-6 py-20 text-center text-ivory-50">
-          <div className="absolute inset-0 -z-10"><Photo id="keSamburu" sizes="100vw" position="60% 50%" /></div>
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,rgba(15,30,27,0.72),rgba(15,30,27,0.35))]" />
-          <h2 id="ke-begin" data-reveal className="display max-w-[16ch] text-[clamp(2.75rem,1rem+5vw,6.5rem)] leading-[0.95]">Plan Kenya with <em className="text-ochre-300">someone who knows it.</em></h2>
-          <p data-reveal style={{ ['--i' as string]: 1 }} className="mt-6 max-w-[44ch] text-lead text-ivory-50">Tell us when you can travel and what you’d love to see. A person replies with ideas for the route, the season and where to stay.</p>
-          <div data-reveal style={{ ['--i' as string]: 2 }} className="mt-8 flex flex-wrap justify-center gap-2.5">
-            <ButtonLink href="/plan" variant="ochre">Plan your journey</ButtonLink>
-            <TalkButton topic="market:kenya" className={`${btnBase} ${variants.light}`}>Talk to us</TalkButton>
+        <div className="panel on-dark grid bg-forest-900 text-ivory-50 md:grid-cols-2">
+          <div className="relative aspect-[3/2] md:aspect-auto md:min-h-[34rem]"><Photo id="keSamburu" sizes="(min-width:768px) 50vw, 100vw" /></div>
+          <div className="flex flex-col items-start justify-center px-6 py-12 md:px-12 lg:px-16">
+            <h2 id="ke-begin" data-reveal className="display max-w-[14ch] text-[clamp(2.5rem,1rem+3.6vw,5rem)] leading-[0.95]">Plan Kenya with <em className="text-ochre-300">someone who knows it.</em></h2>
+            <p data-reveal style={{ ['--i' as string]: 1 }} className="mt-6 max-w-[42ch] text-lead text-ivory-50">Tell us when you can travel and what you’d love to see. A person replies with ideas for the route, the season and where to stay.</p>
+            <div data-reveal style={{ ['--i' as string]: 2 }} className="mt-8 flex flex-wrap gap-2.5">
+              <ButtonLink href="/plan" variant="ochre">Plan your journey</ButtonLink>
+              <TalkButton topic="market:kenya" className={`${btnBase} ${variants.light}`}>Talk to us</TalkButton>
+            </div>
           </div>
         </div>
       </section>

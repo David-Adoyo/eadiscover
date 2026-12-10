@@ -35,12 +35,13 @@ export function Photo({ id, sizes, className = '', priority, alt, usePortrait, p
 }
 
 /** Art-directed <picture>: portrait crop below 768px, landscape above. Used for the LCP hero. */
-export function ArtDirected({ id, className = '', alt, position, priority = true }: { id: ImageId; className?: string; alt?: string; position?: string; priority?: boolean }) {
-  const im = img[id];
+export function ArtDirected({ id, desktopId, className = '', alt, position, priority = true }: { id: ImageId; desktopId?: ImageId; className?: string; alt?: string; position?: string; priority?: boolean }) {
+  const im = img[desktopId ?? id];
+  const mi = img[id];
   const common = { alt: alt ?? im.alt, quality: 70, priority };
   const { props: desk } = getImageProps({ ...common, src: im.src, width: im.width, height: im.height, sizes: '100vw' });
-  const mob = 'portrait' in im && im.portrait
-    ? getImageProps({ ...common, quality: 60, src: im.portrait.src, width: im.portrait.width, height: im.portrait.height, sizes: '100vw' }).props
+  const mob = 'portrait' in mi && mi.portrait
+    ? getImageProps({ ...common, quality: 60, src: mi.portrait.src, width: mi.portrait.width, height: mi.portrait.height, sizes: '100vw' }).props
     : null;
   return (
     <picture>

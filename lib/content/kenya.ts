@@ -40,7 +40,7 @@ export const regions: { id: Region; name: string; line: string }[] = [
 
 export type Place = { slug: string; name: string; region: Region; image: ImageId; line: string; note?: string; source?: SourceKey; position?: string };
 export const places: Place[] = [
-  { slug: 'maasai-mara', name: 'Maasai Mara', region: 'savannah', image: 'keMaraLion', position: '50% 40%', line: 'Open grassland on the Tanzanian border. River crossings usually draw the herds from July into October, and the reserve is ringed by Maasai-owned conservancies.', source: 'migration' },
+  { slug: 'maasai-mara', name: 'Maasai Mara', region: 'savannah', image: 'keMaraLion', position: '50% 66%', line: 'Open grassland on the Tanzanian border. River crossings usually draw the herds from July into October, and the reserve is ringed by Maasai-owned conservancies.', source: 'migration' },
   { slug: 'amboseli', name: 'Amboseli', region: 'savannah', image: 'kenya', line: 'Swamps and springs below Kilimanjaro keep elephants on the plain, and on clear mornings the mountain fills the southern sky.' },
   { slug: 'tsavo', name: 'Tsavo', region: 'savannah', image: 'keTsavo', line: 'A vast two-part wilderness of red earth, lava flows and baobabs, where you can drive for an hour and see no one else.' },
   { slug: 'nairobi', name: 'Nairobi', region: 'savannah', image: 'keNairobi', position: '60% 50%', line: 'A national park on the city’s edge, with giraffes and rhinos grazing in front of the skyline. An easy first or last afternoon.' },
