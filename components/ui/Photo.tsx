@@ -13,7 +13,7 @@ type Props = {
 };
 
 /** Every photograph goes through here: local file, blur-up placeholder, correct sizes. */
-export function Photo({ id, sizes, className = '', priority, alt, usePortrait, position, quality = 70 }: Props) {
+export function Photo({ id, sizes, className = '', priority, alt, usePortrait, position, quality }: Props) {
   const im = img[id];
   const p = 'portrait' in im && usePortrait ? im.portrait : null;
   const src = p ?? im;
@@ -24,7 +24,7 @@ export function Photo({ id, sizes, className = '', priority, alt, usePortrait, p
       height={src.height}
       alt={alt ?? im.alt}
       sizes={sizes}
-      quality={quality}
+      quality={quality ?? (priority ? 70 : 80)}
       priority={priority}
       placeholder="blur"
       blurDataURL={im.blurDataURL}
@@ -38,10 +38,10 @@ export function Photo({ id, sizes, className = '', priority, alt, usePortrait, p
 export function ArtDirected({ id, desktopId, className = '', alt, position, priority = true }: { id: ImageId; desktopId?: ImageId; className?: string; alt?: string; position?: string; priority?: boolean }) {
   const im = img[desktopId ?? id];
   const mi = img[id];
-  const common = { alt: alt ?? im.alt, quality: 70, priority };
+  const common = { alt: alt ?? im.alt, quality: priority ? 75 : 80, priority };
   const { props: desk } = getImageProps({ ...common, src: im.src, width: im.width, height: im.height, sizes: '100vw' });
   const mob = 'portrait' in mi && mi.portrait
-    ? getImageProps({ ...common, quality: 60, src: mi.portrait.src, width: mi.portrait.width, height: mi.portrait.height, sizes: '100vw' }).props
+    ? getImageProps({ ...common, quality: 70, src: mi.portrait.src, width: mi.portrait.width, height: mi.portrait.height, sizes: '100vw' }).props
     : null;
   return (
     <picture>

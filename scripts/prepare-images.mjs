@@ -1,5 +1,6 @@
 // Usage: node scripts/prepare-images.mjs <source-dir>
-// <source-dir> holds crop/*.jpg (licensed library) and user/*.jpg (owner-supplied).
+// <source-dir> holds orig/<unsplash-id>.jpg (originals, 3200px, fetched from images.unsplash.com)
+// and user/*.jpg (owner-supplied). Masters are downscaled once with a light sharpen.
 // Writes optimised masters to /public/images, a typed manifest and the asset register.
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
@@ -12,12 +13,13 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const out = {};
 const today = new Date().toISOString().slice(0, 10);
 const portraitIds = new Set(['heroDawn', 'heroDay', 'heroGolden', 'heroNight', 'kenya', 'tanzania', 'zanzibar', 'uganda', 'rwanda', 'keMaraDawn', 'xpDhow']);
+const SHARPEN = { sigma: 0.55, m1: 0.6, m2: 1.6 };
 const focus = { kenya: 0.55, tanzania: 0.5, zanzibar: 0.47, uganda: 0.35, rwanda: 0.5 };
 
 async function write(pipeline, rel) {
   const abs = path.join(root, 'public/images', rel + '.jpg');
   await fs.mkdir(path.dirname(abs), { recursive: true });
-  const info = await pipeline.jpeg({ quality: 82, mozjpeg: true, progressive: true }).toFile(abs);
+  const info = await pipeline.sharpen(SHARPEN).jpeg({ quality: 85, mozjpeg: true, progressive: true }).toFile(abs);
   return { src: '/images/' + rel + '.jpg', width: info.width, height: info.height, bytes: info.size };
 }
 async function blur(buf) {
@@ -30,7 +32,7 @@ for (const im of images) {
   const base = sharp(buf).rotate();
   const meta = await base.metadata();
   const isHero = im.id.startsWith('hero');
-  const maxW = isHero ? 2560 : 1800;
+  const maxW = 2560;
   const main = await write(sharp(buf).rotate().resize({ width: Math.min(maxW, meta.width) }), im.file);
   const entry = { ...main, alt: im.alt, credit: im.creator, ref: im.ref, location: im.location, blurDataURL: await blur(buf) };
   if (portraitIds.has(im.id)) {
@@ -38,7 +40,7 @@ for (const im of images) {
     const h = meta.height, w = Math.round(h * ratio);
     const fx = im.mobileFocus ?? focus[im.id] ?? 0.5;
     const left = Math.max(0, Math.min(meta.width - w, Math.round(meta.width * fx - w / 2)));
-    const p = await write(sharp(buf).rotate().extract({ left, top: 0, width: w, height: h }).resize({ width: Math.min(w, 1200) }), im.file + '-portrait');
+    const p = await write(sharp(buf).rotate().extract({ left, top: 0, width: w, height: h }).resize({ width: Math.min(w, 1400) }), im.file + '-portrait');
     entry.portrait = { src: p.src, width: p.width, height: p.height, bytes: p.bytes };
   }
   out[im.id] = entry;
@@ -55,7 +57,7 @@ const rows = [['filename', 'subject', 'location', 'source', 'creator', 'licence 
 for (const im of images) {
   const files = ['public/images/' + im.file + '.jpg'];
   if (out[im.id].portrait) files.push('public/images/' + im.file + '-portrait.jpg');
-  for (const f of files) rows.push([f, im.subject, im.location, im.ref.startsWith('http') ? 'Unsplash' : 'Owner-supplied', im.creator, im.licence, im.licenceUrl + (im.ref.startsWith('http') ? ' | ' + im.ref : ' | ' + im.ref), im.attribution, 'N', im.creator === 'Owner-supplied' ? '2026-12-09' : '2026-12-09', im.pages]);
+  for (const f of files) rows.push([f, im.subject, im.location, im.ref.startsWith('http') ? 'Unsplash' : 'Owner-supplied', im.creator, im.licence, im.licenceUrl + (im.ref.startsWith('http') ? ' | ' + im.ref : ' | ' + im.ref), im.attribution, 'N', im.creator === 'Owner-supplied' ? '2026-12-09' : '2026-12-10', im.pages]);
 }
 await fs.mkdir(path.join(root, 'docs'), { recursive: true });
 await fs.writeFile(path.join(root, 'docs/asset-register.csv'), rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n');

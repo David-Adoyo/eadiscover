@@ -1,5 +1,10 @@
 # Status — all six stages built; launch needs the owner
 
+## Sharper photographs (v0.7.4, 10 Dec 2026)
+- All licensed photos rebuilt from originals (3200px source, 2560px masters, light sharpen, display quality 80). New photos for Uganda (Bwindi gorilla, Murchison rainbow), Rwanda (hills aerial, gorilla, Lake Kivu, Kigali) and Kenya (Diani beach, Lewa rhino).
+- Default environment now allows images.unsplash.com, unsplash.com, upload.wikimedia.org, commons.wikimedia.org and open.er-api.com (added at the owner's request).
+- Owner photos are 2000px; larger originals from the owner would improve the golden-hour hero, Zanzibar, wildlife and mountains images.
+
 ## Logo and favicon (v0.7.3, 10 Dec 2026)
 - Owner-supplied logo traced to vector, grid removed, recoloured to the palette; installed in header, mobile menu, footer and the homepage "Begin" panel. Favicon and app icons redrawn from the emblem (simplified for small sizes).
 - Owner to confirm they hold the rights to the logo artwork (logged in `docs/asset-register.csv` as owner-supplied).

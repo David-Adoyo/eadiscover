@@ -65,7 +65,7 @@ export const markets: Market[] = [
     line: 'Volcanoes and gorillas by morning, Kigali’s galleries and kitchens by night.',
     bestFor: ['Gorillas', 'City', 'Lakes'],
     topDestinations: [
-      { name: 'Volcanoes National Park', slug: 'volcanoes', image: 'rwVolcanoes' }, { name: 'Kigali', slug: 'kigali', image: 'heroNight' },
+      { name: 'Volcanoes National Park', slug: 'volcanoes', image: 'rwVolcanoes' }, { name: 'Kigali', slug: 'kigali', image: 'rwKigali' },
       { name: 'Lake Kivu', slug: 'lake-kivu', image: 'rwKivu' }, { name: 'Nyungwe', slug: 'nyungwe', image: 'rwNyungwe' },
     ],
   },

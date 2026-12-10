@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [390, 640, 828, 1080, 1280, 1600, 1920, 2560],
     imageSizes: [96, 160, 256, 384],
-    qualities: [60, 70, 75],
+    qualities: [60, 70, 75, 80],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Partner photos, served from Supabase Storage's public bucket.
     remotePatterns: supabase ? [{ protocol: 'https', hostname: new URL(supabase).hostname, pathname: '/storage/v1/object/public/public-media/**' }] : [],

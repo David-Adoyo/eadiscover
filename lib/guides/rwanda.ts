@@ -45,7 +45,7 @@ export const rwanda: Guide = {
   placesHeading: 'Four places *to begin*',
   places: [
     { slug: 'volcanoes', name: 'Volcanoes National Park', region: 'north', image: 'rwVolcanoes', line: 'Bamboo and cloud forest on the Virunga volcanoes, where habituated gorilla families can each be visited by small groups for one hour a day.', source: 'permits' },
-    { slug: 'kigali', name: 'Kigali', region: 'north', image: 'heroNight', line: 'A calm, hilly capital that is easy to explore. Give it a day for the Kigali Genocide Memorial, the markets and the restaurants.' },
+    { slug: 'kigali', name: 'Kigali', region: 'north', image: 'rwKigali', line: 'A calm, hilly capital that is easy to explore. Give it a day for the Kigali Genocide Memorial, the markets and the restaurants.' },
     { slug: 'lake-kivu', name: 'Lake Kivu', region: 'west', image: 'rwKivu', position: '50% 60%', line: 'A long, deep lake framed by terraced hills. Swim, kayak between the islands, or rest for a few days after trekking.', note: 'UK advice is against all but essential travel within 10km of the DRC border in Rusizi District, including the Lake Kivu islands there. Karongi (Kibuye) and Rubavu are outside that area — check the latest before you book.', source: 'fcdoRegional' },
     { slug: 'nyungwe', name: 'Nyungwe Forest', region: 'west', image: 'rwNyungwe', line: 'One of Africa’s oldest mountain rainforests, with chimpanzees, monkeys and a canopy walkway. On UNESCO’s World Heritage List since 2023.', source: 'unescoNyungwe' },
   ],

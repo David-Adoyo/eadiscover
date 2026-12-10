@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.4 — Sharper photographs and new Uganda, Rwanda and Kenya images (Dec 2026)
+
+### Changed
+- **Every licensed photo re-made from the photographer's original file.** Earlier copies were captured from Unsplash's on-screen preview and compressed twice, which made them soft. Originals are now downloaded at 3200px, downscaled once to 2560px with a light sharpen, and saved at higher quality. Display quality raised from 70 to 80 (70–75 for the first photo on a page, to keep it fast on phones).
+- **Uganda:** the country photo is now a mountain gorilla met on a trek in Bwindi (Emmy Shingiro), replacing the dark, hard-to-read close-up. Bwindi has a new close-up (Gabriel Schumacher) and Murchison Falls now shows the rainbow over the falls (Jonathan Göhner).
+- **Rwanda:** new country photo of green hills from the air (Rowan Simpson); a colour mountain gorilla for Volcanoes National Park (Magdalena Kula Manchee); Lake Kivu (Serrah Galos); and Kigali's own photo of Nyamirambo's rooftops (Protais Benjamin Mugenzi) instead of reusing the skyline.
+- **Kenya:** Diani now shows its beach rather than a hotel garden (Ezekiel Kilimo); Laikipia shows a black rhino at Lewa (David Clode).
+- `scripts/fetch-originals.sh` and `scripts/unsplash-originals.tsv` re-download every original, so the set can be rebuilt.
+
+### Checks
+- No broken images and 0 accessibility issues on the homepage, the Uganda, Rwanda and Kenya guides, Bwindi and Kigali, at 1440 and 390px.
+- Phone speed (warm): homepage 99, Kenya 99, Rwanda 97, Uganda 96. First-photo load on a simulated slow phone is 1.7–2.0s on the homepage and Kenya, 2.5–2.6s on Rwanda and Uganda (target 2.0s).
+- Owner-supplied photos (golden-hour elephants, Zanzibar jetty, elephant herd, Kilimanjaro) are only 2000px wide as supplied; they were re-processed with the same sharpening but larger originals would look better.
+
 ## 0.7.3 — New logo and favicon (Dec 2026)
 
 ### Changed
