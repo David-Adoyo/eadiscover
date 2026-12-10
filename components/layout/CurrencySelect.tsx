@@ -7,13 +7,13 @@ export function CurrencySelect() {
   const [cur, setCur] = useState<Currency>('USD');
   useEffect(() => { const v = localStorage.getItem('ead:currency') as Currency | null; if (v && site.currencies.includes(v)) setCur(v); }, []);
   return (
-    <label className="inline-flex items-center gap-3 text-[0.875rem] text-ivory-50/75">
+    <label className="inline-flex items-center gap-3 text-[0.875rem] text-stone-600">
       Currency
       <span className="relative">
         <select
           value={cur}
           onChange={(e) => { const v = e.target.value as Currency; setCur(v); localStorage.setItem('ead:currency', v); }}
-          className="min-h-11 appearance-none rounded-[3px] border border-ivory-50/25 bg-transparent py-2 pl-3 pr-9 text-ivory-50 outline-none focus-visible:border-ochre-500"
+          className="min-h-11 appearance-none rounded-[10px] border border-forest-900/15 bg-sand-100 py-2 pl-3 pr-9 text-forest-900 outline-none focus-visible:border-forest-900"
         >
           {site.currencies.map((c) => <option key={c} value={c} className="text-charcoal-900">{c}</option>)}
         </select>

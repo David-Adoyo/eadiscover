@@ -8,7 +8,7 @@ export function MotionDemo() {
   const [on, setOn] = useState(false);
   return (
     <div>
-      <button type="button" onClick={() => setOn((o) => !o)} className="press min-h-11 rounded-[3px] bg-forest-900 px-5 text-ivory-50">Play</button>
+      <button type="button" onClick={() => setOn((o) => !o)} className="press min-h-11 rounded-[10px] bg-forest-900 px-5 text-ivory-50">Play</button>
       <ul className="mt-6 space-y-3">
         {tokens.map(([n, d, e]) => (
           <li key={n} className="grid grid-cols-[12rem_1fr] items-center gap-4 text-[0.875rem]">

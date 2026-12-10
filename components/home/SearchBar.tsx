@@ -54,7 +54,7 @@ function WhereField({ value, onChange, onPick, dark = false }: { value: string; 
         className={`mt-1 w-full bg-transparent text-[1rem] outline-none placeholder:text-stone-600/80 ${dark ? '' : 'text-charcoal-900'}`}
       />
       {open && list.length > 0 && (
-        <ul id={`${id}-lb`} role="listbox" className="absolute left-0 top-full z-30 mt-4 max-h-80 w-[min(26rem,calc(100vw-3rem))] overflow-auto rounded-[4px] border border-forest-900/10 bg-white p-1.5 text-charcoal-900 shadow-[0_24px_48px_-24px_rgba(23,45,41,0.35)]">
+        <ul id={`${id}-lb`} role="listbox" className="absolute left-0 top-full z-30 mt-4 max-h-80 w-[min(26rem,calc(100vw-3rem))] overflow-auto rounded-[16px] border border-forest-900/10 bg-white p-1.5 text-charcoal-900 shadow-[0_24px_48px_-24px_rgba(23,45,41,0.35)]">
           {!value && <li className="px-3 pb-1 pt-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-stone-600" role="presentation">Popular</li>}
           {list.map((s, i) => (
             <li
@@ -63,7 +63,7 @@ function WhereField({ value, onChange, onPick, dark = false }: { value: string; 
               role="option"
               aria-selected={i === active}
               onMouseDown={(e) => { e.preventDefault(); onPick(s.value); setOpen(false); }}
-              className={`flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-[3px] px-3 py-2 ${i === active ? 'bg-sand-200' : 'hover:bg-sand-100'}`}
+              className={`flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-[10px] px-3 py-2 ${i === active ? 'bg-sand-200' : 'hover:bg-sand-100'}`}
             >
               <span className="font-medium text-forest-900">{s.label}</span>
               <span className="text-[0.8125rem] text-stone-600">{s.sub}</span>
@@ -117,7 +117,7 @@ function WhoField({ q, setQ }: { q: Q; setQ: (f: (q: Q) => Q) => void }) {
         <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-30 mt-4 w-80 rounded-[4px] border border-forest-900/10 bg-white p-4 shadow-[0_24px_48px_-24px_rgba(23,45,41,0.35)]">
+        <div className="absolute right-0 top-full z-30 mt-4 w-80 rounded-[16px] border border-forest-900/10 bg-white p-4 shadow-[0_24px_48px_-24px_rgba(23,45,41,0.35)]">
           <Stepper label="Adults" hint="Ages 18+" value={q.adults} min={1} onChange={(n) => setQ((x) => ({ ...x, adults: n }))} />
           <Stepper label="Children" hint="Ages 0–17" value={q.children} min={0} onChange={(n) => setQ((x) => ({ ...x, children: n }))} />
         </div>
@@ -136,7 +136,7 @@ export function MobileSearch() {
   const close = useCallback(() => setSheet(false), []);
   return (
     <>
-      <button type="button" onClick={() => { setMounted(true); setSheet(true); }} onPointerEnter={() => setMounted(true)} aria-haspopup="dialog" className="press flex min-h-14 w-full items-center gap-3 rounded-[4px] bg-ivory-50 px-4 text-left text-forest-900 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]">
+      <button type="button" onClick={() => { setMounted(true); setSheet(true); }} onPointerEnter={() => setMounted(true)} aria-haspopup="dialog" className="press flex min-h-14 w-full items-center gap-3 rounded-[16px] bg-ivory-50 px-4 text-left text-forest-900 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]">
         {searchIcon}
         <span className="flex-1"><span className="block text-[0.9375rem] font-medium">Where to?</span><span className="block text-[0.8125rem] text-stone-600">Anywhere · Any month · 2 adults</span></span>
       </button>
@@ -149,15 +149,15 @@ export function MobileSearch() {
             </button>
           </div>
           <div className="mt-6 space-y-3">
-            <div className="rounded-[4px] border border-forest-900/15 bg-white px-4 py-3"><WhereField value={q.where} onChange={(v) => setQ((x) => ({ ...x, where: v }))} onPick={(v) => setQ((x) => ({ ...x, where: v }))} /></div>
-            <div className="rounded-[4px] border border-forest-900/15 bg-white px-4 py-3"><WhenField value={q.when} onChange={(v) => setQ((x) => ({ ...x, when: v }))} /></div>
-            <div className="rounded-[4px] border border-forest-900/15 bg-white px-4 py-2">
+            <div className="rounded-[16px] border border-forest-900/15 bg-white px-4 py-3"><WhereField value={q.where} onChange={(v) => setQ((x) => ({ ...x, where: v }))} onPick={(v) => setQ((x) => ({ ...x, where: v }))} /></div>
+            <div className="rounded-[16px] border border-forest-900/15 bg-white px-4 py-3"><WhenField value={q.when} onChange={(v) => setQ((x) => ({ ...x, when: v }))} /></div>
+            <div className="rounded-[16px] border border-forest-900/15 bg-white px-4 py-2">
               <Stepper label="Adults" hint="Ages 18+" value={q.adults} min={1} onChange={(n) => setQ((x) => ({ ...x, adults: n }))} />
               <Stepper label="Children" hint="Ages 0–17" value={q.children} min={0} onChange={(n) => setQ((x) => ({ ...x, children: n }))} />
             </div>
           </div>
           <div className="mt-auto pt-8">
-            <button type="submit" className="press flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[3px] bg-forest-900 font-medium text-ivory-50">{searchIcon} Search</button>
+            <button type="submit" className="press flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[10px] bg-forest-900 font-medium text-ivory-50">{searchIcon} Search</button>
           </div>
         </form>
       </Sheet>}
@@ -169,13 +169,13 @@ export function MobileSearch() {
 export function DesktopSearch() {
   const { q, setQ, submit } = useQuery();
   return (
-    <form role="search" aria-label="Discover" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex items-stretch rounded-[4px] bg-ivory-50 p-2 text-forest-900 shadow-[0_32px_64px_-32px_rgba(23,45,41,0.45)]">
-      <div className="flex-[1.5] rounded-[3px] px-5 py-3 transition-colors focus-within:bg-sand-100 hover:bg-sand-100/70"><WhereField value={q.where} onChange={(v) => setQ((x) => ({ ...x, where: v }))} onPick={(v) => setQ((x) => ({ ...x, where: v }))} /></div>
+    <form role="search" aria-label="Discover" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex items-stretch rounded-[16px] bg-ivory-50 p-2 text-forest-900 shadow-[0_32px_64px_-32px_rgba(23,45,41,0.45)]">
+      <div className="flex-[1.5] rounded-[10px] px-5 py-3 transition-colors focus-within:bg-sand-100 hover:bg-sand-100/70"><WhereField value={q.where} onChange={(v) => setQ((x) => ({ ...x, where: v }))} onPick={(v) => setQ((x) => ({ ...x, where: v }))} /></div>
       <div className="my-3 w-px bg-forest-900/12" aria-hidden />
-      <div className="flex-1 rounded-[3px] px-5 py-3 transition-colors focus-within:bg-sand-100 hover:bg-sand-100/70"><WhenField value={q.when} onChange={(v) => setQ((x) => ({ ...x, when: v }))} /></div>
+      <div className="flex-1 rounded-[10px] px-5 py-3 transition-colors focus-within:bg-sand-100 hover:bg-sand-100/70"><WhenField value={q.when} onChange={(v) => setQ((x) => ({ ...x, when: v }))} /></div>
       <div className="my-3 w-px bg-forest-900/12" aria-hidden />
-      <div className="flex-1 rounded-[3px] px-5 py-3 transition-colors focus-within:bg-sand-100 hover:bg-sand-100/70"><WhoField q={q} setQ={setQ} /></div>
-      <button type="submit" className="press ml-2 inline-flex min-w-32 items-center justify-center gap-2.5 rounded-[3px] bg-forest-900 px-6 font-medium text-ivory-50 transition-colors hover:bg-forest-700 lg:min-w-36">
+      <div className="flex-1 rounded-[10px] px-5 py-3 transition-colors focus-within:bg-sand-100 hover:bg-sand-100/70"><WhoField q={q} setQ={setQ} /></div>
+      <button type="submit" className="press ml-2 inline-flex min-w-32 items-center justify-center gap-2.5 rounded-[10px] bg-forest-900 px-6 font-medium text-ivory-50 transition-colors hover:bg-forest-700 lg:min-w-36">
         {searchIcon} Search
       </button>
     </form>

@@ -12,7 +12,7 @@ export function InterestForm({ kind = 'interest', topic, cta = 'Keep me posted',
   const ok = useRef<HTMLParagraphElement>(null);
   useEffect(() => { if (state.message) announce(state.message); if (state.status === 'ok') ok.current?.focus(); }, [state]);
   const dark = tone === 'dark';
-  const field = `mt-2 block min-h-12 w-full rounded-[3px] border px-4 text-base outline-none transition-[border-color,box-shadow] duration-[var(--duration-fast)] ${dark ? 'border-ivory-50/25 bg-forest-950/40 text-ivory-50 placeholder:text-ivory-50/45 focus:border-ochre-500 focus:shadow-[0_0_0_1px_var(--color-ochre-500)]' : 'border-forest-900/20 bg-white text-charcoal-900 placeholder:text-stone-600/70 focus:border-forest-900 focus:shadow-[0_0_0_1px_var(--color-forest-900)]'}`;
+  const field = `mt-2 block min-h-12 w-full rounded-[10px] border px-4 text-base outline-none transition-[border-color,box-shadow] duration-[var(--duration-fast)] ${dark ? 'border-ivory-50/25 bg-forest-950/40 text-ivory-50 placeholder:text-ivory-50/45 focus:border-ochre-500 focus:shadow-[0_0_0_1px_var(--color-ochre-500)]' : 'border-forest-900/20 bg-white text-charcoal-900 placeholder:text-stone-600/70 focus:border-forest-900 focus:shadow-[0_0_0_1px_var(--color-forest-900)]'}`;
   const label = `text-[0.8125rem] font-medium ${dark ? 'text-ivory-50/85' : 'text-forest-900'}`;
   const err = `mt-1.5 text-[0.8125rem] ${dark ? 'text-ochre-300' : 'text-error'}`;
 

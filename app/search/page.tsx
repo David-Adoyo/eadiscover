@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <section aria-labelledby="r-cats">
             <h2 id="r-cats" className="eyebrow text-ochre-700">Experiences</h2>
             <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-              {r.categories.map((c) => <li key={c.slug}><Link href={`/experiences/${c.slug}`} className="group block"><div className="relative aspect-square overflow-hidden rounded-[4px]"><Photo id={c.image} sizes="20vw" className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04]" /></div><p className="display mt-2 text-[1.375rem] text-forest-900">{c.name}</p></Link></li>)}
+              {r.categories.map((c) => <li key={c.slug}><Link href={`/experiences/${c.slug}`} className="group block"><div className="relative aspect-square overflow-hidden rounded-[16px]"><Photo id={c.image} sizes="20vw" className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04]" /></div><p className="display mt-2 text-[1.375rem] text-forest-900">{c.name}</p></Link></li>)}
             </ul>
           </section>
         )}
@@ -52,7 +52,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <section aria-labelledby="r-list">
             <h2 id="r-list" className="eyebrow text-ochre-700">Sample listings</h2>
             <ul className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {r.listings.map((l) => <li key={l.id}><Link href={`/experiences/${l.category}/${l.id}`} className="group block"><div className="relative aspect-[4/5] overflow-hidden rounded-[4px]"><Photo id={l.image} sizes="25vw" className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04]" /><SampleBadge className="absolute left-3 top-3" /></div><p className="mt-3 text-[0.8125rem] text-stone-600">{l.place}</p><h3 className="display text-[1.5rem] leading-tight text-forest-900">{l.title}</h3></Link></li>)}
+              {r.listings.map((l) => <li key={l.id}><Link href={`/experiences/${l.category}/${l.id}`} className="group block"><div className="relative aspect-[4/5] overflow-hidden rounded-[16px]"><Photo id={l.image} sizes="25vw" className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04]" /><SampleBadge className="absolute left-3 top-3" /></div><p className="mt-3 text-[0.8125rem] text-stone-600">{l.place}</p><h3 className="display text-[1.5rem] leading-tight text-forest-900">{l.title}</h3></Link></li>)}
             </ul>
           </section>
         )}

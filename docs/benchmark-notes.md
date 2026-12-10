@@ -12,3 +12,14 @@ Reference studied for craft only, never copied: **Mammut Local Adventure** (`loc
 | Full-screen story slides with progress bars | Strong storytelling | Not adopted for Stage 2 (auto-advance conflicts with 5.7); progress-bar indicator reused in the listings carousel |
 
 Other benchmarks named in the brief (Section 1) inform tone: restraint, generous whitespace, honest labelling.
+
+
+## pebblelife.com (adopted reference, Dec 2026)
+Patterns adapted, not copied:
+- Centred oversized headline sitting on an inset, rounded media frame that becomes full-bleed.
+- Warm off-white page, dark olive text, one warm accent button plus a dark button.
+- Tall cards with an inset light caption tab at the bottom.
+- "One space. Many lives."-style tabbed carousel: wide photo, inset text panel, peeking next slide, square arrow buttons.
+- Large closing photo panel with centred mark, headline and two buttons, then a sand footer with sign-up and link columns.
+- Slide-out side panel for talking to a person.
+Not adopted: testimonials carousel (we have no real travellers yet), FAQ accordion on the homepage (kept to four pages), the chat assistant.

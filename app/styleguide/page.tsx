@@ -43,10 +43,10 @@ export default function Styleguide() {
       <Section title="Logo directions">
         <div className="grid gap-6 md:grid-cols-3">
           {directions.map((x) => (
-            <figure key={x.d} className="rounded-[4px] border border-forest-900/12 bg-white p-6">
+            <figure key={x.d} className="rounded-[16px] border border-forest-900/12 bg-white p-6">
               <div className="flex items-center gap-6 text-forest-900"><Symbol direction={x.d} className="h-16 w-16" title={x.name} /><Symbol direction={x.d} className="h-6 w-6" /></div>
               <div className="mt-6 text-forest-900"><Logo direction={x.d} /></div>
-              <div className="mt-4 rounded-[3px] bg-forest-900 p-4 text-ivory-50"><Logo direction={x.d} /></div>
+              <div className="mt-4 rounded-[10px] bg-forest-900 p-4 text-ivory-50"><Logo direction={x.d} /></div>
               <figcaption className="mt-5"><p className="font-semibold text-forest-900">{x.name}</p><p className="mt-2 text-[0.9375rem] text-stone-600">{x.why}</p></figcaption>
             </figure>
           ))}
@@ -59,7 +59,7 @@ export default function Styleguide() {
           {Object.entries(scales).map(([name, hexes]) => (
             <div key={name} className="grid grid-cols-[6rem_1fr] items-center gap-4">
               <p className="font-medium text-forest-900">{name}</p>
-              <ul className="grid grid-cols-10 overflow-hidden rounded-[3px]">
+              <ul className="grid grid-cols-10 overflow-hidden rounded-[10px]">
                 {hexes.map((h, i) => <li key={h} className="h-16 p-2 text-[0.625rem] leading-tight" style={{ background: h, color: contrast('#000000', h) >= contrast('#FFFFFF', h) ? '#000000' : '#FFFFFF' }}>{steps[i]}<br />{h}</li>)}
               </ul>
             </div>
@@ -81,7 +81,7 @@ export default function Styleguide() {
       <Section title="Typography">
         <div className="space-y-6 text-forest-900">
           <p className="display text-display-xl">Display XL <em>italic</em></p>
-          <p className="display text-display-lg">Display LG — Cormorant Garamond</p>
+          <p className="display text-display-lg">Display LG — Inter Tight, Cormorant italic accent</p>
           <p className="display text-display-md">Display MD <em>never below 24px</em></p>
           <p className="display text-display-sm">Display SM — card titles</p>
           <p className="text-lead text-charcoal-900">Lead — Inter. Watch two million wildebeest cross the Mara River.</p>
@@ -98,7 +98,7 @@ export default function Styleguide() {
         <div className="flex flex-wrap items-center gap-4">
           <Button arrow>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="ochre" arrow>Ochre</Button><Button loading>Loading</Button><Button disabled>Disabled</Button><ButtonLink href="/styleguide" variant="text">Text link</ButtonLink>
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4 rounded-[4px] bg-forest-900 p-6 on-dark"><Button variant="light" arrow>Light</Button><Button variant="outline-light">Outline light</Button><Button variant="ochre">Ochre on forest</Button></div>
+        <div className="mt-6 flex flex-wrap items-center gap-4 rounded-[16px] bg-forest-900 p-6 on-dark"><Button variant="light" arrow>Light</Button><Button variant="outline-light">Outline light</Button><Button variant="ochre">Ochre on forest</Button></div>
       </Section>
 
       <Section title="Badges, verification & save">
@@ -106,14 +106,14 @@ export default function Styleguide() {
       </Section>
 
       <Section title="Discovery search">
-        <div className="rounded-[4px] bg-forest-900 p-6"><DesktopSearch /></div>
-        <div className="mt-6 max-w-sm rounded-[4px] bg-forest-900 p-6"><MobileSearch /></div>
+        <div className="rounded-[16px] bg-forest-900 p-6"><DesktopSearch /></div>
+        <div className="mt-6 max-w-sm rounded-[16px] bg-forest-900 p-6"><MobileSearch /></div>
       </Section>
 
       <Section title="Forms">
         <div className="grid gap-8 md:grid-cols-2">
-          <div className="rounded-[4px] bg-white p-6"><InterestForm topic="styleguide-demo" withName withMessage /></div>
-          <div className="rounded-[4px] bg-forest-900 p-6 on-dark"><InterestForm topic="styleguide-demo-dark" tone="dark" /></div>
+          <div className="rounded-[16px] bg-white p-6"><InterestForm topic="styleguide-demo" withName withMessage /></div>
+          <div className="rounded-[16px] bg-forest-900 p-6 on-dark"><InterestForm topic="styleguide-demo-dark" tone="dark" /></div>
         </div>
       </Section>
 

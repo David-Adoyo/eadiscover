@@ -15,7 +15,7 @@ export function SavedList() {
       {items.map((l) => (
         <li key={l.id} className="relative">
           <Link href={`/experiences/${l.category}/${l.id}`} className="block">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[4px]"><Photo id={l.image} sizes="25vw" /><SampleBadge className="absolute left-3 top-3" /></div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[16px]"><Photo id={l.image} sizes="25vw" /><SampleBadge className="absolute left-3 top-3" /></div>
             <p className="mt-3 text-[0.8125rem] text-stone-600">{l.place}</p>
             <h2 className="display text-[1.5rem] leading-tight text-forest-900">{l.title}</h2>
           </Link>

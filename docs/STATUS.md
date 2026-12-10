@@ -1,4 +1,26 @@
-# Status — Stages 0–2 complete, paused for homepage approval
+# Status — Stages 1–2 redone in the Pebble direction, paused for approval
+
+## Redesign (v0.3.0, 10 Dec 2026)
+The homepage is now four full-screen pages (Discover · Landscapes · Journeys · Begin) following pebblelife.com's layout and interaction patterns, with our own copy, photos and brand. Details in `docs/CHANGELOG.md`; screenshots at 390/768/1024/1440/1920 in `docs/screenshots/v2-pebble/`.
+
+**Measured (production build, local):**
+| Check | Result |
+|---|---|
+| Lighthouse mobile (3 runs) | Performance 88 (cold run), 100, 99 · A11y 100 · Best practices 100 · SEO 100 |
+| Lighthouse desktop | 100 / 100 / 100 / 100 |
+| LCP / CLS | mobile 1.5 s / 0.001 · desktop 0.4 s / 0.003 |
+| JavaScript transferred (home) | 163 KB (budget 170 KB) |
+| axe | 0 violations on 10 pages × 2 widths, plus the Talk drawer |
+| Console errors | none |
+
+**Self-review fixes this round:** pages 2–3 overflowed one screen at 1440×900 (tightened); the reveal showed the blur placeholder before the photo arrived (now waits up to 700 ms for the image); the closing headline sat on the busy tree (re-cropped, softer scrim); mobile header clipped the menu button (smaller logo, saved icon from 640px); two contrast failures (header eyebrow, dimmed carousel slides).
+
+**Known limits:** at 1024×768 the journey card's button sits near the bottom edge; scroll-driven frame opening needs a browser with `animation-timeline` (others show the inset frame, which is fine).
+
+---
+
+_Original Stage 0–2 report below; design details in it are superseded by the redesign above._
+
 
 _Last updated: 10 Dec 2026_
 

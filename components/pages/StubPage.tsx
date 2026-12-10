@@ -4,8 +4,7 @@ import { Badge, SampleBadge, Verification } from '@/components/ui/Badge';
 import { SaveButton } from '@/components/ui/SaveButton';
 import { Emph } from '@/components/ui/WordReveal';
 import { InterestForm } from '@/components/forms/InterestForm';
-import { ExploreMarkets } from '@/components/home/ExploreMarkets';
-import { ExperienceMosaic } from '@/components/home/ExperienceMosaic';
+import { CategoryGrid, MarketGrid } from './Cards';
 import { categoryBySlug, listings, marketBySlug } from '@/lib/data';
 import type { Stub } from '@/lib/stubs';
 
@@ -21,13 +20,14 @@ export function StubPage({ stub }: { stub: Stub }) {
   const catListings = stub.listingCategory ? listings.filter((l) => l.category === stub.listingCategory) : [];
   return (
     <>
-      <section className="on-dark relative isolate flex min-h-[68svh] items-end overflow-hidden text-ivory-50">
-        <div className="absolute inset-0 -z-10 animate-hero-settle bg-forest-900"><Photo id={stub.image} sizes="100vw" priority position={stub.imagePosition} /></div>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/80 via-forest-950/30 to-forest-950/25" />
-        <div className="wrap pb-14 pt-32 md:pb-20">
-          <p className="eyebrow flex items-center gap-3 text-ivory-50/90"><span className="h-px w-8 bg-ochre-500" aria-hidden />{stub.eyebrow}</p>
-          <h1 className="display mt-5 max-w-[18ch] text-display-lg font-light"><Emph text={stub.title} /></h1>
+      <section className="pt-[var(--header-h)]">
+        <div className="wrap pb-8 pt-[clamp(2rem,7svh,4.5rem)] text-center md:pb-10">
+          <p className="text-[0.9375rem] font-medium text-stone-600">{stub.eyebrow}</p>
+          <h1 className="display mx-auto mt-3 max-w-[18ch] text-display-lg text-forest-900"><Emph text={stub.title} /></h1>
           {stub.sampleNote && <SampleBadge className="mt-6" />}
+        </div>
+        <div className="panel relative mx-3 h-[min(62svh,40rem)] bg-forest-900 md:mx-[var(--gutter)]">
+          <div className="absolute inset-0 animate-hero-settle"><Photo id={stub.image} sizes="100vw" priority position={stub.imagePosition} /></div>
         </div>
       </section>
 
@@ -44,7 +44,7 @@ export function StubPage({ stub }: { stub: Stub }) {
                     return (
                       <li key={c} className="border-b border-forest-900/12">
                         {d ? (
-                          <Link href={`${market!.href}/${d.slug}`} className="group flex min-h-14 items-center justify-between py-3"><span className="display text-[1.5rem] text-forest-900">{c}</span><span className="text-[0.8125rem] text-stone-600 group-hover:text-forest-900">Guide coming →</span></Link>
+                          <Link href={`${market!.href}/${d.slug}`} className="group flex min-h-14 items-center justify-between py-3"><span className="text-[1.25rem] font-semibold tracking-[-0.02em] text-forest-900">{c}</span><span className="text-[0.8125rem] text-stone-600 group-hover:text-forest-900">Guide coming →</span></Link>
                         ) : <p className="flex min-h-14 items-center py-3 text-forest-900">{c}</p>}
                       </li>
                     );
@@ -57,7 +57,7 @@ export function StubPage({ stub }: { stub: Stub }) {
             )}
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="rounded-[4px] bg-sand-100 p-7 md:p-9">
+            <div className="rounded-[var(--radius-panel)] bg-ivory-50 p-7 shadow-[0_1px_2px_rgba(15,30,27,0.06)] md:p-9">
               <Badge tone="outline">Stage {stub.stage} · in progress</Badge>
               <p className="display mt-5 text-display-sm text-forest-900">{stub.form.kind === 'enquiry' ? <>Tell us <em>more</em></> : <>Be the <em>first to know</em></>}</p>
               <div className="mt-6"><InterestForm kind={stub.form.kind ?? 'interest'} topic={stub.form.topic} cta={stub.form.cta} withName={stub.form.withName} withMessage={stub.form.withMessage} consentLabel={stub.form.kind === 'enquiry' ? 'Reply to me by email about this. I can ask you to delete my details at any time.' : undefined} /></div>
@@ -70,19 +70,19 @@ export function StubPage({ stub }: { stub: Stub }) {
       {stub.extra === 'promises' && (
         <section className="section pt-0"><ol className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4">{promises.map(([t, d], i) => (<li key={t} className="border-t border-forest-900/15 pt-5"><span className="text-[0.75rem] font-semibold tracking-[0.14em] text-ochre-700">0{i + 1}</span><h2 className="mt-2 text-[1.125rem] font-semibold text-forest-900">{t}</h2><p className="mt-2 text-stone-600">{d}</p></li>))}</ol></section>
       )}
-      {stub.extra === 'markets' && <ExploreMarkets />}
-      {stub.extra === 'categories' && <ExperienceMosaic />}
+      {stub.extra === 'markets' && <MarketGrid />}
+      {stub.extra === 'categories' && <CategoryGrid />}
       {stub.extra === 'listings' && catListings.length > 0 && (
-        <section className="section bg-sand-100">
+        <section className="section">
           <div className="wrap">
             <h2 className="display text-display-md text-forest-900">Sample <em>{categoryBySlug(stub.listingCategory!)?.name.toLowerCase()}</em> listings</h2>
             <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {catListings.map((l) => (
                 <li key={l.id} className="group relative">
                   <Link href={`/experiences/${l.category}/${l.id}`} className="block">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[4px]"><Photo id={l.image} sizes="(min-width:1024px) 31vw, 50vw" className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04]" /><SampleBadge className="absolute left-3 top-3" /></div>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[16px]"><Photo id={l.image} sizes="(min-width:1024px) 31vw, 50vw" className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04]" /><SampleBadge className="absolute left-3 top-3" /></div>
                     <p className="mt-4 text-[0.8125rem] text-stone-600">{l.place} · {l.duration}</p>
-                    <h3 className="display mt-1 text-[1.625rem] leading-tight text-forest-900">{l.title}</h3>
+                    <h3 className="mt-1 text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] text-forest-900">{l.title}</h3>
                   </Link>
                   <SaveButton id={l.id} label={l.title} className="absolute right-3 top-3" />
                 </li>

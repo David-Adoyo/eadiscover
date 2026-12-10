@@ -35,9 +35,9 @@ export function Photo({ id, sizes, className = '', priority, alt, usePortrait, p
 }
 
 /** Art-directed <picture>: portrait crop below 768px, landscape above. Used for the LCP hero. */
-export function ArtDirected({ id, className = '', alt, position }: { id: ImageId; className?: string; alt?: string; position?: string }) {
+export function ArtDirected({ id, className = '', alt, position, priority = true }: { id: ImageId; className?: string; alt?: string; position?: string; priority?: boolean }) {
   const im = img[id];
-  const common = { alt: alt ?? im.alt, quality: 70, priority: true as const };
+  const common = { alt: alt ?? im.alt, quality: 70, priority };
   const { props: desk } = getImageProps({ ...common, src: im.src, width: im.width, height: im.height, sizes: '100vw' });
   const mob = 'portrait' in im && im.portrait
     ? getImageProps({ ...common, quality: 60, src: im.portrait.src, width: im.portrait.width, height: im.portrait.height, sizes: '100vw' }).props
@@ -47,7 +47,7 @@ export function ArtDirected({ id, className = '', alt, position }: { id: ImageId
       {mob && <source media="(max-width: 767px)" srcSet={mob.srcSet} sizes="100vw" />}
       <source media="(min-width: 768px)" srcSet={desk.srcSet} sizes="100vw" />
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-      <img {...desk} className={`h-full w-full object-cover ${className}`} style={{ ...desk.style, objectPosition: position, backgroundImage: `url(${im.blurDataURL})`, backgroundSize: 'cover' }} fetchPriority="high" />
+      <img {...desk} className={`h-full w-full object-cover ${className}`} style={{ ...desk.style, objectPosition: position, backgroundImage: `url(${im.blurDataURL})`, backgroundSize: 'cover' }} fetchPriority={priority ? 'high' : undefined} loading={priority ? undefined : 'lazy'} />
     </picture>
   );
 }

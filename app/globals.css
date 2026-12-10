@@ -55,7 +55,8 @@
   --color-error: #a33a2b;
   --color-info: #2e5a73;
 
-  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-display: var(--font-tight), 'Inter Tight', var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Fluid type scale */
@@ -67,18 +68,21 @@
   --text-body--line-height: 1.65;
   --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
   --text-lead--line-height: 1.55;
-  --text-display-sm: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
-  --text-display-sm--line-height: 1.12;
-  --text-display-md: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
-  --text-display-md--line-height: 1.04;
-  --text-display-lg: clamp(2.75rem, 1.8rem + 3.8vw, 5.5rem);
-  --text-display-lg--line-height: 0.98;
-  --text-display-xl: clamp(3rem, 1.6rem + 5.6vw, 7.5rem);
-  --text-display-xl--line-height: 0.94;
+  --text-display-sm: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-display-sm--line-height: 1.1;
+  --text-display-md: clamp(2.125rem, 1.5rem + 2.3vw, 3.75rem);
+  --text-display-md--line-height: 1;
+  --text-display-lg: clamp(2.5rem, 1.6rem + 3.6vw, 5.25rem);
+  --text-display-lg--line-height: 0.96;
+  --text-display-xl: clamp(3.25rem, 1.2rem + 7.4vw, 9.5rem);
+  --text-display-xl--line-height: 0.9;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
+  --radius-btn: 10px;
+  --radius-card: 14px;
+  --radius-panel: 22px;
 
   /* Motion tokens (masterplan 5.2) */
   --duration-instant: 100ms;
@@ -93,6 +97,7 @@
   --animate-rise: rise var(--duration-slow) var(--ease-out-premium) both;
   @keyframes hero-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
   @keyframes save-pop { 0% { transform: scale(1); } 35% { transform: scale(1.28); } 70% { transform: scale(0.92); } 100% { transform: scale(1); } }
+  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 }
 
@@ -105,7 +110,7 @@
   }
   html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: calc(var(--header-h) + 1rem); }
   body {
-    background: var(--color-ivory-50);
+    background: var(--color-sand-100);
     color: var(--color-charcoal-900);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -126,9 +131,27 @@
 @layer components {
   .wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--gutter); }
   .section { padding-block: var(--section); }
-  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; }
-  .display em, .display i { font-style: italic; font-weight: 400; }
-  .eyebrow { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+  /* Display: a tight grotesque, set heavy and close. One word may turn into a serif italic accent. */
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.04em; font-feature-settings: 'ss01'; }
+  .display em, .display i { font-family: var(--font-serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; font-size: 1.08em; padding-right: 0.04em; }
+  .panel { border-radius: var(--radius-panel); overflow: hidden; isolation: isolate; }
+  .eyebrow { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .glass { background: color-mix(in oklab, var(--color-forest-950) 50%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+
+  /* Homepage: four full-screen pages that settle into place */
+  html:has(.home-pages) { scroll-snap-type: y proximity; }
+  .home-page { scroll-snap-align: start; min-height: 100svh; }
+
+  /* Hero frame opens to full bleed as you scroll (scroll-driven, no JS) */
+  .hero-frame { clip-path: inset(0 var(--gutter) round var(--radius-panel)); }
+  @supports (animation-timeline: scroll()) {
+    .hero-frame { animation: frame-open linear both; animation-timeline: scroll(root); animation-range: 0 55svh; }
+    .hero-lift { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 45svh; }
+  }
+  @keyframes frame-open { to { clip-path: inset(0 0 round 0); } }
+  @keyframes lift { to { opacity: 0; transform: translateY(-12%) scale(0.97); } }
+  .chip-progress { transform-origin: left; animation: progress var(--dur, 7s) linear both; }
+  .paused .chip-progress { animation-play-state: paused; }
   .measure { max-width: 68ch; }
   .press { transition: transform var(--duration-instant) var(--ease-out-premium); }
   .press:active { transform: scale(0.97); }
@@ -155,4 +178,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
+  .hero-frame, .hero-lift { animation: none !important; }
+  html:has(.home-pages) { scroll-snap-type: none; }
 }
