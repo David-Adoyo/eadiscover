@@ -1,49 +1,26 @@
-import type { SVGProps } from 'react';
-
 /**
- * Three original identity directions (masterplan 3 › Logo system).
- * A — Horizon (recommended, in use): a sun meeting the horizon, its lower half drawn as
- *     the lines of the plains. It is the Living Hero in one mark: every time of day starts here.
- * B — Waypoint: three strokes of a path forming an abstract "E", ending at a point of arrival.
- * C — Meridian: two arcs crossing into a lens — the act of looking closely.
- * None uses a continent outline, animal or borrowed mark.
+ * East Africa Discover logo — owner-supplied artwork (Dec 2026), traced to vector and
+ * recoloured to the site palette: gold map (ochre gradient), forest silhouettes,
+ * ochre "EAST AFRICA". Files live in /public/brand; `-on-dark` versions swap the
+ * silhouettes and lettering to ivory and light ochre for dark backgrounds.
+ * Served as <img> files (not inline SVG) so the detailed paths stay out of every page's HTML.
  */
-export type LogoDirection = 'horizon' | 'waypoint' | 'meridian';
+type Props = { className?: string; tone?: 'light' | 'dark'; alt?: string };
 
-export function Symbol({ direction = 'horizon', title, ...p }: SVGProps<SVGSVGElement> & { direction?: LogoDirection; title?: string }) {
-  const a11y = title ? { role: 'img' as const, 'aria-label': title } : { 'aria-hidden': true as const };
-  if (direction === 'waypoint')
-    return (
-      <svg viewBox="0 0 48 48" fill="none" {...a11y} {...p}>
-        <path d="M10 12h24M10 24h17M10 36h24" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <path d="M10 12v24" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="38" cy="24" r="4" fill="var(--logo-accent, #C18B51)" />
-      </svg>
-    );
-  if (direction === 'meridian')
-    return (
-      <svg viewBox="0 0 48 48" fill="none" {...a11y} {...p}>
-        <path d="M6 24c6-11 30-11 36 0-6 11-30 11-36 0Z" stroke="currentColor" strokeWidth="2.5" />
-        <path d="M24 6c-8 7-8 29 0 36" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="24" cy="24" r="3.5" fill="var(--logo-accent, #C18B51)" />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 48 48" fill="none" {...a11y} {...p}>
-      <path d="M8 26a16 16 0 0 1 32 0Z" fill="var(--logo-accent, #C18B51)" />
-      <path d="M4 26h40" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M10 32.5h28M15 38.5h18M20.5 44h7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-  );
+/** Horizontal lockup: map emblem beside "EAST AFRICA / DISCOVER". Header and menus. */
+export function Logo({ className = 'h-10 w-auto', tone = 'light', alt = 'East Africa Discover' }: Props) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={tone === 'dark' ? '/brand/logo-lockup-on-dark.svg' : '/brand/logo-lockup.svg'} alt={alt} width={666} height={122} className={className} decoding="async" />;
 }
 
-export function Logo({ direction = 'horizon', stacked = false, className = '' }: { direction?: LogoDirection; stacked?: boolean; className?: string }) {
-  return (
-    <span className={`inline-flex items-center ${stacked ? 'flex-col gap-2 text-center' : 'gap-2.5'} ${className}`}>
-      <Symbol direction={direction} className={stacked ? 'h-12 w-12' : 'h-8 w-8 shrink-0'} />
-      <span className="whitespace-nowrap font-display font-semibold leading-none tracking-[-0.04em]" style={{ fontSize: stacked ? '1.75rem' : '1.5rem' }}>
-        East Africa <em className="font-serif text-[1.1em] font-medium italic tracking-[-0.01em]">Discover</em>
-      </span>
-    </span>
-  );
+/** Stacked logo: emblem above the wordmark, as supplied. Footer and large placements. */
+export function LogoStacked({ className = 'h-28 w-auto', tone = 'light', alt = 'East Africa Discover' }: Props) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={tone === 'dark' ? '/brand/logo-stacked-on-dark.svg' : '/brand/logo-stacked.svg'} alt={alt} width={534} height={365} className={className} loading="lazy" decoding="async" />;
+}
+
+/** The map emblem on its own. */
+export function Symbol({ className = 'h-10 w-10', tone = 'light', alt = '' }: Props) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={tone === 'dark' ? '/brand/mark-on-dark.svg' : '/brand/mark.svg'} alt={alt} width={239} height={240} className={className} loading="lazy" decoding="async" />;
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Symbol } from '@/components/brand/Logo';
+import { LogoStacked } from '@/components/brand/Logo';
 import { InterestForm } from '@/components/forms/InterestForm';
 import { categories, markets } from '@/lib/data';
 import { isPlaceholder, site } from '@/config/site';
@@ -24,7 +24,7 @@ export function Footer() {
       <div className="wrap pb-8 pt-16 md:pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Symbol className="h-9 w-9" />
+            <LogoStacked className="h-24 w-auto md:h-28" />
             <h2 className="mt-6 max-w-[16ch] text-[1.625rem] font-semibold leading-[1.08] tracking-[-0.03em]">New journeys and the best seasons, now and then.</h2>
             <div className="mt-6 max-w-md"><InterestForm kind="newsletter" topic="newsletter:footer" cta="Join us" /></div>
             <div className="mt-6 space-y-1 text-[0.875rem] text-stone-600">

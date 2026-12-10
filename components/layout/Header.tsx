@@ -67,7 +67,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
       >
         <div className="wrap flex h-[var(--header-h)] items-center gap-4">
           <Link href="/" className="press -ml-1 rounded-[10px] p-1" aria-label="East Africa Discover — home">
-            <Logo className="[&_span]:!text-[1.15rem] sm:[&_span]:!text-[1.3rem] [&_svg]:h-7 [&_svg]:w-7 sm:[&_svg]:h-8 sm:[&_svg]:w-8" />
+            <Logo alt="" className="h-9 w-auto sm:h-11" />
           </Link>
 
           <nav aria-label="Primary" className="ml-6 hidden xl:block">
@@ -174,7 +174,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
       {menuMounted && <Sheet open={menu} onClose={closeMenu} label="Menu" full tone="dark">
         <nav aria-label="Mobile" className="on-dark px-6 pb-10 pt-2">
           <div className="flex items-center justify-between">
-            <Logo className="text-ivory-50" />
+            <Logo tone="dark" className="h-9 w-auto" />
             <button type="button" onClick={closeMenu} className="press grid h-11 w-11 place-items-center rounded-full border border-ivory-50/20" aria-label="Close menu" data-autofocus>
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
             </button>

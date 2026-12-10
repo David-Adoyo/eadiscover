@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.3 — New logo and favicon (Dec 2026)
+
+### Changed
+- **Owner-supplied logo installed** in place of the interim "Horizon" mark. The artwork (gold East Africa map with savannah silhouettes, "EAST AFRICA / DISCOVER") was traced to vector, the grey grid background removed, and recoloured to the site palette: ochre-gold map gradient, forest silhouettes and "DISCOVER", ochre "EAST AFRICA". Ivory/light-ochre versions for dark backgrounds.
+- Files in `public/brand/`: horizontal lockup (header, mobile menu), stacked logo (footer, style guide), emblem alone (homepage "Begin" panel).
+- **Favicon and app icons** redrawn from the emblem: a simplified gold map with the elephants and buffalo, because the full scene can't be read at 16–32px. `app/icon.svg`, `app/apple-icon.png`, and 192/512/maskable PNGs on a sand tile.
+
+### Checks
+- axe 0 issues and no horizontal scroll on the homepage and Kenya guide at 1440 and 390px.
+
 ## 0.7.2 — Currency converter for trip prices (Dec 2026)
 
 ### Added

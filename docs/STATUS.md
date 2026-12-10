@@ -1,5 +1,9 @@
 # Status — all six stages built; launch needs the owner
 
+## Logo and favicon (v0.7.3, 10 Dec 2026)
+- Owner-supplied logo traced to vector, grid removed, recoloured to the palette; installed in header, mobile menu, footer and the homepage "Begin" panel. Favicon and app icons redrawn from the emblem (simplified for small sizes).
+- Owner to confirm they hold the rights to the logo artwork (logged in `docs/asset-register.csv` as owner-supplied).
+
 ## Partner trips (v0.7.0, 10 Dec 2026)
 Safari companies add trips with a day-by-day route through our destinations and a price table by season and group size. Trips appear on `/experiences` and on the page of every destination they visit, and bookings are priced from the matching row. See the changelog for details.
 - Partners can upload up to 12 photos per trip (v0.7.1); location data is removed and changes go to review.

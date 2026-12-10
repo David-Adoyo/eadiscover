@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Logo, Symbol, type LogoDirection } from '@/components/brand/Logo';
+import { Logo, LogoStacked, Symbol } from '@/components/brand/Logo';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Badge, SampleBadge, Verification } from '@/components/ui/Badge';
 import { SaveButton } from '@/components/ui/SaveButton';
@@ -24,12 +24,6 @@ const pairs: [string, string, string, string][] = [
   ['ochre-500', '#C18B51', 'forest-900', '#172D29'], ['ochre-500', '#C18B51', 'forest-950', '#0F1E1B'], ['ochre-500 (decorative only)', '#C18B51', 'ivory-50', '#F9F7F2'],
   ['forest-950', '#0F1E1B', 'ochre-500', '#C18B51'], ['error', '#A33A2B', 'ivory-50', '#F9F7F2'], ['success', '#2F6B4F', 'ivory-50', '#F9F7F2'],
 ];
-const directions: { d: LogoDirection; name: string; why: string }[] = [
-  { d: 'horizon', name: 'A · Horizon (recommended)', why: 'A sun meeting the horizon, its lower half drawn as the lines of the plains. It carries the Living Hero idea — every time of day starts at the horizon — and reads at 16px.' },
-  { d: 'waypoint', name: 'B · Waypoint', why: 'Three strokes of a path form an abstract “E” and end at a point of arrival. Journey-led and very compact, though less emotional.' },
-  { d: 'meridian', name: 'C · Meridian', why: 'Two arcs cross into a lens: the act of looking closely. Distinctive and calm; risks reading as an eye or a globe at small sizes.' },
-];
-
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="border-t border-forest-900/12 py-14"><h2 className="eyebrow text-ochre-700">{title}</h2><div className="mt-8">{children}</div></section>
 );
@@ -40,18 +34,16 @@ export default function Styleguide() {
       <h1 className="display text-display-lg text-forest-900">Style <em>guide</em></h1>
       <p className="mt-4 max-w-2xl text-lead text-stone-600">Living reference for East Africa Discover. Tokens live in <code>app/globals.css</code>; brand values in <code>config/site.ts</code>. Not indexed.</p>
 
-      <Section title="Logo directions">
-        <div className="grid gap-6 md:grid-cols-3">
-          {directions.map((x) => (
-            <figure key={x.d} className="rounded-[16px] border border-forest-900/12 bg-white p-6">
-              <div className="flex items-center gap-6 text-forest-900"><Symbol direction={x.d} className="h-16 w-16" title={x.name} /><Symbol direction={x.d} className="h-6 w-6" /></div>
-              <div className="mt-6 text-forest-900"><Logo direction={x.d} /></div>
-              <div className="mt-4 rounded-[10px] bg-forest-900 p-4 text-ivory-50"><Logo direction={x.d} /></div>
-              <figcaption className="mt-5"><p className="font-semibold text-forest-900">{x.name}</p><p className="mt-2 text-[0.9375rem] text-stone-600">{x.why}</p></figcaption>
-            </figure>
-          ))}
+      <Section title="Logo">
+        <p className="max-w-2xl text-[0.9375rem] text-stone-600">Owner-supplied artwork, traced to vector and recoloured to the palette: ochre-gold map, forest silhouettes, ochre lettering. Use the lockup in bars and menus, the stacked logo where there is room, and the emblem alone where the name is already on the page. The favicon is a simplified emblem (map, elephants, buffalo) because the full scene can’t be read at 16–32px.</p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-[16px] border border-forest-900/12 bg-white p-8"><LogoStacked className="h-40 w-auto" /></div>
+          <div className="rounded-[16px] bg-forest-900 p-8"><LogoStacked tone="dark" className="h-40 w-auto" /></div>
+          <div className="rounded-[16px] border border-forest-900/12 bg-paper p-6"><Logo className="h-11 w-auto" /></div>
+          <div className="rounded-[16px] bg-forest-900 p-6"><Logo tone="dark" className="h-11 w-auto" /></div>
+          <div className="flex items-end gap-6 rounded-[16px] border border-forest-900/12 bg-sand-100 p-6"><Symbol alt="Emblem" className="h-20 w-20" /><Symbol className="h-10 w-10" /><img src="/icon.svg" alt="Favicon" width={32} height={32} className="h-8 w-8" /><img src="/icon.svg" alt="" width={16} height={16} className="h-4 w-4" /></div>
+          <div className="flex items-end gap-6 rounded-[16px] bg-forest-900 p-6"><Symbol tone="dark" alt="Emblem on dark" className="h-20 w-20" /><img src="/apple-icon.png" alt="Home-screen icon" width={60} height={60} className="h-15 w-15 rounded-[14px]" /></div>
         </div>
-        <div className="mt-6 flex flex-wrap items-end gap-10 text-forest-900"><Logo stacked /><div className="rounded-[10px] bg-forest-900 p-3 text-ivory-50"><Symbol className="h-10 w-10 [--logo-accent:#C18B51]" /></div></div>
       </Section>
 
       <Section title="Colour · tonal scales">

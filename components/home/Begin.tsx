@@ -11,7 +11,7 @@ export function Begin() {
         <div className="absolute inset-0 -z-10"><Photo id="serengetiGold" sizes="100vw" position="50% 8%" /></div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_32%,rgba(15,30,27,0.62),transparent_75%),linear-gradient(to_bottom,rgba(15,30,27,0.7)_0%,rgba(15,30,27,0.3)_50%,rgba(15,30,27,0.05)_72%,rgba(15,30,27,0.4)_100%)]" />
         <div className="mx-auto flex max-w-[64rem] flex-col items-center px-6 pt-[clamp(3.5rem,10svh,7rem)] text-center">
-          <Symbol className="h-10 w-10 text-ivory-50" data-reveal />
+          <span data-reveal className="block"><Symbol tone="dark" className="h-16 w-16 md:h-20 md:w-20" /></span>
           <p data-reveal style={{ ['--i' as string]: 1 }} className="mt-5 text-[0.9375rem] font-medium text-ivory-50/85">Kenya · Tanzania · Zanzibar · Uganda · Rwanda</p>
           <h2 id="begin-title" data-reveal style={{ ['--i' as string]: 2 }} className="display mt-3 text-[clamp(3rem,1rem+6.4vw,8rem)] leading-[0.92]">Go further <em className="text-ochre-300">east.</em></h2>
           <p data-reveal style={{ ['--i' as string]: 3 }} className="mt-6 max-w-[40ch] text-lead text-ivory-50">Tell us where you’d like to be and when. We’ll come back with ideas for the route, the season and the stays — before you commit to anything.</p>
