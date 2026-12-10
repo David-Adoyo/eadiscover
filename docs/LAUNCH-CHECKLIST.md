@@ -27,6 +27,6 @@ Everything below needs the owner. Code-side launch work (Stage 6) is done; see `
 
 ## Monitoring
 - [x] Error tracking: Sentry project `sokoboda/eadiscover`, DSN set in Vercel as `NEXT_PUBLIC_SENTRY_DSN`. The team is emailed for new, returning and regressed errors (alert "East Africa Discover: email on new or returning errors"). Server and edge errors are always captured; the browser SDK downloads only when an error happens. 10% of requests are traced for speed. No IP addresses, cookies or form contents are sent.
-- [ ] **Turn on Vercel Web Analytics** (Vercel > eadiscover > Analytics > Enable). The site already loads Vercel's cookieless tracking script on Vercel; it starts counting once enabled.
+- [x] Vercel Web Analytics enabled (10 Dec 2026). Cookieless page views; see Vercel > eadiscover > Analytics.
 - [ ] Optional: readable stack traces in Sentry need source-map upload, which needs a Sentry auth token (`SENTRY_AUTH_TOKEN`) and the Sentry build plugin.
 - [ ] Turn on Supabase Point-in-Time Recovery or daily backups (Pro plan).
