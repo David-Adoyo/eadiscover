@@ -60,7 +60,7 @@ export function StubPage({ stub }: { stub: Stub }) {
             <div className="rounded-[var(--radius-panel)] bg-sand-100 p-7 shadow-[0_1px_2px_rgba(15,30,27,0.06)] md:p-9">
               <Badge tone="outline">Stage {stub.stage} · in progress</Badge>
               <p className="display mt-5 text-display-sm text-forest-900">{stub.form.kind === 'enquiry' ? <>Tell us <em>more</em></> : <>Be the <em>first to know</em></>}</p>
-              <div className="mt-6"><InterestForm kind={stub.form.kind ?? 'interest'} topic={stub.form.topic} cta={stub.form.cta} withName={stub.form.withName} withMessage={stub.form.withMessage} consentLabel={stub.form.kind === 'enquiry' ? 'Reply to me by email about this. I can ask you to delete my details at any time.' : undefined} /></div>
+              <div className="mt-6"><InterestForm kind={stub.form.kind ?? 'interest'} topic={stub.form.topic.replace(/\*/g, '')} cta={stub.form.cta} withName={stub.form.withName} withMessage={stub.form.withMessage} consentLabel={stub.form.kind === 'enquiry' ? 'Reply to me by email about this. I can ask you to delete my details at any time.' : undefined} /></div>
             </div>
             <p className="mt-6 text-[0.875rem] text-stone-600">Meanwhile: <Link href="/" className="link-underline text-forest-900">home</Link> · <Link href="/destinations" className="link-underline text-forest-900">destinations</Link> · <Link href="/experiences" className="link-underline text-forest-900">experiences</Link></p>
           </div>

@@ -1,5 +1,6 @@
 'use server';
 import { revalidatePath } from 'next/cache';
+import { alertTeam, link } from '@/lib/email';
 import { requireViewer } from '@/lib/auth';
 import { supabaseServer } from '@/lib/supabase/server';
 
@@ -31,6 +32,7 @@ export async function openSupportCase(_p: FormResult, fd: FormData): Promise<For
   const sb = await supabaseServer();
   const { error } = await sb.from('support_cases').insert({ user_id: v.id, email: v.email, subject, body });
   if (error) return { status: 'error', message: 'We couldn’t send that. Please try again.' };
+  alertTeam(`Support: ${subject}`, `From: ${v.email}\n\n${body}\n\n${link('/admin/inbox')}`, v.email ?? undefined);
   revalidatePath('/account');
   return { status: 'ok', message: 'Thanks. A person will reply by email.' };
 }

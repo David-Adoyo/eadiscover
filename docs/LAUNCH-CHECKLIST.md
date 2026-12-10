@@ -5,6 +5,7 @@ Everything below needs the owner. Code-side launch work (Stage 6) is done; see `
 ## Must do before going public
 - [ ] **Rotate the Supabase JWT secret** (Project Settings > API > JWT Keys). It appeared once in a tool log during the build. It was never committed or shared, but rotating is the safe step. Then copy the new publishable and secret keys into Vercel's environment variables and redeploy.
 - [ ] **Email sending:** Supabase's built-in email is limited to a few messages an hour. Set up custom SMTP (for example Resend) under Authentication > Emails > SMTP, using a sending domain you own.
+- [ ] **Team alerts and confirmation emails:** once your domain is verified in Resend, add three environment variables in Vercel and redeploy: `RESEND_API_KEY` (a Resend API key), `EMAIL_FROM` (e.g. `East Africa Discover <hello@yourdomain>`), `TEAM_EMAIL` (who gets alerts; comma-separate several). Until then every record is still saved and visible in `/admin/inbox`, but no email is sent.
 - [ ] **Branded sign-in email:** paste `docs/email-templates/magic-link.html` into Authentication > Email Templates > Magic Link (and Confirm signup). Set Site URL to the real domain and add it to the redirect allow list.
 - [ ] **First admin:** sign in once on the live site, then in Supabase SQL editor run
       `update profiles set role = 'admin' where id = (select id from auth.users where email = '<your email>');`

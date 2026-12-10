@@ -1,5 +1,6 @@
 'use server';
 import { randomUUID } from 'node:crypto';
+import { alertTeam, link } from '@/lib/email';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireViewer } from '@/lib/auth';
@@ -37,6 +38,7 @@ export async function applyAsPartner(_p: FormResult, fd: FormData): Promise<Form
   const admin = supabaseAdmin();
   if (v.role === 'traveller') await admin.from('profiles').update({ role: 'partner' }).eq('id', v.id);
   await audit(v.id, 'apply', 'partners', p.id);
+  alertTeam(`Partner application: ${name}`, `${name} (${kind}, ${market}) applied to become a partner.\nApplicant: ${v.email}\n\nReview: ${link('/admin/partners')}`, v.email ?? undefined);
   redirect('/partner?welcome=1');
 }
 
@@ -83,6 +85,7 @@ export async function submitForReview(): Promise<void> {
   const admin = supabaseAdmin();
   await admin.from('partners').update({ status: 'in_review' }).eq('id', partner.id).in('status', ['applied', 'changes_requested']);
   await audit(viewer.id, 'submit_for_review', 'partners', partner.id);
+  alertTeam(`Ready for verification: ${partner.name}`, `${partner.name} has sent their documents for review.\n\nReview: ${link('/admin/partners')}`);
   revalidatePath('/partner', 'layout');
   redirect('/partner/verification?sent=1');
 }

@@ -1,4 +1,5 @@
 import 'server-only';
+import { alertTeam, emailUser, link } from '@/lib/email';
 import { pickTier, type PriceTier } from './pricing';
 import { randomBytes } from 'node:crypto';
 import { supabaseAdmin } from '@/lib/supabase/admin';
@@ -77,6 +78,9 @@ export async function createBooking(t: Traveller, input: { listingId: string; av
   await db.from('booking_items').insert(items);
   await audit(t.id, 'create', 'bookings', b.id, { mode: l.booking_mode });
   await notify(partner.owner_id, 'booking', instant ? `New booking ${reference} awaiting payment` : `New booking request ${reference}`, '/partner/bookings');
+  const what = `${l.title}\n${input.travellers} traveller${input.travellers === 1 ? '' : 's'}${startDate ? `, starting ${startDate}` : ''}`;
+  emailUser(partner.owner_id, instant ? `New booking ${reference}` : `Booking request ${reference}: please reply within 48 hours`, `${instant ? 'A traveller has booked and is paying now.' : 'A traveller has asked to book. Please accept or decline within 48 hours.'}\n\n${what}\n\nOpen it: ${link('/partner/bookings')}`);
+  alertTeam(`Booking ${reference}`, `${instant ? 'Instant booking' : 'Booking request'} for ${what}\n\n${link('/admin/bookings')}`);
   return { reference: b.reference } as const;
 }
 

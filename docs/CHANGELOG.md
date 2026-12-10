@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1 — Email alerts and form fixes (Dec 2026)
+
+- **Every public form was tested against the live database:** newsletter, "keep me posted" sign-ups, FAQ and Trust questions, Talk to us and the trip planner all save to `submissions`. Test rows were deleted.
+- **Email alerts (`lib/email.ts`, Resend):** the team is emailed for every question, Talk to us message, trip request, interest sign-up, support case, partner application, partner sent for review and booking. Travellers get a confirmation copy of their question or trip request. Partners are emailed when a booking or request arrives. Emails send after the page responds, and a failed email never loses the record. Off until `RESEND_API_KEY`, `EMAIL_FROM` and `TEAM_EMAIL` are set; tested end to end with Resend's test inbox.
+- **Fixes:** questions now thank the sender with "a person will read this and reply by email" (it wrongly said "we'll write to you when this opens"). Sign-up topics no longer carry formatting asterisks.
+
 ## 0.9.0 — Cinematic guides, instant search, page transitions, FAQ and Trust (Dec 2026)
 
 - **Guide and destination pages** open on a full-screen photo with the title set on it (`CinemaHero`), matching the homepage. The header turns transparent over any dark hero. Country facts follow in their own "at a glance" band.
