@@ -1,6 +1,9 @@
 'use client';
 import Link from 'next/link';
-export default function Error({ reset }: { error: Error; reset: () => void }) {
+import { useEffect } from 'react';
+import { reportError } from '@/lib/reportError';
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => { reportError(error); }, [error]);
   return (
     <div className="wrap flex min-h-[80svh] flex-col justify-center pt-[var(--header-h)]">
       <p className="eyebrow text-ochre-700">Something went wrong</p>

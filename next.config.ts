@@ -15,7 +15,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${supabase}`,
   "font-src 'self'",
-  `connect-src 'self' ${supabase} ${supabaseWs} https://vercel.live wss://ws-us3.pusher.com`,
+  `connect-src 'self' ${supabase} ${supabaseWs} https://*.ingest.us.sentry.io https://vercel.live wss://ws-us3.pusher.com`,
   "frame-src https://vercel.live",
   "frame-ancestors 'none'",
   "form-action 'self'",

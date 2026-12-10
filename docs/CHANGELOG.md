@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2 — Error alerts and visit tracking (Dec 2026)
+
+- **Sentry** (`instrumentation.ts`, `instrumentation-client.ts`, `lib/reportError.ts`, `app/global-error.tsx`): server, edge and browser errors go to the `eadiscover` Sentry project, and the team gets an email for new, returning or regressed errors. The browser part costs nothing on normal visits: the SDK downloads only when an error happens (at most 10 reports per page view). No personal data is attached.
+- **Vercel Web Analytics:** Vercel's cookieless page-view script loads on Vercel deployments. Counting starts once Analytics is enabled in the Vercel dashboard.
+- Homepage JavaScript 175KB (was 172KB); Lighthouse unchanged at 99–100.
+
 ## 0.9.1 — Email alerts and form fixes (Dec 2026)
 
 - **Every public form was tested against the live database:** newsletter, "keep me posted" sign-ups, FAQ and Trust questions, Talk to us and the trip planner all save to `submissions`. Test rows were deleted.

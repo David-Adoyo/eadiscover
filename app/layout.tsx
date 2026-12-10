@@ -55,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Announcer />
         <TalkPanel thumbs={thumbs} />
         <SearchLauncher />
+        {/* Vercel Web Analytics: cookieless page views, only on Vercel. Script served by Vercel once Analytics is enabled. */}
+        {process.env.VERCEL && <script defer src="/_vercel/insights/script.js" />}
       </body>
     </html>
   );
