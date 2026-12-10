@@ -8,6 +8,8 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { audit, rateLimit, str, toMinor } from '@/lib/guard';
 import { CHECK_LABELS, KINDS, MARKETS, PARTNER_TERMS_VERSION, PRODUCT_TYPES, requirePartner, requiredChecks } from '@/lib/partner';
 import type { FormResult } from '@/app/account/actions';
+import { lowestTier, parseRoute, parseTiers, routeDays, routePlaces } from '@/lib/commerce/pricing';
+import { placeKeys } from '@/lib/guides/placeIndex';
 
 const err = (message: string): FormResult => ({ status: 'error', message });
 const okMsg = (message: string): FormResult => ({ status: 'ok', message });
@@ -86,6 +88,8 @@ export async function submitForReview(): Promise<void> {
 
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-').slice(0, 80);
 
+const json = (fd: FormData, k: string): unknown => { try { return JSON.parse(String(fd.get(k) ?? '[]').slice(0, 200_000)); } catch { return []; } };
+
 export async function saveListing(_p: FormResult, fd: FormData): Promise<FormResult> {
   const { viewer, partner } = await requirePartner();
   const id = str(fd, 'id', 40);
@@ -97,13 +101,22 @@ export async function saveListing(_p: FormResult, fd: FormData): Promise<FormRes
   if (!has(PRODUCT_TYPES, product_type) || !has(MARKETS, market) || !category_slug) return err('Choose a type, a country and a category.');
   if (!['enquire', 'request', 'instant'].includes(booking_mode)) return err('Choose how travellers book.');
   if (!['USD', 'EUR', 'GBP', 'KES', 'TZS', 'UGX', 'RWF'].includes(currency)) return err('Choose a currency.');
-  if (booking_mode !== 'enquire' && price == null) return err('Add a price per person to accept bookings.');
   if (pass == null || (price != null && pass > price)) return err('Park fees and permits can’t be more than the full price.');
   const capacity = Number(str(fd, 'capacity', 4)) || null;
+  const route = parseRoute(json(fd, 'itinerary'), placeKeys);
+  if ('error' in route) return err(route.error);
+  const rawTiers = json(fd, 'price_tiers');
+  const tiers = parseTiers(Array.isArray(rawTiers) ? rawTiers.map((t) => ({ ...t, price: toMinor(String(t?.price ?? '')), park: toMinor(String(t?.park || '0')) })) : []);
+  if ('error' in tiers) return err(tiers.error);
+  const low = lowestTier(tiers.tiers);
+  if (booking_mode !== 'enquire' && price == null && !low) return err('Add a price per person to accept bookings.');
+  const destination_slug = placeKeys.has(str(fd, 'destination_slug', 80)) ? str(fd, 'destination_slug', 80) : null;
   const row = {
     title, summary: summary || null, body: body || null, product_type, booking_mode, market, category_slug, currency,
-    destination_slug: str(fd, 'destination_slug', 80) || null, duration_label: str(fd, 'duration_label', 60) || null,
-    from_price_minor: price, pass_through_minor: pass, pass_through_note: str(fd, 'pass_through_note', 400) || null,
+    destination_slug, duration_label: str(fd, 'duration_label', 60) || null,
+    from_price_minor: low ? low.price : price, pass_through_minor: low ? low.park : pass, pass_through_note: str(fd, 'pass_through_note', 400) || null,
+    itinerary: route.stops, places: routePlaces(route.stops, destination_slug), price_tiers: tiers.tiers, duration_days: routeDays(route.stops),
+    price_excludes: str(fd, 'price_excludes', 1000) || null, departure_point: str(fd, 'departure_point', 120) || null,
     price_includes: str(fd, 'price_includes', 1000) || null, cancellation_policy: str(fd, 'cancellation_policy', 2000) || null,
     capacity: capacity && capacity > 0 && capacity <= 500 ? capacity : null,
   };

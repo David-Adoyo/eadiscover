@@ -1,0 +1,42 @@
+import 'server-only';
+import { supabasePublic } from '@/lib/supabase/public';
+import { placeByKey } from '@/lib/guides/placeIndex';
+import { categories } from '@/lib/data';
+import type { ImageId } from '@/lib/images.generated';
+import type { RouteStop } from '@/lib/commerce/pricing';
+
+export type Trip = {
+  slug: string; title: string; summary: string | null; market: string; productType: string; days: number | null; durationLabel: string | null;
+  fromMinor: number | null; currency: string; route: string[]; partner: string; image: ImageId; imagePlace: string | null;
+};
+
+export type TripFilter = { market?: string; place?: string; type?: string; length?: 'short' | 'week' | 'long'; limit?: number };
+
+/** Published trips from verified partners. Sample/demo rows are never included. */
+export async function findTrips(f: TripFilter = {}): Promise<Trip[]> {
+  const db = supabasePublic();
+  if (!db) return [];
+  let q = db.from('listings')
+    .select('slug, title, summary, market, product_type, category_slug, duration_days, duration_label, from_price_minor, currency, itinerary, destination_slug, places, published_at, partners!inner(name, status)')
+    .eq('status', 'published').eq('is_demo', false).is('deleted_at', null).eq('partners.status', 'verified')
+    .order('published_at', { ascending: false }).limit(f.limit ?? 60);
+  if (f.market) q = q.eq('market', f.market);
+  if (f.place) q = q.contains('places', [f.place]);
+  if (f.type) q = q.eq('product_type', f.type);
+  if (f.length === 'short') q = q.lte('duration_days', 3);
+  if (f.length === 'week') q = q.gte('duration_days', 4).lte('duration_days', 7);
+  if (f.length === 'long') q = q.gte('duration_days', 8);
+  const { data, error } = await q;
+  if (error || !data) return [];
+  return data.map((l) => {
+    const stops = (l.itinerary ?? []) as RouteStop[];
+    const first = placeByKey(f.place) ?? placeByKey(l.destination_slug) ?? placeByKey((l.places as string[])[0]);
+    const cat = categories.find((c) => c.slug === l.category_slug) ?? categories[0]!;
+    return {
+      slug: l.slug, title: l.title, summary: l.summary, market: l.market, productType: l.product_type, days: l.duration_days, durationLabel: l.duration_label,
+      fromMinor: l.from_price_minor, currency: l.currency, partner: (l.partners as unknown as { name: string }).name,
+      route: stops.length ? [...new Set(stops.map((s) => placeByKey(s.place)?.name ?? s.name).filter(Boolean))] : first ? [first.name] : [],
+      image: first?.image ?? cat.image, imagePlace: first?.name ?? null,
+    };
+  });
+}

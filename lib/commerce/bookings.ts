@@ -1,4 +1,5 @@
 import 'server-only';
+import { pickTier, type PriceTier } from './pricing';
 import { randomBytes } from 'node:crypto';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { audit, notify } from '@/lib/guard';
@@ -21,7 +22,7 @@ type Traveller = { id: string; email: string; name: string };
  */
 export async function createBooking(t: Traveller, input: { listingId: string; availabilityId: string | null; startDate: string | null; travellers: number; message: string | null }) {
   const db = supabaseAdmin();
-  const { data: l } = await db.from('listings').select('id, title, partner_id, booking_mode, product_type, from_price_minor, pass_through_minor, currency, capacity, status, is_demo, deleted_at, partners!inner(id, status, owner_id, founding_partner_until)').eq('id', input.listingId).maybeSingle();
+  const { data: l } = await db.from('listings').select('id, title, partner_id, booking_mode, product_type, from_price_minor, pass_through_minor, price_tiers, currency, capacity, status, is_demo, deleted_at, partners!inner(id, status, owner_id, founding_partner_until)').eq('id', input.listingId).maybeSingle();
   const partner = l?.partners as unknown as { id: string; status: string; owner_id: string; founding_partner_until: string | null } | undefined;
   if (!l || !partner || l.status !== 'published' || l.deleted_at || l.is_demo || partner.status !== 'verified') return { error: 'This listing isn’t bookable right now.' } as const;
   if (l.booking_mode === 'enquire') return { error: 'This listing takes enquiries only.' } as const;
@@ -29,7 +30,7 @@ export async function createBooking(t: Traveller, input: { listingId: string; av
   if (l.capacity && input.travellers > l.capacity) return { error: `The maximum group size is ${l.capacity}.` } as const;
 
   let unit = l.from_price_minor as number | null, unitPass = l.pass_through_minor as number, startDate = input.startDate;
-  let availability: { id: string; seats: number; start_date: string } | null = null;
+  let availability: { id: string; seats: number; start_date: string; price_minor?: number | null } | null = null;
   if (input.availabilityId) {
     const { data: a } = await db.from('availability').select('id, seats, start_date, price_minor, pass_through_minor').eq('id', input.availabilityId).eq('listing_id', l.id).maybeSingle();
     if (!a || a.start_date < new Date().toISOString().slice(0, 10)) return { error: 'That date is no longer available.' } as const;
@@ -38,6 +39,14 @@ export async function createBooking(t: Traveller, input: { listingId: string; av
     if (a.price_minor != null) unit = a.price_minor;
     if (a.pass_through_minor != null) unitPass = a.pass_through_minor;
   } else if (l.booking_mode === 'instant') return { error: 'Choose one of the open dates.' } as const;
+  // Season and group-size prices, unless the partner set a price on the chosen date itself.
+  const tiers = (l.price_tiers ?? []) as PriceTier[];
+  if (tiers.length && !(availability && availability.price_minor != null)) {
+    if (!startDate) return { error: 'Choose a start date so we can price your trip.' } as const;
+    const t = pickTier(tiers, Number(startDate.slice(5, 7)), input.travellers);
+    if (!t) return { error: 'There’s no price for that month and group size. Send the partner an enquiry instead.' } as const;
+    unit = t.price; unitPass = t.park;
+  }
   if (unit == null) return { error: 'This listing has no price yet.' } as const;
 
   const r = await rateFor({ productType: l.product_type, partnerId: partner.id, listingId: l.id, foundingUntil: partner.founding_partner_until });

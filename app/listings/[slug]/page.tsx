@@ -12,10 +12,15 @@ import { categories } from '@/lib/data';
 import { MARKETS } from '@/lib/partner';
 import { money } from '@/lib/commerce/commission';
 import { bookListing, enquireListing } from '../actions';
+import { groupLabel, monthsLabel, type PriceTier, type RouteStop } from '@/lib/commerce/pricing';
+import { placeByKey } from '@/lib/guides/placeIndex';
+import { PriceHint } from '@/components/listing/PriceHint';
+
+const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`);
 
 async function load(slug: string) {
   const sb = await supabaseServer();
-  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, cancellation_policy, capacity, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
+  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, cancellation_policy, capacity, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
   return data;
 }
 
@@ -34,6 +39,12 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const { data: dates } = await sb.from('availability').select('id, start_date, seats, price_minor').eq('listing_id', l.id).gte('start_date', new Date().toISOString().slice(0, 10)).gt('seats', 0).order('start_date').limit(30);
   const cat = categories.find((c) => c.slug === l.category_slug) ?? categories[0]!;
   const market = MARKETS.find(([k]) => k === l.market)?.[1];
+  const route = (l.itinerary ?? []) as RouteStop[];
+  const tiers = (l.price_tiers ?? []) as PriceTier[];
+  const groups = [...new Map(tiers.map((t) => [`${t.min}-${t.max}`, { min: t.min, max: t.max }])).values()].sort((a, b) => a.min - b.min);
+  const seasons = [...new Map(tiers.map((t) => [`${t.label}|${t.months.join(',')}`, { label: t.label, months: t.months }])).values()];
+  const cell = (se: { label: string; months: number[] }, g: { min: number; max: number | null }) => tiers.find((t) => t.label === se.label && t.months.join(',') === se.months.join(',') && t.min === g.min && t.max === g.max);
+  const dateMap = Object.fromEntries((dates ?? []).map((d) => [d.id, d.start_date]));
   const signIn = `/sign-in?next=${encodeURIComponent(`/listings/${slug}`)}`;
   return (
     <div className="pt-[var(--header-h)]">
@@ -43,12 +54,60 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           <span className="absolute bottom-3 left-3 rounded-full bg-forest-950/70 px-3 py-1 text-[0.75rem] text-ivory-50">Illustrative photo</span>
         </div>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_26rem]">
-          <article>
+          <article className="min-w-0">
             <p className="text-[0.9375rem] font-medium text-ochre-700">{cat.name} · {market}{l.duration_label ? ` · ${l.duration_label}` : ''}</p>
             <h1 className="display mt-2 text-display-md text-forest-900">{l.title}</h1>
+            {route.length > 0 && (
+              <ol aria-label="Route" className="mt-5 flex flex-wrap items-center gap-x-1 gap-y-2 text-[0.875rem]">
+                {route.map((r, i) => { const pl = placeByKey(r.place); return (
+                  <li key={i} className="flex items-center gap-1">
+                    {i > 0 && <span aria-hidden className="px-1 text-stone-600">→</span>}
+                    <span className="rounded-full bg-sand-100 px-3 py-1 text-forest-900">{pl?.name ?? r.name}</span>
+                  </li>); })}
+              </ol>
+            )}
+            {(l.departure_point || l.duration_days) && <p className="mt-3 text-[0.9375rem] text-stone-600">{[l.duration_days && `${l.duration_days} day${l.duration_days === 1 ? '' : 's'}`, l.departure_point && `starts from ${l.departure_point}`].filter(Boolean).join(' · ')}</p>}
             {l.summary && <p className="mt-4 max-w-2xl text-[1.1875rem] leading-relaxed text-charcoal-900">{l.summary}</p>}
             {l.body && <div className="mt-6 max-w-2xl whitespace-pre-line text-[1.0625rem] leading-relaxed text-charcoal-900">{l.body}</div>}
+            {route.length > 0 && (
+              <section aria-labelledby="it" className="mt-12">
+                <h2 id="it" className="display text-[clamp(1.75rem,3vw,2.25rem)] text-forest-900">Day by <em className="text-ochre-700">day</em></h2>
+                <ol className="mt-6 grid gap-0">
+                  {route.map((r, i) => { const pl = placeByKey(r.place); return (
+                    <li key={i} className="relative grid grid-cols-[2.5rem_1fr] gap-4 pb-8 last:pb-0">
+                      <span aria-hidden className="relative z-[1] mt-0.5 grid h-10 w-10 place-items-center rounded-full bg-forest-900 text-[0.875rem] font-semibold text-ivory-50">{i + 1}</span>
+                      {i < route.length - 1 && <span aria-hidden className="absolute left-5 top-10 bottom-0 w-px bg-forest-900/20" />}
+                      <div className="min-w-0">
+                        <p className="text-[0.8125rem] font-medium text-ochre-700">{days(r)} · {pl ? <Link href={`/destinations/${pl.key}`} className="link-underline">{pl.name}</Link> : r.name}{pl && r.name ? ` · ${r.name}` : ''}</p>
+                        {r.title && <h3 className="mt-1 text-[1.1875rem] font-semibold leading-snug text-forest-900">{r.title}</h3>}
+                        {r.body && <p className="mt-2 max-w-2xl whitespace-pre-line text-charcoal-900">{r.body}</p>}
+                        {(r.stay || r.meals) && <p className="mt-2 text-[0.875rem] text-stone-600">{[r.stay && `Stay: ${r.stay}`, r.meals && `Meals: ${r.meals}`].filter(Boolean).join(' · ')}</p>}
+                      </div>
+                    </li>); })}
+                </ol>
+              </section>
+            )}
+            {tiers.length > 0 && (
+              <section aria-labelledby="pr" className="mt-12">
+                <h2 id="pr" className="display text-[clamp(1.75rem,3vw,2.25rem)] text-forest-900">Prices per <em className="text-ochre-700">person</em></h2>
+                <p className="mt-2 text-[0.9375rem] text-stone-600">Set by {p.name}, in {l.currency}. Prices include park fees, permits and taxes, which go to the authorities.</p>
+                <div role="region" aria-label="Prices by season and group size (scrolls sideways)" tabIndex={0} className="relative mt-5 overflow-x-auto rounded-[var(--radius-card)] bg-sand-100">
+                  <table className="w-full min-w-[30rem] border-collapse text-left text-[0.9375rem]">
+                    <thead><tr className="border-b border-forest-900/15"><th scope="col" className="p-3 font-semibold text-forest-900">Season</th>{groups.map((g) => <th key={`${g.min}-${g.max}`} scope="col" className="p-3 text-right font-semibold text-forest-900">{groupLabel(g)}</th>)}</tr></thead>
+                    <tbody>
+                      {seasons.map((se) => (
+                        <tr key={`${se.label}${se.months.join()}`} className="border-b border-forest-900/10 last:border-0">
+                          <th scope="row" className="p-3 font-normal"><span className="block font-medium text-forest-900">{se.label}</span><span className="text-[0.8125rem] text-stone-600">{monthsLabel(se.months)}</span></th>
+                          {groups.map((g) => { const c = cell(se, g); return <td key={`${g.min}-${g.max}`} className="p-3 text-right tabular-nums text-charcoal-900">{c ? money(c.price, l.currency) : <span className="text-stone-600">–</span>}</td>; })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
             {l.price_includes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">What’s included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_includes}</p></>}
+            {l.price_excludes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Not included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_excludes}</p></>}
             {l.cancellation_policy && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Cancellation</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.cancellation_policy}</p></>}
             <section className="mt-10 rounded-[var(--radius-panel)] bg-sand-100 p-6">
               <p className="flex items-center gap-3 text-[0.8125rem] font-semibold text-stone-600">Your host <Pill s="verified" /></p>
@@ -57,7 +116,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               {p.bio && <p className="mt-3 whitespace-pre-line text-charcoal-900">{p.bio}</p>}
             </section>
           </article>
-          <aside className="lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:self-start">
+          <aside id="book" className="scroll-mt-[calc(var(--header-h)+1rem)] lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:self-start">
             <div className="rounded-[var(--radius-panel)] bg-sand-100 p-6">
               {l.from_price_minor != null && (
                 <>
@@ -86,13 +145,14 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                       {l.booking_mode !== 'instant' && <option value="">Another date (add it in your message)</option>}
                       {dates.map((d) => <option key={d.id} value={d.id}>{fmtDate(d.start_date)} · {d.seats} left{d.price_minor != null ? ` · ${money(d.price_minor, l.currency)}` : ''}</option>)}</select></div>
                   ) : l.booking_mode === 'instant' ? <p className="text-charcoal-900">No open dates right now.</p> : (
-                    <div><label htmlFor="bsd" className={labelCls}>Preferred start date</label><input id="bsd" name="start_date" type="date" className={fieldCls} /></div>
+                    <div><label htmlFor="bsd" className={labelCls}>Preferred start date</label><input id="bsd" name="start_date" type="date" required={tiers.length > 0} min={new Date().toISOString().slice(0, 10)} className={fieldCls} /></div>
                   )}
                   <div className="grid grid-cols-2 gap-3">
                     <div><label htmlFor="bt" className={labelCls}>Travellers</label><input id="bt" name="travellers" type="number" min={1} max={l.capacity ?? 100} defaultValue={2} required className={fieldCls} /></div>
                     <div><label htmlFor="bn" className={labelCls}>Lead traveller</label><input id="bn" name="name" required defaultValue={v.displayName ?? ''} className={fieldCls} /></div>
                   </div>
                   <div><label htmlFor="bm" className={labelCls}>Message (optional)</label><textarea id="bm" name="message" rows={3} maxLength={4000} className={`${fieldCls} py-3`} /></div>
+                  {tiers.length > 0 && <PriceHint tiers={tiers} currency={l.currency} dates={dateMap} />}
                   <p className="text-[0.8125rem] text-stone-600">{l.booking_mode === 'instant' ? 'Places are held for 30 minutes while you pay.' : 'The partner replies within 48 hours. You pay only once they accept.'}</p>
                 </ActionForm></div>
               )}
@@ -102,6 +162,14 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           </aside>
         </div>
       </div>
+      {/* Phones: the booking panel sits below the trip, so keep the price and a shortcut in reach. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-forest-900/10 bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <p className="min-w-0 text-[0.875rem] text-stone-600">{l.from_price_minor != null ? <>From <strong className="text-[1.0625rem] tabular-nums text-forest-900">{money(l.from_price_minor, l.currency)}</strong> pp</> : l.title}</p>
+          <a href="#book" className="press inline-flex min-h-11 shrink-0 items-center rounded-full bg-forest-900 px-5 text-[0.9375rem] font-medium text-ivory-50">{l.booking_mode === 'enquire' ? 'Enquire' : 'Book'}</a>
+        </div>
+      </div>
+      <div aria-hidden className="h-20 lg:hidden" />
     </div>
   );
 }

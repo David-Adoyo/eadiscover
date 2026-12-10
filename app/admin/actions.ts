@@ -57,7 +57,7 @@ export async function reviewListing(fd: FormData) {
   const v = await requireStaff();
   const id = str(fd, 'id', 40), to = str(fd, 'to', 20), note = str(fd, 'note', 2000) || null;
   if (!['published', 'draft', 'paused', 'archived'].includes(to)) return;
-  const { data: l } = await db().from('listings').select('id, title, partner_id, partners!inner(status, owner_id)').eq('id', id).maybeSingle();
+  const { data: l } = await db().from('listings').select('id, title, slug, places, partner_id, partners!inner(status, owner_id)').eq('id', id).maybeSingle();
   const p = l?.partners as unknown as { status: string; owner_id: string } | undefined;
   if (!l || !p) return;
   if (to === 'published' && p.status !== 'verified') redirect(`/admin/listings?err=unverified`);
@@ -65,6 +65,9 @@ export async function reviewListing(fd: FormData) {
   await audit(v.id, `listing_${to}`, 'listings', id, { note });
   await notify(p.owner_id, 'listing', to === 'published' ? `“${l.title}” is live` : `“${l.title}”: ${to === 'draft' ? 'changes requested' : to}`, `/partner/listings/${id}`);
   revalidatePath('/admin/listings');
+  // Destination pages are cached; show or hide this trip on them straight away.
+  for (const k of (l.places as string[] | null) ?? []) revalidatePath(`/destinations/${k}`);
+  revalidatePath(`/listings/${l.slug}`);
 }
 
 // ── Inbox ───────────────────────────────────────────────────────────────

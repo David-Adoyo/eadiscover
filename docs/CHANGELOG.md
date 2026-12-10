@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.0 — Partner trips: routes, seasonal and group pricing, trip discovery (Dec 2026)
+
+### Added
+- **Route builder** in the partner portal: day-by-day stops, each linked to one of our 26 destinations (or a free-text place), with where guests stay, meals and what happens. Stops can be reordered.
+- **Price table by season and group size**: rows with months, group range, price per person and the park-fee share. The listing's "from" price fills in from the lowest row.
+- **Bookings use the matching row** for the traveller's month and group size; if none fits, the site says so and offers an enquiry. A live price appears in the booking form as dates and group size change.
+- **Trip pages** show the route, a "Day by day" timeline linked to our destination guides, the price table, what's included and not included, and the starting point. On phones a sticky bar keeps the price and "Book" in reach.
+- **`/experiences`** is now a real browse page: published trips from verified partners, filtered by country, destination visited, type and length, with an honest empty state.
+- **Destination pages** list "Trips that visit" that place, from any trip whose route passes through it. They refresh within five minutes, or straight away when our team publishes a trip.
+- Admin listing review shows the route and price rows.
+- Database: `itinerary`, `places`, `price_tiers`, `price_excludes`, `departure_point`, `duration_days` on listings (migration `20261210000800`).
+
+### Checks
+- 6 new pricing and route unit tests (19 in total).
+- End-to-end test of the whole flow (build a trip, review, publish, find it, book at the right price): 20 of 20 checks pass.
+- axe: 0 issues on the new pages at desktop and phone widths.
+
 ## 0.6.0 — Stages 4–6: accounts, partners, admin, Moments, bookings, test payments, launch readiness (Dec 2026)
 
 ### Added

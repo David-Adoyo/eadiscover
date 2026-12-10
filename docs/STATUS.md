@@ -1,5 +1,9 @@
 # Status — all six stages built; launch needs the owner
 
+## Partner trips (v0.7.0, 10 Dec 2026)
+Safari companies add trips with a day-by-day route through our destinations and a price table by season and group size. Trips appear on `/experiences` and on the page of every destination they visit, and bookings are priced from the matching row. See the changelog for details.
+- **Not yet:** partners can't upload their own trip photos; trip pages use a photo of the first destination, labelled as illustrative. Multi-currency budget filtering is also not built (prices show in the partner's currency).
+
 ## Stages 4–6 (v0.6.0, 10 Dec 2026)
 
 **Stage 4 — accounts and partners**

@@ -13,6 +13,8 @@ import { guideMaps } from '@/lib/guides/maps';
 import { listings } from '@/lib/data';
 import { img } from '@/lib/images.generated';
 import { site } from '@/config/site';
+import { TripCard } from '@/components/listing/TripCard';
+import type { Trip } from '@/lib/trips';
 
 const Arrow = () => (
   <svg viewBox="0 0 20 20" fill="none" aria-hidden className="h-3.5 w-3.5"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -28,11 +30,11 @@ export function placeSources(g: Guide, d: PlaceDetail): Source[] {
   return [...[...keys].map((k) => g.sources[k]).filter((s): s is Source => !!s), ...(d.extra ?? [])];
 }
 
-export function PlacePage({ g, p, d }: { g: Guide; p: Place; d: PlaceDetail }) {
+export function PlacePage({ g, p, d, trips = [] }: { g: Guide; p: Place; d: PlaceDetail; trips?: Trip[] }) {
   const map = guideMaps[g.slug]!;
   const region = g.regions.find((r) => r.id === p.region);
   const nearby = g.places.filter((x) => x.slug !== p.slug && !x.href).sort((a, b) => Number(b.region === p.region) - Number(a.region === p.region)).slice(0, 3);
-  const sample = listings.filter((l) => l.market === g.slug);
+  const sample = trips.length ? [] : listings.filter((l) => l.market === g.slug);
   const sources = placeSources(g, d);
   const url = `${site.url}/destinations/${g.slug}/${p.slug}`;
   const ld = [
@@ -173,6 +175,20 @@ export function PlacePage({ g, p, d }: { g: Guide; p: Place; d: PlaceDetail }) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {/* ── Partner trips that visit this place ── */}
+      {trips.length > 0 && (
+        <section aria-labelledby="pl-trips" className="section pt-0">
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="pl-trips" className="display text-display-md text-forest-900">Trips that visit <em className="text-ochre-700">{p.name}</em></h2>
+              <Link href={`/experiences?place=${g.slug}/${p.slug}`} className="link-underline text-[0.9375rem] font-medium text-forest-900">See all</Link>
+            </div>
+            <p className="mt-3 max-w-[56ch] text-stone-600">From verified local partners, with their route and prices.</p>
+            <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">{trips.slice(0, 6).map((t) => <TripCard key={t.slug} t={t} />)}</ul>
           </div>
         </section>
       )}

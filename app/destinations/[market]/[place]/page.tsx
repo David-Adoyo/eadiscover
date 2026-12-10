@@ -4,8 +4,11 @@ import { PlacePage } from '@/components/guide/PlacePage';
 import { guideBySlug, guides } from '@/lib/guides';
 import { placeDetails } from '@/lib/guides/places';
 import { img } from '@/lib/images.generated';
+import { findTrips } from '@/lib/trips';
 
 export const dynamicParams = false;
+/** Partner trips can appear at any time; refresh the cached page every five minutes. */
+export const revalidate = 300;
 export const generateStaticParams = () =>
   guides.flatMap((g) => g.places.filter((p) => !p.href && placeDetails[`${g.slug}/${p.slug}`]).map((p) => ({ market: g.slug, place: p.slug })));
 
@@ -35,5 +38,6 @@ export default async function Page({ params }: { params: Promise<{ market: strin
   const { market, place } = await params;
   const f = find(market, place);
   if (!f) notFound();
-  return <PlacePage {...f} />;
+  const trips = await findTrips({ place: `${market}/${place}`, limit: 6 });
+  return <PlacePage {...f} trips={trips} />;
 }

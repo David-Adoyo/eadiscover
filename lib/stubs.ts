@@ -12,7 +12,6 @@ const S = (s: Partial<Stub> & Pick<Stub, 'title' | 'intro' | 'image'>): Stub => 
 });
 
 const fixed: Record<string, Stub> = {
-  experiences: S({ title: 'All *experiences*', eyebrow: 'Experiences', intro: 'Choose by feeling — wild, high, slow, celebratory. Full listings arrive as local partners are verified.', image: 'safari', extra: 'categories' }),
   journeys: S({ title: 'Curated *journeys*', intro: 'Multi-day routes across borders, designed with guides who know every handover. Our first journeys are being written now.', image: 'mountains', coming: ['Itineraries across two or more countries', 'Indicative durations, clearly marked as estimates', 'Tailor any journey with an expert'] }),
   stories: S({ title: 'Stories from *the region*', eyebrow: 'Stories', intro: 'Field guides, essays and journeys. Our first pieces are in editorial review.', image: 'storySlow', extra: undefined, coming: ['Month-by-month field guides', 'Essays from local experts', 'Practical planning advice'] }),
   experts: S({ title: 'Local *experts*', intro: 'Guides, trackers, skippers and hosts — each with a verified profile. We’re onboarding the first partners now, and no profile appears until it’s real.', image: 'xpRwenzori', coming: ['Portrait-led profiles, with consent', 'Precise verification status', 'Message an expert directly'] }),
