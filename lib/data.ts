@@ -37,8 +37,8 @@ export const markets: Market[] = [
     line: 'The Serengeti’s great herds, the Ngorongoro Crater and Africa’s highest summit.',
     bestFor: ['Migration', 'Mountains', 'Safari'],
     topDestinations: [
-      { name: 'Serengeti', slug: 'serengeti' }, { name: 'Ngorongoro Crater', slug: 'ngorongoro' },
-      { name: 'Kilimanjaro', slug: 'kilimanjaro' }, { name: 'Tarangire', slug: 'tarangire' },
+      { name: 'Serengeti', slug: 'serengeti', image: 'serengetiGold' }, { name: 'Ngorongoro Crater', slug: 'ngorongoro', image: 'tzNgorongoro' },
+      { name: 'Kilimanjaro', slug: 'kilimanjaro', image: 'mountains' }, { name: 'Tarangire', slug: 'tarangire', image: 'tzTarangire' },
     ],
   },
   {
@@ -46,8 +46,8 @@ export const markets: Market[] = [
     line: 'Coral-stone lanes, dhows at dusk and lagoons the colour of sea glass.',
     bestFor: ['Beaches', 'Heritage', 'Food'],
     topDestinations: [
-      { name: 'Stone Town', slug: 'stone-town' }, { name: 'East-coast lagoons', slug: 'east-coast' },
-      { name: 'Mnemba waters', slug: 'mnemba' }, { name: 'Spice farms', slug: 'spice-farms' },
+      { name: 'Stone Town', slug: 'stone-town', image: 'xpStoneTown' }, { name: 'East-coast lagoons', slug: 'east-coast', image: 'beaches' },
+      { name: 'Mnemba waters', slug: 'mnemba', image: 'zanzibar' }, { name: 'Spice farms', slug: 'spice-farms', image: 'food' },
     ],
   },
   {
@@ -55,8 +55,9 @@ export const markets: Market[] = [
     line: 'Mountain gorillas in Bwindi, the source of the Nile and the mist-wrapped Rwenzori.',
     bestFor: ['Gorillas', 'Rivers', 'Trekking'],
     topDestinations: [
-      { name: 'Bwindi Impenetrable National Park', slug: 'bwindi' }, { name: 'Murchison Falls', slug: 'murchison-falls' },
-      { name: 'Queen Elizabeth National Park', slug: 'queen-elizabeth' }, { name: 'Jinja', slug: 'jinja' },
+      { name: 'Bwindi Impenetrable National Park', slug: 'bwindi', image: 'ugBwindi' }, { name: 'Murchison Falls', slug: 'murchison-falls', image: 'ugMurchison' },
+      { name: 'Queen Elizabeth National Park', slug: 'queen-elizabeth', image: 'ugQueenElizabeth' }, { name: 'Jinja', slug: 'jinja', image: 'ugNile' },
+      { name: 'The Rwenzori', slug: 'rwenzori', image: 'xpRwenzori' },
     ],
   },
   {
@@ -64,8 +65,8 @@ export const markets: Market[] = [
     line: 'Volcanoes and gorillas by morning, Kigali’s galleries and kitchens by night.',
     bestFor: ['Gorillas', 'City', 'Lakes'],
     topDestinations: [
-      { name: 'Volcanoes National Park', slug: 'volcanoes' }, { name: 'Kigali', slug: 'kigali' },
-      { name: 'Lake Kivu', slug: 'lake-kivu' }, { name: 'Nyungwe', slug: 'nyungwe' },
+      { name: 'Volcanoes National Park', slug: 'volcanoes', image: 'rwVolcanoes' }, { name: 'Kigali', slug: 'kigali', image: 'heroNight' },
+      { name: 'Lake Kivu', slug: 'lake-kivu', image: 'rwKivu' }, { name: 'Nyungwe', slug: 'nyungwe', image: 'rwNyungwe' },
     ],
   },
 ];

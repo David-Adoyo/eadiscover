@@ -1,13 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import type { MonthKind } from '@/lib/content/kenya';
-
-type M = { m: string; short: string; kind: MonthKind; note: string; migration?: boolean };
+import type { Month, MonthKind } from '@/lib/guides/types';
 const tone: Record<MonthKind, string> = { dry: 'bg-ochre-200', long: 'bg-forest-300', short: 'bg-forest-200' };
-const labels: Record<MonthKind, string> = { dry: 'Dry season', long: 'Long rains', short: 'Short rains' };
+const kindLabels: Record<MonthKind, string> = { dry: 'Dry season', long: 'Long rains', short: 'Short rains' };
 
 /** Twelve-month strip. Opens on the current month in East Africa; arrow keys move between months. */
-export function MonthPicker({ months }: { months: M[] }) {
+export function MonthPicker({ months, flagLabel, flagShort }: { months: Month[]; flagLabel?: string; flagShort?: string }) {
   const [sel, setSel] = useState(0);
   const [today, setToday] = useState<number | null>(null);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -35,8 +33,8 @@ export function MonthPicker({ months }: { months: M[] }) {
             className={`press group relative flex h-24 flex-col justify-between rounded-[var(--radius-card)] p-2.5 text-left transition-[transform,box-shadow] duration-[var(--duration-base)] md:h-32 ${tone[mo.kind]} ${sel === i ? 'shadow-[0_0_0_2px_var(--color-forest-900)]' : 'hover:-translate-y-0.5'}`}
           >
             <span className="text-[0.875rem] font-semibold text-forest-900">{mo.short}</span>
-            {mo.migration && <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-forest-900"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-forest-900" /><span className="hidden md:inline">Crossings</span><span className="sr-only md:hidden">Crossings likely</span></span>}
-            <span className="sr-only">{labels[mo.kind]}</span>
+            {mo.flag && <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-forest-900"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-forest-900" /><span className="hidden md:inline">{flagShort}</span><span className="sr-only md:hidden">{flagLabel}</span></span>}
+            <span className="sr-only">{kindLabels[mo.kind]}</span>
           </button>
         ))}
       </div>
@@ -46,7 +44,7 @@ export function MonthPicker({ months }: { months: M[] }) {
           <p className="display mt-1 text-display-md text-forest-900">{cur.m}</p>
         </div>
         <div>
-          <p className="inline-flex items-center gap-2 text-[0.875rem] font-medium text-forest-900"><span aria-hidden className={`h-3 w-3 rounded-full ${tone[cur.kind]}`} />{labels[cur.kind]}{cur.migration && <> · Mara crossings likely</>}</p>
+          <p className="inline-flex items-center gap-2 text-[0.875rem] font-medium text-forest-900"><span aria-hidden className={`h-3 w-3 rounded-full ${tone[cur.kind]}`} />{kindLabels[cur.kind]}{cur.flag && flagLabel && <> · {flagLabel}</>}</p>
           <p className="mt-3 max-w-[52ch] text-lead text-charcoal-900">{cur.note}</p>
         </div>
       </div>

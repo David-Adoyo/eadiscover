@@ -31,7 +31,7 @@ const fixed: Record<string, Stub> = {
 };
 
 /** Markets with their own full page; the catch-all must not generate them. */
-const dedicated = new Set(['kenya']);
+const dedicated = new Set(['kenya', 'tanzania', 'zanzibar', 'uganda', 'rwanda']);
 
 export function resolveStub(seg: string[]): Stub | null {
   const key = seg.join('/');

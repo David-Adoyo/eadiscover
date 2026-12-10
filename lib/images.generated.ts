@@ -241,6 +241,96 @@ export const img = {
     "location": "Nairobi National Park, Kenya",
     "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIF/8QAHBAAAwABBQAAAAAAAAAAAAAAAAECFCEiUWFj/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQT/xAAZEQACAwEAAAAAAAAAAAAAAAAAAQIDEVH/2gAMAwEAAhEDEQA/ANTPUxKmFu0T4JzfNPsAmd0+jiP/2Q=="
   },
+  "tzNgorongoro": {
+    "src": "/images/destinations/tanzania/ngorongoro-zebras-crater-mist.jpg",
+    "width": 1800,
+    "height": 1199,
+    "alt": "Zebras graze on green slopes inside the Ngorongoro Crater as mist rolls along the rim behind them",
+    "credit": "Mustafa Masetic",
+    "ref": "https://unsplash.com/photos/wYEBXWMqEdc",
+    "location": "Ngorongoro Crater, Tanzania",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAID/8QAIRAAAQMBCQAAAAAAAAAAAAAAAQACAwYRFiExMlSRk9H/xAAVAQEBAAAAAAAAAAAAAAAAAAABA//EABcRAAMBAAAAAAAAAAAAAAAAAAABAhH/2gAMAwEAAhEDEQA/AN21HCNMUjgBnaBjwqvG3bS9g8RFJ3QYj//Z"
+  },
+  "tzTarangire": {
+    "src": "/images/destinations/tanzania/tarangire-elephant-dry-season.jpg",
+    "width": 1800,
+    "height": 1199,
+    "alt": "An elephant stands in the shade of a twisted tree on the dry golden plains of Tarangire",
+    "credit": "Nad Hemnani",
+    "ref": "https://unsplash.com/photos/6jeijbBJ9V8",
+    "location": "Tarangire National Park, Tanzania",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEE/8QAIRAAAQMCBwEAAAAAAAAAAAAAAQACAwQREhMVISJRUpH/xAAUAQEAAAAAAAAAAAAAAAAAAAAE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECElH/2gAMAwEAAhEDEQA/ALQ1OUXuEcQueGG+w6WnUJfDPpREPddEuEf/2Q=="
+  },
+  "ugBwindi": {
+    "src": "/images/destinations/uganda/bwindi-gorilla-feeding.jpg",
+    "width": 1800,
+    "height": 1199,
+    "alt": "A mountain gorilla chews green leaves among dense forest foliage in Bwindi",
+    "credit": "Dmitrii Zhodzishskii",
+    "ref": "https://unsplash.com/photos/duKxzM_PJjI",
+    "location": "Bwindi Impenetrable Forest, Uganda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAgEAABBAEEAwAAAAAAAAAAAAACAAEDESEEBRITQWGh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgT/xAAXEQADAQAAAAAAAAAAAAAAAAAAAQIx/9oADAMBAAIRAxEAPwCCcNXPAJmXMysQPGavHpRNtZuzP2xjfh7x8RFNducAz//Z"
+  },
+  "ugMurchison": {
+    "src": "/images/destinations/uganda/murchison-falls-nile.jpg",
+    "width": 1800,
+    "height": 1201,
+    "alt": "The Nile pours through a narrow gap in forested cliffs at Murchison Falls, spray rising above the river",
+    "credit": "Jonathan Göhner",
+    "ref": "https://unsplash.com/photos/EmsDN8-M4dk",
+    "location": "Murchison Falls National Park, Uganda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHBABAAICAwEAAAAAAAAAAAAAAQIEAAMREiIx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8App13enDbkTTz6UzLKnaZK2BefvaWMZUD/9k="
+  },
+  "ugQueenElizabeth": {
+    "src": "/images/destinations/uganda/ishasha-tree-climbing-lion.jpg",
+    "width": 1800,
+    "height": 1199,
+    "alt": "A lion sleeps draped over the branches of a fig tree in the Ishasha sector of Queen Elizabeth National Park",
+    "credit": "Ivan Sabayuki",
+    "ref": "https://unsplash.com/photos/r7n2OIdMS6I",
+    "location": "Ishasha, Queen Elizabeth National Park, Uganda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHRAAAQQCAwAAAAAAAAAAAAAAAQACERIDBCFBUf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQADAQAAAAAAAAAAAAAAAAAAASEC/9oADAMBAAIRAxEAPwDOYW5Ne9SLAAc+K5rX1EZDEdhEQOBbdP/Z"
+  },
+  "ugNile": {
+    "src": "/images/destinations/uganda/nile-boat-trip.jpg",
+    "width": 1800,
+    "height": 1350,
+    "alt": "A yellow passenger boat crosses the calm Nile in front of a wooded island",
+    "credit": "Derricks Nature Book",
+    "ref": "https://unsplash.com/photos/iSGFaRTro1Q",
+    "location": "River Nile, Uganda (exact place not stated)",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAED/8QAHhAAAgEDBQAAAAAAAAAAAAAAAAECAwYRExZTYZH/xAAUAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAAAES/9oADAMBAAIRAxEAPwDGN0pQa1Kmc9JF3O+ap6AGYH//2Q=="
+  },
+  "rwVolcanoes": {
+    "src": "/images/destinations/rwanda/volcanoes-mountain-gorilla-portrait.jpg",
+    "width": 1800,
+    "height": 1198,
+    "alt": "Black-and-white close-up of a mountain gorilla’s face in Volcanoes National Park",
+    "credit": "Emmy Shingiro",
+    "ref": "https://unsplash.com/photos/ydZBg4lG3do",
+    "location": "Volcanoes National Park, Rwanda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHRAAAgEEAwAAAAAAAAAAAAAAAQIAAwQRIRMVIv/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDDcLmpyLioSCJR3l2nkBcDWwIiB//Z"
+  },
+  "rwKivu": {
+    "src": "/images/destinations/rwanda/lake-kivu-kibuye-hillside.jpg",
+    "width": 1062,
+    "height": 1593,
+    "alt": "Thatched roofs on a green hillside above the blue water and islands of Lake Kivu",
+    "credit": "Tamrat TOULOUMON",
+    "ref": "https://unsplash.com/photos/JOurOANPgIc",
+    "location": "Kibuye (Karongi), Lake Kivu, Rwanda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAPAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAwX/xAAjEAABAwMCBwAAAAAAAAAAAAABAgMRABIhIkEEBRMUIzGR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAZEQABBQAAAAAAAAAAAAAAAAAAAQIRE2H/2gAMAwEAAhEDEQA/AKDvMUWypaI9TOKLu1bFv7UhDPhSp3WIyLjAmjPSnTw7RGxuVmougVZp/9k="
+  },
+  "rwNyungwe": {
+    "src": "/images/destinations/rwanda/nyungwe-forest-road.jpg",
+    "width": 1800,
+    "height": 1199,
+    "alt": "A quiet road curves through the dense green rainforest of Nyungwe",
+    "credit": "Faustin T",
+    "ref": "https://unsplash.com/photos/cryqKSeLX74",
+    "location": "Nyungwe National Park, Rwanda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAHRAAAgIBBQAAAAAAAAAAAAAAAAECBAMRMUKCof/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAWEQEBAQAAAAAAAAAAAAAAAAABAAL/2gAMAwEAAhEDEQA/AMpVM04Oail23IaWFx9QATpAjC//2Q=="
+  },
   "safari": {
     "src": "/images/experiences/safari/serengeti-sunrise-game-drive.jpg",
     "width": 1800,
