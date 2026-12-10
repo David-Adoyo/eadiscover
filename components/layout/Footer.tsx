@@ -25,7 +25,7 @@ export function Footer() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <LogoStacked className="h-24 w-auto md:h-28" />
-            <h2 className="mt-6 max-w-[16ch] text-[1.625rem] font-semibold leading-[1.08] tracking-[-0.03em]">New journeys and the best seasons, now and then.</h2>
+            <h2 className="display mt-6 max-w-[16ch] text-[2.25rem] leading-[1]">New journeys and the best seasons, now and then.</h2>
             <div className="mt-6 max-w-md"><InterestForm kind="newsletter" topic="newsletter:footer" cta="Join us" /></div>
             <div className="mt-6 space-y-1 text-[0.875rem] text-stone-600">
               {!isPlaceholder(email) ? <a className="link-underline block" href={`mailto:${email}`}>{email}</a> : null}

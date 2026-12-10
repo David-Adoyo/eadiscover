@@ -35,42 +35,46 @@ export function JourneyCarousel({ items }: { items: JourneyItem[] }) {
     const k = el?.children[i] as HTMLElement | undefined;
     if (!el || !k) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollTo({ left: k.offsetLeft - (el.clientWidth - k.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    el.scrollTo({ left: k.offsetLeft - parseFloat(getComputedStyle(el).scrollPaddingLeft || '0'), behavior: reduce ? 'auto' : 'smooth' });
   };
 
   return (
-    <div className="mt-6 md:mt-8">
+    <div className="mt-8 md:mt-12">
       <div className="wrap">
-        <div role="group" aria-label="Journeys" className="snap-row -mx-[var(--gutter)] auto-cols-max justify-start gap-1.5 px-[var(--gutter)] md:flex md:justify-center">
+        <div role="group" aria-label="Journeys" className="snap-row -mx-[var(--gutter)] auto-cols-max gap-6 border-b border-forest-900/10 px-[var(--gutter)] md:flex md:gap-8">
           {items.map((it, i) => (
-            <button key={it.key} type="button" aria-pressed={i === active} onClick={() => to(i)} className={`press min-h-10 whitespace-nowrap rounded-full px-4 text-[0.875rem] font-medium transition-colors duration-[var(--duration-base)] ${i === active ? 'bg-forest-900 text-ivory-50' : 'bg-forest-900/[0.06] text-forest-900 hover:bg-forest-900/10'}`}>{it.tab}</button>
+            <button key={it.key} type="button" aria-pressed={i === active} onClick={() => to(i)} className={`relative min-h-12 whitespace-nowrap text-[0.9375rem] font-medium transition-colors duration-[var(--duration-base)] ${i === active ? 'text-forest-900' : 'text-stone-600 hover:text-forest-900'}`}>
+              <span className="mr-2 text-[0.75rem] tabular-nums">{String(i + 1).padStart(2, '0')}</span>{it.tab}
+              <span aria-hidden className={`absolute inset-x-0 -bottom-px h-[2px] origin-left bg-forest-900 transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-premium)] ${i === active ? 'scale-x-100' : 'scale-x-0'}`} />
+            </button>
           ))}
         </div>
       </div>
 
-      <ul ref={track} aria-label="Journey stories" className="snap-row mt-5 auto-cols-[min(90vw,72rem)] gap-4 px-[calc((100vw-min(90vw,72rem))/2)] [scroll-snap-type:x_mandatory] md:mt-8 md:gap-6 [&>*]:[scroll-snap-align:center]">
+      <ul ref={track} aria-label="Journey stories" className="snap-row mt-6 auto-cols-[calc(100vw-2*var(--gutter))] gap-4 px-[var(--gutter)] scroll-px-[var(--gutter)] [scroll-snap-type:x_mandatory] md:mt-8 md:auto-cols-[min(calc(100vw-2*var(--gutter)),1504px)] md:gap-8">
         {items.map((it, i) => (
-          <li key={it.key} aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${it.tab}`} className={`relative after:pointer-events-none after:absolute after:inset-0 after:rounded-[var(--radius-panel)] after:bg-paper after:transition-opacity after:duration-[600ms] ${i === active ? 'after:opacity-0' : 'cursor-pointer after:opacity-55'}`} onClick={() => i !== active && to(i)}>
-            <article className="relative overflow-hidden rounded-[var(--radius-panel)] bg-sand-100 md:h-[clamp(20rem,calc(100svh-29rem),36rem)]">
-              <div className="relative aspect-[4/3] overflow-hidden md:absolute md:inset-y-3 md:left-[calc(min(25rem,42%)+1.5rem)] md:right-3 md:aspect-auto md:rounded-[16px]">{it.image}</div>
-              <div className="flex flex-col p-5 md:absolute md:inset-y-3 md:left-3 md:w-[min(25rem,42%)] md:rounded-[16px] md:p-7 lg:p-8">
-                <p className="text-[0.8125rem] font-medium text-stone-600">{it.label}</p>
-                <h3 className="mt-3 text-[1.5rem] font-semibold leading-[1.08] tracking-[-0.03em] text-forest-900 md:text-[1.875rem]">{it.title}</h3>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone-600">{it.body}</p>
+          <li key={it.key} aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${it.tab}`} className={i === active ? '' : 'cursor-pointer'} onClick={() => i !== active && to(i)}>
+            <article className="grid gap-5 md:h-[clamp(21rem,calc(100svh-33rem),38rem)] md:grid-cols-12 md:gap-8">
+              <div className="flex flex-col md:col-span-4 md:py-2">
+                <p aria-hidden className="display hidden text-[clamp(3.5rem,2rem+3vw,6rem)] leading-[0.8] text-ochre-600 md:block">{String(i + 1).padStart(2, '0')}</p>
+                <p className="text-[0.8125rem] font-medium text-stone-600 md:mt-5">{it.label}</p>
+                <h3 className="display mt-2 text-[clamp(2rem,1.4rem+1.8vw,3.25rem)] leading-[0.98] text-forest-900">{it.title}</h3>
+                <p className="mt-4 max-w-[42ch] text-[1rem] leading-relaxed text-stone-600">{it.body}</p>
                 <div className="mt-6 md:mt-auto md:pt-6">
-                  <Link href={it.href} tabIndex={i === active ? 0 : -1} className="press group/btn inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-btn)] bg-forest-900 px-4 text-[0.875rem] font-medium text-ivory-50 transition-colors hover:bg-forest-800">
+                  <Link href={it.href} tabIndex={i === active ? 0 : -1} className="press group/btn inline-flex min-h-12 items-center gap-2 rounded-full bg-forest-900 px-6 text-[0.9375rem] font-medium text-ivory-50 transition-colors hover:bg-forest-800">
                     {it.cta}<span className="transition-transform duration-[var(--duration-base)] group-hover/btn:translate-x-1"><Chevron dir="r" /></span>
                   </Link>
                 </div>
               </div>
+              <div className="relative order-first aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] md:order-none md:col-span-8 md:aspect-auto md:rounded-[6px]">{it.image}</div>
             </article>
           </li>
         ))}
       </ul>
 
-      <div className="mx-auto mt-5 flex w-[min(90vw,72rem)] items-center gap-2">
-        <button type="button" onClick={() => to(Math.max(0, active - 1))} disabled={active === 0} className="press grid h-10 w-10 place-items-center rounded-[10px] bg-sand-100 text-forest-900 shadow-[0_1px_2px_rgba(15,30,27,0.08)] disabled:opacity-40" aria-label="Previous journey"><Chevron dir="l" /></button>
-        <button type="button" onClick={() => to(Math.min(items.length - 1, active + 1))} disabled={active === items.length - 1} className="press grid h-10 w-10 place-items-center rounded-[10px] bg-sand-100 text-forest-900 shadow-[0_1px_2px_rgba(15,30,27,0.08)] disabled:opacity-40" aria-label="Next journey"><Chevron dir="r" /></button>
+      <div className="wrap mt-6 flex items-center gap-2">
+        <button type="button" onClick={() => to(Math.max(0, active - 1))} disabled={active === 0} className="press grid h-11 w-11 place-items-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:bg-forest-900 hover:text-ivory-50 disabled:pointer-events-none disabled:opacity-35" aria-label="Previous journey"><Chevron dir="l" /></button>
+        <button type="button" onClick={() => to(Math.min(items.length - 1, active + 1))} disabled={active === items.length - 1} className="press grid h-11 w-11 place-items-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:bg-forest-900 hover:text-ivory-50 disabled:pointer-events-none disabled:opacity-35" aria-label="Next journey"><Chevron dir="r" /></button>
         <p className="ml-3 text-[0.8125rem] font-medium tabular-nums text-stone-600" aria-live="polite">{String(active + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</p>
       </div>
     </div>

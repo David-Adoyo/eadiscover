@@ -1,6 +1,6 @@
 import { ArtDirected } from '@/components/ui/Photo';
 import { img, type ImageId } from '@/lib/images.generated';
-import { heroLine, type HeroState } from '@/lib/eat';
+import type { HeroState } from '@/lib/eat';
 import { markets } from '@/lib/data';
 import { HeroSwitcher, type HeroSlide } from './HeroSwitcher';
 
@@ -11,8 +11,7 @@ const marketPos: Partial<Record<string, string>> = { kenya: '50% 45%', tanzania:
 const thumbOf = (id: ImageId) => { const i = img[id]; return { src: i.src, width: i.width, height: i.height }; };
 
 /** Server half of the hero: builds the slides (Living Hero first, then each market) and their photographs. */
-export function HeroStage({ now, force }: { now: Date; force?: HeroState }) {
-  const line = heroLine(now);
+export function HeroStage({ force }: { force?: HeroState }) {
   const slides: HeroSlide[] = [
     {
       key: 'now', chip: 'Now', word: 'East Africa', eyebrow: '', line: heroDhow.line, href: '/destinations', cta: 'Explore East Africa',
@@ -23,5 +22,5 @@ export function HeroStage({ now, force }: { now: Date; force?: HeroState }) {
       image: <ArtDirected id={m.image} priority={false} position={marketPos[m.slug]} />, thumb: thumbOf(m.image),
     })),
   ];
-  return <HeroSwitcher slides={slides} initialTime={line.time} frozen={!!force} />;
+  return <HeroSwitcher slides={slides} frozen={!!force} />;
 }

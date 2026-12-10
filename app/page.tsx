@@ -25,7 +25,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
   return (
     <div className="home-pages">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <HeroStage now={new Date()} force={force} />
+      <HeroStage force={force} />
       <Landscapes />
       <Journeys />
       <Begin />

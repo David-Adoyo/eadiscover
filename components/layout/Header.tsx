@@ -57,17 +57,20 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
   const open = (k: 'destinations' | 'experiences') => { clearTimeout(closeT.current); setMega(k); };
   const scheduleClose = () => { closeT.current = setTimeout(() => setMega(null), 160); };
   const closeMenu = useCallback(() => setMenu(false), []);
+  // On the homepage the header floats over the full-screen photograph until you scroll.
+  const overHero = path === '/' && !scrolled && !mega;
+  const hov = overHero ? 'hover:bg-ivory-50/10' : 'hover:bg-forest-900/[0.06]';
 
   return (
     <>
       <a href="#main" className="fixed left-4 top-3 z-[90] -translate-y-24 rounded-[10px] bg-forest-900 px-4 py-3 text-ivory-50 focus:translate-y-0">Skip to content</a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 text-forest-900 transition-[transform,background-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out-premium)] ${hidden ? '-translate-y-full' : ''} ${scrolled || mega ? 'bg-paper/85 shadow-[0_1px_0_rgba(23,45,41,0.07)] backdrop-blur-xl' : ''}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-[var(--duration-base)] ease-[var(--ease-out-premium)] ${overHero ? 'on-dark bg-[linear-gradient(to_bottom,rgba(10,22,19,0.5),rgba(10,22,19,0))] text-ivory-50' : 'text-forest-900'} ${hidden ? '-translate-y-full' : ''} ${scrolled || mega ? 'bg-paper/85 shadow-[0_1px_0_rgba(23,45,41,0.07)] backdrop-blur-xl' : ''}`}
         onMouseLeave={scheduleClose}
       >
         <div className="wrap flex h-[var(--header-h)] items-center gap-4">
           <Link href="/" className="press -ml-1 rounded-[10px] p-1" aria-label="East Africa Discover — home">
-            <Logo alt="" className="h-9 w-auto sm:h-11" />
+            <Logo alt="" tone={overHero ? 'dark' : 'light'} className="h-9 w-auto sm:h-11" />
           </Link>
 
           <nav aria-label="Primary" className="ml-6 hidden xl:block">
@@ -80,13 +83,13 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
                       aria-expanded={mega === item.mega}
                       aria-controls={`mega-${item.mega}`}
                       onClick={() => setMega(mega === item.mega ? null : item.mega)}
-                      className={`press flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 text-[0.875rem] font-medium transition-colors hover:bg-forest-900/[0.06] ${mega === item.mega ? 'bg-forest-900/[0.06]' : ''}`}
+                      className={`press flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.875rem] font-medium transition-colors ${hov} ${mega === item.mega ? 'bg-forest-900/[0.06]' : ''}`}
                     >
                       {item.label}
                       <svg viewBox="0 0 12 12" className={`h-3 w-3 transition-transform duration-[var(--duration-fast)] ${mega === item.mega ? 'rotate-180' : ''}`} aria-hidden><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
                     </button>
                   ) : (
-                    <Link href={item.href} className="press flex min-h-10 items-center whitespace-nowrap rounded-[10px] px-3 text-[0.875rem] font-medium transition-colors hover:bg-forest-900/[0.06]" aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                    <Link href={item.href} className={`press flex min-h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[0.875rem] font-medium transition-colors ${hov}`} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
                       {item.label}
                     </Link>
                   )}
@@ -96,21 +99,15 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <Link href="/search" className="press grid h-11 w-11 place-items-center rounded-full hover:bg-forest-900/[0.06]" aria-label="Search"><Svg k="search" /></Link>
-            <Link href="/saved" className="press relative hidden h-11 w-11 sm:grid place-items-center rounded-full hover:bg-forest-900/[0.06]" aria-label={`Saved${list.length ? ` (${list.length})` : ''}`}>
+            <Link href="/search" className={`press grid h-11 w-11 place-items-center rounded-full ${hov}`} aria-label="Search"><Svg k="search" /></Link>
+            <Link href="/saved" className={`press relative hidden h-11 w-11 sm:grid place-items-center rounded-full ${hov}`} aria-label={`Saved${list.length ? ` (${list.length})` : ''}`}>
               <Svg k="heart" />
               {list.length > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-ochre-500 px-1 text-[0.625rem] font-semibold text-forest-950">{list.length}</span>}
             </Link>
-            <Link href="/account" className="press hidden h-11 w-11 sm:grid place-items-center rounded-full hover:bg-forest-900/[0.06]" aria-label="Your account"><Svg k="user" /></Link>
-            <TalkButton className="press ml-2 hidden min-h-11 flex-col items-start justify-center rounded-[var(--radius-btn)] bg-sand-200 px-4 leading-none transition-colors hover:bg-sand-300 lg:flex">
-              <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-stone-600">Local help</span>
-              <span className="mt-1 text-[0.875rem] font-medium">Talk to us</span>
-            </TalkButton>
-            <Link href="/plan" className="press hidden min-h-11 flex-col items-start justify-center rounded-[var(--radius-btn)] bg-ochre-500 px-4 leading-none text-forest-950 transition-colors hover:bg-ochre-400 sm:flex">
-              <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-forest-950">Start here</span>
-              <span className="mt-1 text-[0.875rem] font-medium">Plan a journey</span>
-            </Link>
-            <button type="button" className="press grid h-11 w-11 place-items-center rounded-full hover:bg-forest-900/[0.06] xl:hidden" aria-label="Open menu" aria-haspopup="dialog" onPointerEnter={() => setMenuMounted(true)} onClick={() => { setMenuMounted(true); setMenu(true); }}><Svg k="menu" /></button>
+            <Link href="/account" className={`press hidden h-11 w-11 sm:grid place-items-center rounded-full ${hov}`} aria-label="Your account"><Svg k="user" /></Link>
+            <TalkButton className={`press ml-1 hidden min-h-11 items-center rounded-full px-4 text-[0.875rem] font-medium transition-colors lg:flex ${hov}`}>Talk to us</TalkButton>
+            <Link href="/plan" className={`press ml-1 hidden min-h-11 items-center rounded-full px-5 text-[0.875rem] font-semibold transition-colors duration-[var(--duration-base)] sm:flex ${overHero ? 'bg-ivory-50 text-forest-950 hover:bg-ochre-100' : 'bg-forest-900 text-ivory-50 hover:bg-forest-800'}`}>Plan a journey</Link>
+            <button type="button" className={`press grid h-11 w-11 place-items-center rounded-full xl:hidden ${hov}`} aria-label="Open menu" aria-haspopup="dialog" onPointerEnter={() => setMenuMounted(true)} onClick={() => { setMenuMounted(true); setMenu(true); }}><Svg k="menu" /></button>
           </div>
         </div>
 

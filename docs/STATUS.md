@@ -241,3 +241,12 @@ How the UI handles them meanwhile:
 5. Search filters in a bottom sheet, and maps (needs `{{MAPS_PROVIDER_KEY}}`).
 6. Journey Composer entry: a route builder that sends a tailor-made enquiry.
 7. Supabase schema for markets, destinations, experiences, partners, enquiries and newsletter consent, with RLS. Move form storage there.
+
+
+## Editorial redesign (v0.8.0)
+
+Display type is now Instrument Serif; the homepage hero is full-screen with the header floating over it; the landscapes, journeys and closing sections each have their own layout; photo cards carry their titles on the photograph; /experiences filters auto-apply on desktop and open in a bottom sheet on phones. See CHANGELOG 0.8.0.
+
+Still needs the owner:
+- **Hero film and exclusive photography.** The biggest remaining lever. Commission or license a 10–15s hero loop and about 30 stills; the hero can take a video with the current photo as its poster.
+- **Real partners on /experiences.** The page is honest but empty until 3–5 verified partners list trips.

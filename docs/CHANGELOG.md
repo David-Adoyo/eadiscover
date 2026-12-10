@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.0 — Editorial redesign: cinematic hero, new type, varied sections (Dec 2026)
+
+- **Type:** display headings are now Instrument Serif (SIL Open Font License, `app/fonts/INSTRUMENT-SERIF-OFL.txt`), roman and italic from one family, set larger. Inter Tight and Cormorant are no longer loaded.
+- **Hero:** full-screen and edge to edge. The headline sits on the photograph; destinations are a quiet numbered row along the foot with a thin progress line. The photograph pushes in slowly on load. The live clock label is gone.
+- **Header:** floats transparent over the homepage hero, then turns solid on scroll. One main button ("Plan a journey"); "Talk to us" is a plain link. The two-line pill labels are gone.
+- **Homepage sections:** landscapes are an edge-to-edge photo strip with titles set on the photographs; journeys are an editorial split with a large index number and underline tabs; the closing section is full-bleed.
+- **Cards:** photo cards across the site set the title on the photograph instead of a beige caption tab. Buttons are fully rounded. Smaller radii overall.
+- **Dropdowns:** every select on the site has the same custom shape and chevron, keeping the native picker on phones.
+- **/experiences:** filters apply as soon as a choice changes on wide screens; on phones they open in a bottom sheet. The duplicate "Browse by feeling" heading and its empty gap are gone.
+- **Fix:** homepage sections no longer stop about 88px short of the top of the screen when scrolling settles.
+- **Not done:** no hero video. No freely licensed clip was sharp and suitable (Wikimedia's 1080p wildlife clips are documentary footage). The hero video slot needs commissioned or licensed footage.
+- **Checks:** axe 0 issues on 8 pages at 1440 and 390. Lighthouse homepage phone 99–100 (LCP 0.9s), desktop 100; /experiences phone 98–100, desktop 100. Tests 22 pass.
+
 ## 0.7.4 — Sharper photographs and new Uganda, Rwanda and Kenya images (Dec 2026)
 
 ### Changed

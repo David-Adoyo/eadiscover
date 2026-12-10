@@ -11,14 +11,17 @@ const journeys: (Omit<JourneyItem, 'image'> & { image: ImageId; position?: strin
   { key: 'celebrations', tab: 'Celebrations', label: 'Across the region · any season', title: 'Honeymoons & milestones', body: 'A table on the plains, a beach for two, the whole family together for a birthday. Tell us the occasion and we’ll shape the trip around it.', cta: 'Plan a celebration', href: '/celebrations', image: 'celebrations' },
 ];
 
-/** Page 3: one region, many journeys — a tabbed carousel with inset story panels. */
+/** Page 3: one region, many journeys — an editorial split that swipes between five stories. */
 export function Journeys() {
-  const items: JourneyItem[] = journeys.map(({ image, position, ...j }) => ({ ...j, image: <Photo id={image} sizes="(min-width:768px) 72rem, 90vw" position={position} /> }));
+  const items: JourneyItem[] = journeys.map(({ image, position, ...j }) => ({ ...j, image: <Photo id={image} sizes="(min-width:768px) 66vw, 100vw" position={position} /> }));
   return (
-    <section id="journeys" aria-labelledby="journeys-title" className="home-page flex flex-col justify-center overflow-hidden pb-[clamp(2rem,5svh,3.5rem)] pt-[calc(var(--header-h)+clamp(1rem,4svh,3rem))]">
-      <div className="wrap text-center">
-        <h2 id="journeys-title" data-reveal className="display mx-auto text-display-md text-forest-900">One region. <em className="text-ochre-700">Many journeys.</em></h2>
-        <p data-reveal style={{ ['--i' as string]: 1 }} className="mx-auto mt-4 max-w-[56ch] text-lead text-stone-600">Five ways people travel East Africa. Pick one to see how it comes together.</p>
+    <section id="journeys" aria-labelledby="journeys-title" className="home-page flex flex-col justify-center overflow-hidden pb-[clamp(2rem,5svh,3.5rem)] pt-[calc(var(--header-h)+clamp(1.5rem,5svh,4rem))]">
+      <div className="wrap grid gap-5 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-7">
+          <p data-reveal className="text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-ochre-700">Five journeys</p>
+          <h2 id="journeys-title" data-reveal style={{ ['--i' as string]: 1 }} className="display mt-3 text-display-lg text-forest-900">One region. <em className="text-ochre-700">Many journeys.</em></h2>
+        </div>
+        <p data-reveal style={{ ['--i' as string]: 2 }} className="text-lead text-stone-600 md:col-span-4 md:col-start-9">Five ways people travel East Africa. Pick one to see how it comes together.</p>
       </div>
       <JourneyCarousel items={items} />
     </section>

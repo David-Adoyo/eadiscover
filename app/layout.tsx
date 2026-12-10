@@ -15,16 +15,17 @@ const thumbs = Object.fromEntries([
   ...categories.map((c) => { const i = img[c.image]; return [c.slug, { src: i.src, width: i.width, height: i.height }]; }),
 ]);
 
-const cormorant = localFont({
-  variable: '--font-cormorant',
+// Display: Instrument Serif, a narrow editorial serif set large. One family for roman and italic accents.
+const serif = localFont({
+  variable: '--font-instrument',
   display: 'swap',
-  preload: false,
+  preload: true,
   src: [
-    { path: './fonts/cormorant-garamond-latin-500-italic.woff2', weight: '500', style: 'italic' },
+    { path: './fonts/instrument-serif-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/instrument-serif-latin-400-italic.woff2', weight: '400', style: 'italic' },
   ],
   adjustFontFallback: 'Times New Roman',
 });
-const tight = localFont({ variable: '--font-tight', display: 'swap', preload: true, src: [{ path: './fonts/inter-tight-latin-wght.woff2', weight: '100 900', style: 'normal' }], adjustFontFallback: 'Arial' });
 const inter = localFont({ variable: '--font-inter', display: 'swap', src: [{ path: './fonts/inter-latin-wght.woff2', weight: '100 900', style: 'normal' }], adjustFontFallback: 'Arial' });
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export const viewport: Viewport = { themeColor: '#FDFCF9', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${cormorant.variable} ${tight.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" className={`${serif.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

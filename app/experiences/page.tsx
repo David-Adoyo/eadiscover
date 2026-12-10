@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { TripCard } from '@/components/listing/TripCard';
 import { CategoryGrid } from '@/components/pages/Cards';
 import { ButtonLink } from '@/components/ui/Button';
-import { fieldCls, labelCls } from '@/components/account/fields';
+import { TripFilters } from '@/components/listing/TripFilters';
 import { findTrips, type TripFilter } from '@/lib/trips';
 import { MARKETS, PRODUCT_TYPES } from '@/lib/partner';
 import { placeIndex, placeByKey } from '@/lib/guides/placeIndex';
@@ -33,18 +32,17 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
   const countries = [...new Set(placeIndex.map((p) => p.country))];
   return (
     <div className="pt-[var(--header-h)]">
-      <div className="wrap pb-20 pt-[clamp(1.5rem,5svh,3rem)]">
-        <p className="text-[0.9375rem] font-medium text-ochre-700">Experiences</p>
+      <div className="wrap pt-[clamp(2rem,7svh,5rem)]">
+        <p className="text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-ochre-700">Experiences</p>
         <h1 className="display mt-2 text-display-lg text-forest-900">Trips by people who <em className="text-ochre-700">live here</em></h1>
         <p className="mt-4 max-w-[60ch] text-[1.125rem] leading-relaxed text-stone-600">Safaris, journeys and days out run by verified local partners. Each shows its route, where you stay and what it costs.</p>
 
-        <form method="get" className="mt-8 grid gap-3 rounded-[var(--radius-panel)] bg-sand-100 p-4 sm:grid-cols-2 lg:grid-cols-[repeat(4,1fr)_auto] lg:items-end">
-          <div><label htmlFor="fc" className={labelCls}>Country</label><select id="fc" name="country" defaultValue={f.market ?? ''} className={fieldCls}><option value="">Anywhere</option>{MARKETS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></div>
-          <div><label htmlFor="fp" className={labelCls}>Visiting</label><select id="fp" name="place" defaultValue={f.place ?? ''} className={fieldCls}><option value="">Any destination</option>{countries.map((c) => <optgroup key={c} label={c}>{placeIndex.filter((p) => p.country === c).map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</optgroup>)}</select></div>
-          <div><label htmlFor="ft" className={labelCls}>Type</label><select id="ft" name="type" defaultValue={f.type ?? ''} className={fieldCls}><option value="">Any type</option>{PRODUCT_TYPES.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></div>
-          <div><label htmlFor="fl" className={labelCls}>Length</label><select id="fl" name="length" defaultValue={f.length ?? ''} className={fieldCls}><option value="">Any length</option>{LENGTHS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></div>
-          <div className="flex gap-2"><button className="press min-h-12 rounded-full bg-forest-900 px-6 font-medium text-ivory-50">Show trips</button>{filtered && <Link href="/experiences" className="press grid min-h-12 place-items-center rounded-full px-4 font-medium text-forest-900 hover:bg-sand-200">Clear</Link>}</div>
-        </form>
+        <TripFilters active={Object.values(f).filter(Boolean).length} fields={[
+          { id: 'fc', name: 'country', label: 'Country', value: f.market ?? '', any: 'Anywhere', groups: [{ options: MARKETS.map(([k, n]) => [k, n] as [string, string]) }] },
+          { id: 'fp', name: 'place', label: 'Visiting', value: f.place ?? '', any: 'Any destination', groups: countries.map((c) => ({ label: c, options: placeIndex.filter((p) => p.country === c).map((p) => [p.key, p.name] as [string, string]) })) },
+          { id: 'ft', name: 'type', label: 'Type', value: f.type ?? '', any: 'Any type', groups: [{ options: PRODUCT_TYPES.map(([k, n]) => [k, n] as [string, string]) }] },
+          { id: 'fl', name: 'length', label: 'Length', value: f.length ?? '', any: 'Any length', groups: [{ options: LENGTHS.map(([k, n]) => [k, n] as [string, string]) }] },
+        ]} />
 
         <section aria-labelledby="res" className="mt-10">
           <h2 id="res" className="sr-only">Trips</h2>
@@ -56,19 +54,16 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
           {trips.length > 0 ? (
             <><ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">{trips.map((t) => <TripCard key={t.slug} t={t} />)}</ul><FxNote rates={rates} className="mt-3" /></>
           ) : (
-            <div className="mt-2 rounded-[var(--radius-panel)] bg-sand-100 p-8">
-              <h3 className="text-[1.375rem] font-semibold text-forest-900">{filtered ? 'No trips match yet' : 'The first trips are on their way'}</h3>
+            <div className="mt-2 rounded-[var(--radius-panel)] bg-sand-100 p-8 md:p-12">
+              <h3 className="display text-display-sm text-forest-900">{filtered ? 'No trips match yet' : 'The first trips are on their way'}</h3>
               <p className="mt-2 max-w-[56ch] text-charcoal-900">We list trips only from local partners we have verified, so this fills up one partner at a time. Tell us what you’re after and we’ll plan it with you meanwhile.</p>
               <div className="mt-5 flex flex-wrap gap-3"><ButtonLink href="/plan" arrow>Plan a journey</ButtonLink><ButtonLink href="/partners" variant="secondary">Run safaris? Partner with us</ButtonLink></div>
             </div>
           )}
         </section>
 
-        <section aria-labelledby="cats" className="mt-20">
-          <h2 id="cats" className="display text-display-md text-forest-900">Browse by <em className="text-ochre-700">feeling</em></h2>
-          <div className="mt-8"><CategoryGrid /></div>
-        </section>
       </div>
+      <CategoryGrid />
     </div>
   );
 }

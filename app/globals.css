@@ -56,8 +56,8 @@
   --color-error: #a33a2b;
   --color-info: #2e5a73;
 
-  --font-display: var(--font-tight), 'Inter Tight', var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-display: var(--font-instrument), 'Instrument Serif', Georgia, serif;
+  --font-serif: var(--font-instrument), 'Instrument Serif', Georgia, serif;
   --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Fluid type scale */
@@ -69,21 +69,21 @@
   --text-body--line-height: 1.65;
   --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
   --text-lead--line-height: 1.55;
-  --text-display-sm: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-display-sm: clamp(1.75rem, 1.45rem + 1vw, 2.375rem);
   --text-display-sm--line-height: 1.1;
-  --text-display-md: clamp(2.125rem, 1.5rem + 2.3vw, 3.75rem);
-  --text-display-md--line-height: 1;
-  --text-display-lg: clamp(2.5rem, 1.6rem + 3.6vw, 5.25rem);
-  --text-display-lg--line-height: 0.96;
-  --text-display-xl: clamp(3.25rem, 1.2rem + 7.4vw, 9.5rem);
-  --text-display-xl--line-height: 0.9;
+  --text-display-md: clamp(2.625rem, 1.7rem + 3vw, 4.75rem);
+  --text-display-md--line-height: 0.98;
+  --text-display-lg: clamp(3rem, 1.8rem + 4.6vw, 6.75rem);
+  --text-display-lg--line-height: 0.94;
+  --text-display-xl: clamp(3.75rem, 1.2rem + 9.5vw, 12rem);
+  --text-display-xl--line-height: 0.88;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-btn: 10px;
-  --radius-card: 14px;
-  --radius-panel: 22px;
+  --radius-card: 12px;
+  --radius-panel: 18px;
 
   /* Motion tokens (masterplan 5.2) */
   --duration-instant: 100ms;
@@ -97,6 +97,8 @@
   --animate-hero-settle: hero-settle 2400ms var(--ease-out-premium) both;
   --animate-rise: rise var(--duration-slow) var(--ease-out-premium) both;
   @keyframes hero-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+  --animate-hero-drift: hero-drift 16s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  @keyframes hero-drift { from { transform: scale(1.12); } to { transform: scale(1.0); } }
   @keyframes save-pop { 0% { transform: scale(1); } 35% { transform: scale(1.28); } 70% { transform: scale(0.92); } 100% { transform: scale(1); } }
   @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -126,31 +128,31 @@
   img { user-select: none; }
   button, a, [role='button'], summary, label { -webkit-tap-highlight-color: transparent; }
   h1, h2, h3 { text-wrap: balance; }
+  /* Every dropdown on the site: native picker under the thumb, our own shape and chevron on screen. */
+  select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23172d29' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 0.75rem; padding-right: 2.5rem !important; cursor: pointer; transition: border-color var(--duration-fast), box-shadow var(--duration-fast), background-color var(--duration-fast); }
+  select:hover { border-color: color-mix(in oklab, var(--color-forest-900) 45%, transparent); }
   p { text-wrap: pretty; }
 }
 
 @layer components {
   .wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--gutter); }
   .section { padding-block: var(--section); }
-  /* Display: a tight grotesque, set heavy and close. One word may turn into a serif italic accent. */
-  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.04em; font-feature-settings: 'ss01'; }
-  .display em, .display i { font-family: var(--font-serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; font-size: 1.08em; padding-right: 0.04em; }
+  /* Display: an editorial serif set large and close. One phrase may turn italic as the accent. */
+  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.022em; font-synthesis: none; }
+  .display em, .display i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; padding-right: 0.03em; }
   .panel { border-radius: var(--radius-panel); overflow: hidden; isolation: isolate; }
   .eyebrow { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
   .glass { background: color-mix(in oklab, var(--color-forest-950) 50%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
 
   /* Homepage: four full-screen pages that settle into place */
   html:has(.home-pages) { scroll-snap-type: y proximity; }
-  .home-page { scroll-snap-align: start; min-height: 100svh; }
+  .home-page { scroll-snap-align: start; min-height: 100svh; scroll-margin-top: calc(-1 * (var(--header-h) + 1rem)); }
 
-  /* Hero frame opens to full bleed as you scroll (scroll-driven, no JS) */
-  .hero-frame { clip-path: inset(0 var(--gutter) round var(--radius-panel)); }
+  /* Hero: the photograph eases back as you leave it (scroll-driven, no JS) */
   @supports (animation-timeline: scroll()) {
-    .hero-frame { animation: frame-open linear both; animation-timeline: scroll(root); animation-range: 0 55svh; }
-    .hero-lift { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 45svh; }
+    .hero-copy { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
   }
-  @keyframes frame-open { to { clip-path: inset(0 0 round 0); } }
-  @keyframes lift { to { opacity: 0; transform: translateY(-12%) scale(0.97); } }
+  @keyframes lift { to { opacity: 0; transform: translateY(-8%); } }
   .chip-progress { transform-origin: left; animation: progress var(--dur, 7s) linear both; }
   .paused .chip-progress { animation-play-state: paused; }
   .measure { max-width: 68ch; }
@@ -179,7 +181,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .hero-frame, .hero-lift { animation: none !important; }
+  .hero-copy { animation: none !important; }
   html:has(.home-pages) { scroll-snap-type: none; }
 }
 

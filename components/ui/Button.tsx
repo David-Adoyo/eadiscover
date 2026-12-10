@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'sand' | 'light' | 'outline-light' | 'ochre' | 'text';
 export const btnBase =
-  'press group/btn relative inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-btn)] px-5 text-[0.9375rem] font-medium tracking-[-0.005em] transition-[background-color,color,border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-premium)] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45';
+  'press group/btn relative inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-medium tracking-[-0.005em] transition-[background-color,color,border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-premium)] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45';
 export const variants: Record<Variant, string> = {
   sand: 'bg-sand-200 text-forest-900 hover:bg-sand-300',
   primary: 'bg-forest-900 text-ivory-50 hover:bg-forest-800',

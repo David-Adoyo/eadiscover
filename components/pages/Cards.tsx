@@ -3,19 +3,20 @@ import { Photo } from '@/components/ui/Photo';
 import { categories, markets } from '@/lib/data';
 import type { ImageId } from '@/lib/images.generated';
 
-/** Pebble-style card: photograph with an inset caption tab. */
+/** Editorial photo card: the title is set on the photograph, the way a magazine would. */
 export function InsetCard({ href, image, title, line, tag, sizes, className = '' }: { href: string; image: ImageId; title: string; line?: string; tag?: string; sizes: string; className?: string }) {
   return (
-    <Link href={href} className={`group relative block overflow-hidden rounded-[var(--radius-panel)] bg-forest-900 ${className}`}>
-      <Photo id={image} sizes={sizes} className="transition-transform duration-[1200ms] ease-[var(--ease-out-premium)] group-hover:scale-[1.05]" />
-      {tag && <span className="glass absolute left-3 top-3 rounded-full px-3 py-1.5 text-[0.75rem] font-medium text-ivory-50">{tag}</span>}
-      <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-3 rounded-[var(--radius-card)] bg-sand-100 p-4 text-forest-900">
+    <Link href={href} className={`on-dark group relative block overflow-hidden rounded-[var(--radius-card)] bg-forest-900 text-ivory-50 ${className}`}>
+      <Photo id={image} sizes={sizes} className="transition-transform duration-[1400ms] ease-[var(--ease-out-premium)] group-hover:scale-[1.045]" />
+      <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,22,19,0.78),rgba(10,22,19,0.05)_55%)] transition-opacity duration-[var(--duration-slow)] group-hover:opacity-90" />
+      {tag && <span className="glass absolute left-4 top-4 rounded-full px-3 py-1.5 text-[0.75rem] font-medium text-ivory-50">{tag}</span>}
+      <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
         <span className="min-w-0">
-          <span className="block text-[1.125rem] font-semibold leading-tight tracking-[-0.02em]">{title}</span>
-          {line && <span className="mt-0.5 block truncate text-[0.8125rem] text-stone-600">{line}</span>}
+          <span className="display block text-[clamp(1.75rem,1.4rem+1vw,2.375rem)] leading-[0.95]">{title}</span>
+          {line && <span className="mt-1.5 block truncate text-[0.875rem] text-ivory-50/85">{line}</span>}
         </span>
-        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest-900 text-ivory-50 transition-transform duration-[var(--duration-base)] group-hover:-rotate-45">
-          <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ivory-50/40 transition-[transform,background-color,color] duration-[var(--duration-base)] group-hover:-rotate-45 group-hover:bg-ivory-50 group-hover:text-forest-900">
+          <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
       </span>
     </Link>
