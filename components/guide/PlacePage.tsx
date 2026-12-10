@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ArtDirected, Photo } from '@/components/ui/Photo';
-import { Emph, WordReveal } from '@/components/ui/WordReveal';
+import { Photo } from '@/components/ui/Photo';
+import { CinemaHero } from './CinemaHero';
+import { Emph } from '@/components/ui/WordReveal';
 import { SampleBadge } from '@/components/ui/Badge';
 import { ButtonLink, btnBase, variants } from '@/components/ui/Button';
 import { TalkButton } from '@/components/layout/TalkButton';
@@ -58,27 +59,11 @@ export function PlacePage({ g, p, d, trips = [] }: { g: Guide; p: Place; d: Plac
       <style>{`[data-pin="${p.slug}"]{--pin-on:1}`}</style>
 
       {/* ── Hero ── */}
-      <section aria-labelledby="pl-title" className="pt-[var(--header-h)]">
-        <div className="wrap pb-7 pt-[clamp(1.5rem,5svh,3.5rem)] text-center md:pb-9">
-          <nav aria-label="Breadcrumb" className="text-[0.875rem] text-stone-600">
-            <ol className="inline-flex flex-wrap items-center justify-center gap-2">
-              <li><Link href="/" className="link-underline hover:text-forest-900">Home</Link></li>
-              <li aria-hidden>/</li>
-              <li><Link href="/destinations" className="link-underline hover:text-forest-900">Destinations</Link></li>
-              <li aria-hidden>/</li>
-              <li><Link href={`/destinations/${g.slug}`} className="link-underline hover:text-forest-900">{g.name}</Link></li>
-              <li aria-hidden>/</li>
-              <li aria-current="page" className="text-forest-900">{p.name}</li>
-            </ol>
-          </nav>
-          <WordReveal id="pl-title" text={`*${p.name}*`} className="display mx-auto mt-4 max-w-[16ch] text-display-xl text-forest-900" />
-          <p className="mx-auto mt-5 max-w-[48ch] text-lead text-stone-600">{p.line}</p>
-        </div>
-        <div className="panel on-dark relative mx-3 aspect-[4/5] bg-forest-900 sm:aspect-[4/3] md:mx-[var(--gutter)] md:aspect-auto md:h-[min(78svh,50rem)] md:min-h-[26rem]">
-          <div className="absolute inset-0 -z-10 animate-hero-settle"><ArtDirected id={p.image} position={p.position} /></div>
-          <div className="absolute right-3 top-3 md:right-5 md:top-5"><SaveButton id={`place:${g.slug}/${p.slug}`} label={p.name} /></div>
-        </div>
-        <dl className="wrap mt-5 grid grid-cols-2 gap-x-4 gap-y-4 text-forest-900 md:grid-cols-4">
+      <CinemaHero id="pl-title" title={`*${p.name}*`} lede={p.line} image={p.image} position={p.position}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Destinations', href: '/destinations' }, { label: g.name, href: `/destinations/${g.slug}` }, { label: p.name }]}
+        action={<SaveButton id={`place:${g.slug}/${p.slug}`} label={p.name} />} />
+      <section aria-label={`${p.name} at a glance`}>
+        <dl className="wrap mt-6 grid grid-cols-2 gap-x-4 gap-y-4 text-forest-900 md:grid-cols-4">
           {glance.map((f) => (
             <div key={f.label} className="min-w-0 border-t border-forest-900/15 pt-3">
               <dt className="text-[0.75rem] text-stone-600">{f.label}</dt>

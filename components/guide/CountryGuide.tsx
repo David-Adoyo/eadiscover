@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ArtDirected, Photo } from '@/components/ui/Photo';
-import { Emph, WordReveal } from '@/components/ui/WordReveal';
+import { CinemaHero } from './CinemaHero';
+import { Photo } from '@/components/ui/Photo';
+import { Emph } from '@/components/ui/WordReveal';
 import { SampleBadge } from '@/components/ui/Badge';
 import { ButtonLink, btnBase, variants } from '@/components/ui/Button';
 import { TalkButton } from '@/components/layout/TalkButton';
@@ -67,24 +68,10 @@ export function CountryGuide({ g }: { g: Guide }) {
       <style>{pinCss}</style>
 
       {/* ── Hero ───────────────────────────────────────────── */}
-      <section aria-labelledby={`${pre}-title`} className="pt-[var(--header-h)]">
-        <div className="wrap pb-7 pt-[clamp(1.5rem,5svh,3.5rem)] text-center md:pb-9">
-          <nav aria-label="Breadcrumb" className="text-[0.875rem] text-stone-600">
-            <ol className="inline-flex items-center gap-2">
-              <li><Link href="/" className="link-underline hover:text-forest-900">Home</Link></li>
-              <li aria-hidden>/</li>
-              <li><Link href="/destinations" className="link-underline hover:text-forest-900">Destinations</Link></li>
-              <li aria-hidden>/</li>
-              <li aria-current="page" className="text-forest-900">{g.name}</li>
-            </ol>
-          </nav>
-          <WordReveal id={`${pre}-title`} text={g.title} className="display mx-auto mt-4 max-w-[14ch] text-display-xl text-forest-900" />
-          <p className="mx-auto mt-5 max-w-[46ch] text-lead text-stone-600">{g.lede}</p>
-        </div>
-        <div className="panel on-dark relative mx-3 aspect-[4/5] bg-forest-900 md:mx-[var(--gutter)] md:aspect-auto md:h-[min(78svh,50rem)] md:min-h-[26rem]">
-          <div className="absolute inset-0 -z-10 animate-hero-settle"><ArtDirected id={g.hero.image} position={g.hero.position} /></div>
-        </div>
-        <dl className="wrap mt-5 grid grid-cols-2 gap-x-4 gap-y-4 text-forest-900 sm:grid-cols-3 md:grid-cols-5">
+      <CinemaHero id={`${pre}-title`} title={g.title} lede={g.lede} image={g.hero.image} position={g.hero.position}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Destinations', href: '/destinations' }, { label: g.name }]} eyebrow={g.slug === 'zanzibar' ? 'Zanzibar, Tanzania · Country guide' : 'Country guide'} />
+      <section aria-label={`${g.name} at a glance`}>
+        <dl className="wrap mt-6 grid grid-cols-2 gap-x-4 gap-y-4 text-forest-900 sm:grid-cols-3 md:grid-cols-5">
           {g.facts.map((f) => (
             <div key={f.label} className="min-w-0 border-t border-forest-900/15 pt-3">
               <dt className="text-[0.75rem] text-stone-600">{f.label}</dt>

@@ -1,5 +1,13 @@
 # Status — all six stages built; launch needs the owner
 
+## Guides, search, transitions, FAQ and Trust (v0.9.0, 10 Dec 2026)
+
+- Done: cinematic heroes on all country and destination pages; instant forgiving search; view-transition page changes; honest `/faqs` and `/trust`.
+- Checks: axe 0 issues on 11 pages at 1440 and 390; no horizontal overflow. Lighthouse phone 95–100 (Serengeti 99 on repeat, 95 on first image load), desktop 100; accessibility, best practices and SEO 100 everywhere. Tests 29/29.
+- JavaScript: 167–172KB compressed (homepage 172KB, 2KB over the 170KB budget; search is not loaded until used).
+- Owner to confirm before launch: the FAQ promises to delete a traveller's data on request, which is a legal duty in all five markets but needs a real process and contact.
+- Still blocked on the owner: Stories, Local experts and About need real content; 22 business-detail placeholders; own photos and film; real partners; domain; sign-in email service; payment provider.
+
 ## Sharper photographs (v0.7.4, 10 Dec 2026)
 - All licensed photos rebuilt from originals (3200px source, 2560px masters, light sharpen, display quality 80). New photos for Uganda (Bwindi gorilla, Murchison rainbow), Rwanda (hills aerial, gorilla, Lake Kivu, Kigali) and Kenya (Diani beach, Lewa rhino).
 - Default environment now allows images.unsplash.com, unsplash.com, upload.wikimedia.org, commons.wikimedia.org and open.er-api.com (added at the owner's request).

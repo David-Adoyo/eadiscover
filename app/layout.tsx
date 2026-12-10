@@ -6,6 +6,8 @@ import { Footer } from '@/components/layout/Footer';
 import { RevealObserver } from '@/components/ui/RevealObserver';
 import { Announcer } from '@/components/ui/Announcer';
 import { TalkPanel } from '@/components/layout/TalkPanel';
+import { SearchLauncher } from '@/components/search/SearchLauncher';
+import { PageTransition } from '@/components/ui/PageTransition';
 import { site } from '@/config/site';
 import { img } from '@/lib/images.generated';
 import { categories, markets } from '@/lib/data';
@@ -47,11 +49,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Header thumbs={thumbs} />
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <main id="main" tabIndex={-1} className="outline-none"><PageTransition>{children}</PageTransition></main>
         <Footer />
         <RevealObserver />
         <Announcer />
         <TalkPanel thumbs={thumbs} />
+        <SearchLauncher />
       </body>
     </html>
   );

@@ -9,6 +9,7 @@ import { categories, markets, primaryNav } from '@/lib/data';
 import { useSaved } from '@/lib/saved';
 import { TalkButton } from './TalkButton';
 import { openTalk } from '@/lib/talk';
+import { openSearch } from '@/lib/searchOpen';
 
 const Sheet = dynamic(() => import('@/components/ui/Sheet').then((m) => m.Sheet), { ssr: false });
 
@@ -57,8 +58,12 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
   const open = (k: 'destinations' | 'experiences') => { clearTimeout(closeT.current); setMega(k); };
   const scheduleClose = () => { closeT.current = setTimeout(() => setMega(null), 160); };
   const closeMenu = useCallback(() => setMenu(false), []);
-  // On the homepage the header floats over the full-screen photograph until you scroll.
-  const overHero = path === '/' && !scrolled && !mega;
+  // Pages that open on a full-screen photograph ([data-dark-hero], or the homepage) get a header that
+  // floats over it until you scroll. The path pattern is the first guess (no flash on load); the DOM confirms it.
+  const guess = path === '/' || /^\/destinations\/[^/]+(\/[^/]+)?$/.test(path);
+  const [darkHero, setDarkHero] = useState(guess);
+  useEffect(() => { setDarkHero(path === '/' || !!document.querySelector('[data-dark-hero]')); }, [path]);
+  const overHero = (darkHero) && !scrolled && !mega;
   const hov = overHero ? 'hover:bg-ivory-50/10' : 'hover:bg-forest-900/[0.06]';
 
   return (
@@ -99,7 +104,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <Link href="/search" className={`press grid h-11 w-11 place-items-center rounded-full ${hov}`} aria-label="Search"><Svg k="search" /></Link>
+            <Link href="/search" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openSearch(); }} onPointerEnter={() => { void import('@/components/search/SearchOverlay').then((m) => m.loadIndex()); }} className={`press grid h-11 w-11 place-items-center rounded-full ${hov}`} aria-label="Search" aria-keyshortcuts="Control+K /"><Svg k="search" /></Link>
             <Link href="/saved" className={`press relative hidden h-11 w-11 sm:grid place-items-center rounded-full ${hov}`} aria-label={`Saved${list.length ? ` (${list.length})` : ''}`}>
               <Svg k="heart" />
               {list.length > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-ochre-500 px-1 text-[0.625rem] font-semibold text-forest-950">{list.length}</span>}

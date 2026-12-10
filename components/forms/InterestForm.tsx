@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/Button';
 import { announce } from '@/components/ui/Announcer';
 
 const DEFAULT_CONSENT = 'Email me about this. I can unsubscribe at any time.';
-type Props = { kind?: 'interest' | 'newsletter' | 'enquiry'; topic: string; cta?: string; tone?: 'light' | 'dark'; withName?: boolean; withMessage?: boolean; consentLabel?: string };
+type Props = { kind?: 'interest' | 'newsletter' | 'enquiry'; topic: string; cta?: string; tone?: 'light' | 'dark'; withName?: boolean; withMessage?: boolean; consentLabel?: string; messageLabel?: string };
 
-export function InterestForm({ kind = 'interest', topic, cta = 'Keep me posted', tone = 'light', withName, withMessage, consentLabel }: Props) {
+export function InterestForm({ kind = 'interest', topic, cta = 'Keep me posted', tone = 'light', withName, withMessage, consentLabel, messageLabel = 'What are you hoping for?' }: Props) {
   const [state, action, pending] = useActionState<FormState, FormData>(submitForm, { status: 'idle' });
   const id = useId();
   const ok = useRef<HTMLParagraphElement>(null);
@@ -45,7 +45,7 @@ export function InterestForm({ kind = 'interest', topic, cta = 'Keep me posted',
       </div>
       {withMessage && (
         <div>
-          <label htmlFor={`${id}-msg`} className={label}>What are you hoping for? <span className="font-normal opacity-75">(optional)</span></label>
+          <label htmlFor={`${id}-msg`} className={label}>{messageLabel} <span className="font-normal opacity-75">(optional)</span></label>
           <textarea id={`${id}-msg`} name="message" rows={3} className={`${field} py-3`} />
         </div>
       )}

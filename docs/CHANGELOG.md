@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — Cinematic guides, instant search, page transitions, FAQ and Trust (Dec 2026)
+
+- **Guide and destination pages** open on a full-screen photo with the title set on it (`CinemaHero`), matching the homepage. The header turns transparent over any dark hero. Country facts follow in their own "at a glance" band.
+- **Instant search** opens over any page from the header icon, Ctrl/⌘ K or "/". Results appear as you type across countries, places, experiences, journeys, pages and live trips, forgive typos ("serengetti" finds Serengeti), and are grouped with the best match first. Arrow keys, Enter and Esc work; "See all results" still goes to `/search`. The overlay and its index load only on first use.
+- **Page transitions:** pages fade and rise into each other using React view transitions. Turned off for visitors who prefer reduced motion.
+- **FAQs (`/faqs`) and Trust (`/trust`)** are real pages now, replacing "opening soon". Every answer describes how the site works today: verification checks, booking holds (30 minutes instant, 48 hours by request), prices and commission, currency conversions, cancellations via partner policy, test-mode payments and data handling. FAQ structured data added; both pages are in the sitemap.
+- Forms accept a custom label for the message box.
+
 ## 0.8.2 — New Tanzania and Zanzibar photos (Dec 2026)
 
 - **Tanzania:** a male lion on a granite kopje in the Serengeti (Mike Holford, Unsplash) replaces the river-crossing photo on the homepage hero, menus and destination grids. The river crossing stays on the migration journey and the Tanzania guide, where it fits the story.

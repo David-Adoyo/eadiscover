@@ -1,0 +1,48 @@
+import { NextResponse } from 'next/server';
+import { markets, categories } from '@/lib/data';
+import { guides } from '@/lib/guides';
+import { placeDetails } from '@/lib/guides/places';
+import { img, type ImageId } from '@/lib/images.generated';
+import { findTrips } from '@/lib/trips';
+import type { SearchItem } from '@/lib/fuzzy';
+
+/** Everything the instant search can find. Trips change, so the list is rebuilt every five minutes. */
+export const revalidate = 300;
+
+const thumb = (id: ImageId) => img[id].src;
+
+export async function GET() {
+  const items: SearchItem[] = [];
+  for (const m of markets) items.push({ kind: 'Country', label: m.name, sub: m.parent ? 'Zanzibar, Tanzania · guide' : 'Country guide', href: m.href, thumb: thumb(m.image), keywords: `${m.line} ${m.bestFor.join(' ')}`, boost: 6 });
+  for (const g of guides) {
+    for (const p of g.places) {
+      if (!placeDetails[`${g.slug}/${p.slug}`] && !p.href) continue;
+      items.push({ kind: 'Place', label: p.name, sub: g.slug === 'zanzibar' ? 'Zanzibar, Tanzania' : g.name, href: p.href ?? `/destinations/${g.slug}/${p.slug}`, thumb: thumb(p.image), keywords: p.line, boost: 3 });
+    }
+  }
+  for (const c of categories) items.push({ kind: 'Experience', label: c.name, sub: c.line, href: `/experiences/${c.slug}`, thumb: thumb(c.image), keywords: 'experiences things to do', boost: 2 });
+  const journeys: [string, string, string, ImageId][] = [
+    ['The migration', 'Kenya & Tanzania · river crossings, usually July to October', '/plan?journey=migration', 'tanzania'],
+    ['Gorilla trekking', 'Uganda & Rwanda · permits, habituated families', '/plan?journey=gorillas', 'uganda'],
+    ['Kilimanjaro climb', 'Tanzania · routes, days, altitude', '/plan?journey=kilimanjaro', 'mountains'],
+    ['Zanzibar and the coast', 'Beaches, Stone Town, dhows', '/plan?journey=coast', 'xpDhow'],
+    ['Honeymoons and celebrations', 'Milestones, families, occasions', '/celebrations', 'celebrations'],
+  ];
+  for (const [label, sub, href, im] of journeys) items.push({ kind: 'Journey', label, sub, href, thumb: thumb(im), keywords: 'plan journey trip itinerary', boost: 4 });
+  const pages: [string, string, string, string?][] = [
+    ['Plan a journey', 'Tell us where and when', '/plan', 'enquiry quote itinerary trip planner'],
+    ['When to go', 'Seasons and months across the region', '/seasons', 'weather seasons rains dry month calendar'],
+    ['All destinations', 'Kenya, Tanzania, Zanzibar, Uganda, Rwanda', '/destinations', 'countries map'],
+    ['All trips and experiences', 'Trips from verified local partners', '/experiences', 'safaris tours packages'],
+    ['Saved', 'Places and trips you’ve saved', '/saved', 'favourites wishlist'],
+    ['Your account', 'Sign in, bookings and enquiries', '/account', 'login sign in bookings'],
+    ['Become a partner', 'For safari companies and local operators', '/partners', 'operators list your trips join'],
+    ['Questions', 'How booking, prices and payments work', '/faqs', 'faq help payments refunds cancellation'],
+    ['Travel with confidence', 'Verification, prices and what is live', '/trust', 'trust safety verification verified'],
+    ['Contact', 'Talk to us', '/contact', 'email help support whatsapp'],
+  ];
+  for (const [label, sub, href, kw] of pages) items.push({ kind: 'Page', label, sub, href, keywords: kw });
+  const trips = await findTrips({ limit: 120 });
+  for (const t of trips) items.push({ kind: 'Trip', label: t.title, sub: `${t.partner}${t.route.length ? ' · ' + t.route.slice(0, 3).join(', ') : ''}`, href: `/listings/${t.slug}`, thumb: thumb(t.image), keywords: `${t.summary ?? ''} ${t.route.join(' ')} ${t.productType}`, boost: 1 });
+  return NextResponse.json({ items }, { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } });
+}
