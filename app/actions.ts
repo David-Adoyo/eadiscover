@@ -12,6 +12,7 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
   const name = String(fd.get('name') ?? '').trim().slice(0, 80) || undefined;
   const message = String(fd.get('message') ?? '').trim().slice(0, 2000) || undefined;
   const consent = fd.get('consent') === 'on';
+  const consentText = String(fd.get('consent_text') ?? '').slice(0, 300) || 'Email me about this.';
   if (fd.get('company')) return { status: 'ok', message: 'Thank you.' }; // honeypot
 
   const fieldErrors: FormState['fieldErrors'] = {};
@@ -19,7 +20,7 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
   if (!consent) fieldErrors.consent = 'Please confirm we may email you about this';
   if (Object.keys(fieldErrors).length) return { status: 'error', fieldErrors, values: { email, name } };
 
-  const { stored } = await storeSubmission({ kind, topic, email, name, message, consent, at: new Date().toISOString() });
+  const { stored } = await storeSubmission({ kind, topic, email, name, message, consent, consentText, at: new Date().toISOString() });
   if (!stored) return { status: 'error', message: 'We couldn’t save that just now. Please try again in a moment.', values: { email, name } };
   return {
     status: 'ok',

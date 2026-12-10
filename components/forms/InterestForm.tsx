@@ -4,6 +4,7 @@ import { submitForm, type FormState } from '@/app/actions';
 import { Button } from '@/components/ui/Button';
 import { announce } from '@/components/ui/Announcer';
 
+const DEFAULT_CONSENT = 'Email me about this. I can unsubscribe at any time.';
 type Props = { kind?: 'interest' | 'newsletter' | 'enquiry'; topic: string; cta?: string; tone?: 'light' | 'dark'; withName?: boolean; withMessage?: boolean; consentLabel?: string };
 
 export function InterestForm({ kind = 'interest', topic, cta = 'Keep me posted', tone = 'light', withName, withMessage, consentLabel }: Props) {
@@ -51,7 +52,8 @@ export function InterestForm({ kind = 'interest', topic, cta = 'Keep me posted',
       <div>
         <label className={`flex min-h-11 cursor-pointer items-start gap-3 text-[0.875rem] leading-snug ${dark ? 'text-ivory-50/80' : 'text-stone-600'}`}>
           <input type="checkbox" name="consent" className={`mt-0.5 h-5 w-5 shrink-0 rounded-[2px] ${dark ? 'accent-ochre-500' : 'accent-forest-900'}`} aria-invalid={!!state.fieldErrors?.consent} aria-describedby={state.fieldErrors?.consent ? `${id}-c-err` : undefined} />
-          <span>{consentLabel ?? 'Email me about this. I can unsubscribe at any time.'}</span>
+          <span>{consentLabel ?? DEFAULT_CONSENT}</span>
+          <input type="hidden" name="consent_text" value={consentLabel ?? DEFAULT_CONSENT} />
         </label>
         {state.fieldErrors?.consent && <p id={`${id}-c-err`} className={err}>{state.fieldErrors.consent}</p>}
       </div>
