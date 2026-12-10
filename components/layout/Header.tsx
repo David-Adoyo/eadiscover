@@ -101,6 +101,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
               <Svg k="heart" />
               {list.length > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-ochre-500 px-1 text-[0.625rem] font-semibold text-forest-950">{list.length}</span>}
             </Link>
+            <Link href="/account" className="press hidden h-11 w-11 sm:grid place-items-center rounded-full hover:bg-forest-900/[0.06]" aria-label="Your account"><Svg k="user" /></Link>
             <TalkButton className="press ml-2 hidden min-h-11 flex-col items-start justify-center rounded-[var(--radius-btn)] bg-sand-200 px-4 leading-none transition-colors hover:bg-sand-300 lg:flex">
               <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-stone-600">Local help</span>
               <span className="mt-1 text-[0.875rem] font-medium">Talk to us</span>

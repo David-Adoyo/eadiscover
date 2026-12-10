@@ -24,7 +24,6 @@ const fixed: Record<string, Stub> = {
   contact: S({ title: '*Contact* us', eyebrow: 'Contact', intro: 'Our contact details will be published shortly. In the meantime, send a message and we’ll reply by email.', image: 'wellness', form: { topic: 'contact', cta: 'Send message', withName: true, withMessage: true, kind: 'enquiry' } }),
   faqs: S({ title: 'Questions, *answered*', eyebrow: 'FAQs', intro: 'Answers about booking, payments, safety and partners will appear here once those services are live. Until then, ask us directly.', image: 'beaches', form: { topic: 'faq-question', cta: 'Ask a question', withMessage: true } }),
   moments: S({ title: 'Moments from *our travellers*', eyebrow: 'Moments', intro: 'Moments come only from travellers who have booked through East Africa Discover, approved by our editors with the traveller’s consent. The first will appear after the first trips.', image: 'storySlow', coming: ['Photos and words from verified travellers', 'Every moment reviewed by a person', 'Withdraw yours at any time'] }),
-  account: S({ title: 'Your *account*', eyebrow: 'Account', intro: 'Sign-in, saved collections across devices and trip management are coming. Your saves are kept on this device until then.', image: 'xpDhow', stage: 4 }),
 };
 
 /** Markets with their own full page; the catch-all must not generate them. */
