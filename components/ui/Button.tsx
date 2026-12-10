@@ -3,14 +3,14 @@ import type { ComponentProps, ReactNode } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'sand' | 'light' | 'outline-light' | 'ochre' | 'text';
 export const btnBase =
-  'press group/btn relative inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-medium tracking-[-0.005em] transition-[background-color,color,border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-premium)] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45';
+  'press group/btn relative inline-flex min-h-12 items-center justify-center gap-2 caps rounded-full px-6 text-[0.6875rem] font-bold transition-[background-color,color,border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-premium)] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45';
 export const variants: Record<Variant, string> = {
   sand: 'bg-sand-200 text-forest-900 hover:bg-sand-300',
   primary: 'bg-forest-900 text-ivory-50 hover:bg-forest-800',
   secondary: 'bg-forest-900/[0.06] text-forest-900 hover:bg-forest-900/[0.1]',
   light: 'bg-ivory-50 text-forest-900 hover:bg-white',
   'outline-light': 'glass text-ivory-50 hover:bg-forest-950/55',
-  ochre: 'bg-ochre-500 text-forest-950 hover:bg-ochre-400',
+  ochre: 'bg-ochre-500 text-[#0b0f0e] hover:bg-ochre-400',
   text: 'min-h-11 px-0 text-forest-900 underline-offset-4',
 };
 

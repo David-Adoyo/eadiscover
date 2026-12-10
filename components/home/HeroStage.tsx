@@ -5,7 +5,7 @@ import { markets } from '@/lib/data';
 import { HeroSwitcher, type HeroSlide } from './HeroSwitcher';
 
 /** The opening photograph, the same at every hour: a dhow sailing home off Zanzibar at sunset. */
-const heroDhow = { image: 'xpDhow' as ImageId, position: '50% 50%', line: 'Off Zanzibar, a dhow sails home on the evening wind.' };
+const heroDhow = { image: 'xpDhow' as ImageId, position: '50% 50%' };
 const marketPos: Partial<Record<string, string>> = { kenya: '50% 55%', tanzania: '50% 40%', zanzibar: '40% 55%', uganda: '50% 30%', rwanda: '50% 60%' };
 
 const thumbOf = (id: ImageId) => { const i = img[id]; return { src: i.src, width: i.width, height: i.height }; };
@@ -14,7 +14,7 @@ const thumbOf = (id: ImageId) => { const i = img[id]; return { src: i.src, width
 export function HeroStage({ force }: { force?: HeroState }) {
   const slides: HeroSlide[] = [
     {
-      key: 'now', chip: 'Now', word: 'East Africa', eyebrow: '', line: heroDhow.line, href: '/destinations', cta: 'Explore East Africa',
+      key: 'now', chip: 'Now', word: 'East Africa', eyebrow: '', line: 'Plains, forest, summit and sea. Five places, one journey.', href: '/destinations', cta: 'Explore East Africa',
       image: <ArtDirected id={heroDhow.image} position={heroDhow.position} />, thumb: thumbOf(heroDhow.image),
     },
     ...markets.map((m) => ({

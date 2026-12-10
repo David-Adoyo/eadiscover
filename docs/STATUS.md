@@ -1,5 +1,11 @@
 # Status — all six stages built; launch needs the owner
 
+## Cinematic redesign (v0.11.0, 10 Dec 2026)
+
+- The owner chose direction B (Cinematic) from `/preview`. It now runs site-wide: dark ink theme, expanded-capital titles, letterboxed heroes, four stacked chapters on the homepage. See CHANGELOG 0.11.0.
+- `/preview` stays up (noindex) as a record of the three directions; it can be deleted once the owner is happy.
+- Known: homepage JavaScript 177KB against a 170KB budget; the signed-in partner, admin and account screens follow the theme through the same inverted colours but were not screenshot-reviewed signed in.
+
 ## Guides, search, transitions, FAQ and Trust (v0.9.0, 10 Dec 2026)
 
 - Done: cinematic heroes on all country and destination pages; instant forgiving search; view-transition page changes; honest `/faqs` and `/trust`.

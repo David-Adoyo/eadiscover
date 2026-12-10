@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 const pages = [
   { id: 'discover', label: 'Discover' },
-  { id: 'landscapes', label: 'Landscapes' },
+  { id: 'landscapes', label: 'Four chapters' },
   { id: 'journeys', label: 'Journeys' },
   { id: 'begin', label: 'Begin' },
 ];

@@ -1,6 +1,6 @@
 import { connection } from 'next/server';
 import { HeroStage } from '@/components/home/HeroStage';
-import { Landscapes } from '@/components/home/Landscapes';
+import { Chapters } from '@/components/home/Chapters';
 import { Journeys } from '@/components/home/Journeys';
 import { Begin } from '@/components/home/Begin';
 import { HomePager } from '@/components/home/HomePager';
@@ -8,7 +8,7 @@ import { site } from '@/config/site';
 
 /**
  * The homepage is four full-screen pages; everything else is one link away.
- * 01 Discover (interactive hero) · 02 Landscapes · 03 Journeys · 04 Begin
+ * 01 Discover (interactive hero) · 02 Four chapters (stacked scenes) · 03 Journeys · 04 Begin
  */
 export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   await connection(); // render per request so the Living Hero matches the real time in East Africa
@@ -26,7 +26,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
     <div className="home-pages">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <HeroStage force={force} />
-      <Landscapes />
+      <Chapters />
       <Journeys />
       <Begin />
       <HomePager />

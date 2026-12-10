@@ -13,7 +13,7 @@ export function SignInForm({ next }: { next: string }) {
   useEffect(() => { if (state.status === 'sent') { announce('Check your email for a sign-in link'); done.current?.focus(); } else if (state.message) announce(state.message); }, [state]);
   if (state.status === 'sent')
     return (
-      <div ref={done} tabIndex={-1} className="rounded-[var(--radius-panel)] bg-forest-900 p-7 text-ivory-50 outline-none">
+      <div ref={done} tabIndex={-1} className="on-dark rounded-[var(--radius-panel)] bg-forest-900 p-7 text-ivory-50 outline-none">
         <p className="display text-[1.75rem]">Check your email</p>
         <p className="mt-3 text-ivory-50/90">We sent a sign-in link to <strong>{state.email}</strong>. Open it in this browser to continue. It works once and expires in an hour.</p>
         <p className="mt-4 text-[0.875rem] text-ivory-50/75">Nothing arrived after a few minutes? Check your spam folder, then try again.</p>

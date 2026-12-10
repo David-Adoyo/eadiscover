@@ -70,7 +70,7 @@ export default function TrustPage() {
       </section>
 
       <div className="wrap">
-        <div className="panel relative aspect-[4/3] overflow-hidden bg-forest-900 md:aspect-[21/9]"><Photo id="tanzania" sizes="100vw" /></div>
+        <div className="panel relative aspect-[4/3] overflow-hidden bg-sand-200 md:aspect-[21/9]"><Photo id="tanzania" sizes="100vw" /></div>
       </div>
 
       <section aria-labelledby="lab-h" className="section">

@@ -59,7 +59,7 @@ export default function DestinationsPage() {
                   {g.places.filter((p) => !p.href).map((p) => (
                     <li key={p.slug} className="group">
                       <Link href={`/destinations/${g.slug}/${p.slug}`} className="block">
-                        <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] bg-forest-900">
+                        <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] bg-sand-200">
                           <Photo id={p.image} position={p.position} sizes="(min-width:1024px) 20vw, (min-width:768px) 33vw, 50vw" className="transition-transform duration-[1200ms] ease-[var(--ease-out-premium)] group-hover:scale-[1.05]" />
                         </div>
                         <p className="mt-3 text-[1.0625rem] font-semibold leading-tight tracking-[-0.015em] text-forest-900">{p.name}</p>

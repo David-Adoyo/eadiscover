@@ -66,7 +66,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             ) : (
               <>
                 <Photo id={placeByKey(route.find((r) => r.place)?.place ?? l.destination_slug)?.image ?? cat.image} sizes="(min-width: 1440px) 1344px, 94vw" priority alt="" />
-                <span className="absolute bottom-3 left-3 rounded-full bg-forest-950/70 px-3 py-1 text-[0.75rem] text-ivory-50">Illustrative photo</span>
+                <span className="absolute bottom-3 left-3 on-dark rounded-full bg-forest-950/70 px-3 py-1 text-[0.75rem] text-ivory-50">Illustrative photo</span>
               </>
             )}
           </div>

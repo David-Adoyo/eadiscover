@@ -120,7 +120,8 @@ export function HeroSwitcher({ slides, frozen }: { slides: HeroSlide[]; frozen?:
       id="discover"
       aria-labelledby="hero-title"
       ref={frame}
-      className={`home-page on-dark relative flex h-[100svh] min-h-[38rem] flex-col overflow-hidden bg-forest-950 text-ivory-50 ${running ? '' : 'paused'}`}
+      style={{ ['--bar' as string]: 'clamp(3.75rem, 8svh, 4.75rem)' }}
+      className={`home-page letterbox on-dark relative flex h-[100svh] min-h-[38rem] flex-col overflow-hidden bg-forest-950 text-ivory-50 ${running ? '' : 'paused'}`}
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
       onPointerLeave={() => setHover(false)}
       onFocusCapture={() => setHover(true)}
@@ -138,67 +139,64 @@ export function HeroSwitcher({ slides, frozen }: { slides: HeroSlide[]; frozen?:
           </div>
         ) : null,
       )}
-      {/* Light falls off towards the type: darker at the foot and under the header, clear in the middle */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(to_bottom,rgba(10,22,19,0.55)_0%,rgba(10,22,19,0)_22%,rgba(10,22,19,0)_42%,rgba(10,22,19,0.5)_70%,rgba(10,22,19,0.86)_100%)]" />
+      {/* A projector's falloff: the frame darkens towards its edges and under the title */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(11,15,14,0.42)_0%,rgba(11,15,14,0.5)_55%,rgba(11,15,14,0.88)_100%)]" />
 
-      <div className="hero-copy relative z-40 mt-auto">
-        <div className="wrap pb-[clamp(1.5rem,4svh,3rem)]">
-          <p className="text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-ivory-50/80" suppressHydrationWarning>{i0(active, s.eyebrow)}</p>
-          <h1 id="hero-title" className="display mt-3 text-[clamp(3.75rem,0.9rem+10.5vw,13rem)] leading-[0.86] tracking-[-0.03em]">
-            <span className="block">Discover</span>
-            <span className="mask-word whitespace-nowrap" key={s.key}>
-              <span style={{ ['--w' as string]: 0 }}><em className="text-ochre-200">{s.word}</em></span>
-            </span>
-          </h1>
-          <div className="mt-5 flex flex-col gap-6 md:mt-7 md:flex-row md:items-end md:justify-between">
-            <p key={s.key} className="max-w-[34ch] animate-rise text-[1.0625rem] leading-snug text-ivory-50/90 md:text-[1.25rem]">{s.line}</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/plan" className="press inline-flex min-h-12 items-center rounded-full bg-ochre-300 px-6 text-[0.9375rem] font-semibold text-forest-950 transition-colors duration-[var(--duration-base)] hover:bg-ochre-200">Plan a journey</Link>
-              <Link href={s.href} className="group/btn inline-flex min-h-12 items-center gap-2 text-[0.9375rem] font-medium text-ivory-50">
-                <span className="link-underline">{s.cta}</span>
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden className="h-4 w-4 transition-transform duration-[var(--duration-base)] group-hover/btn:translate-x-1"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </Link>
-            </div>
-          </div>
+      <div className="hero-copy relative z-40 flex flex-1 flex-col items-center justify-center px-5 pb-[var(--bar)] pt-[calc(var(--bar)+1.5rem)] text-center">
+        <p key={`e-${s.key}`} className="caps animate-rise text-[0.625rem] tracking-[0.36em] text-ivory-50/85 md:text-[0.75rem] md:tracking-[0.42em]" suppressHydrationWarning>{active === 0 ? 'Kenya · Tanzania · Zanzibar · Uganda · Rwanda' : s.eyebrow}</p>
+        <h1 id="hero-title" className="display title-cine mt-5 text-[clamp(2.9rem,0.4rem+10.4vw,11.5rem)] leading-[0.84]">
+          <span className="sr-only">Discover </span>
+          {s.word.split(' ').map((w, wi) => (
+            <span key={`${s.key}-${wi}`} className="mask-word block"><span style={{ ['--w' as string]: wi }}>{w}</span></span>
+          ))}
+        </h1>
+        <p key={s.key} className="mt-6 max-w-[38ch] animate-rise text-[1rem] leading-[1.6] text-ivory-50 [text-shadow:0_1px_14px_rgba(0,0,0,0.55)] md:text-[1.125rem]">{s.line}</p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 md:mt-10">
+          <Link href="/plan" className="caps press inline-flex min-h-12 items-center rounded-full bg-ivory-50 px-7 text-[0.75rem] font-bold text-forest-950 transition-colors duration-[var(--duration-base)] hover:bg-ochre-200">Begin your journey</Link>
+          <Link href={s.href} className="caps group/btn inline-flex min-h-12 items-center gap-2 text-[0.75rem] text-ivory-50">
+            <span className="link-underline pb-1">{s.cta}</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden className="h-4 w-4 transition-transform duration-[var(--duration-base)] group-hover/btn:translate-x-1"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </Link>
         </div>
+      </div>
 
-        {/* Destinations: a quiet row along the foot of the photograph */}
-        <div className="border-t border-ivory-50/15">
-          <div className="wrap flex items-stretch">
-            <div role="group" aria-label="Choose a destination" className="snap-row -ml-[var(--gutter)] flex-1 auto-cols-max pl-[var(--gutter)] scroll-pl-[var(--gutter)] md:ml-0 md:grid md:auto-cols-fr md:overflow-visible md:pl-0">
-              {slides.map((sl, i) => {
-                const on = i === active;
-                return (
-                  <button
-                    key={sl.key}
-                    ref={(el) => { chips.current[i] = el; }}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={(e) => choose(i, e)}
-                    onPointerEnter={() => ensure(i)}
-                    onFocus={() => ensure(i)}
-                    className={`group relative flex min-h-16 items-center gap-3 pr-6 text-left text-[0.875rem] font-medium transition-colors duration-[var(--duration-base)] md:pr-3 ${on ? 'text-ivory-50' : 'text-ivory-50/60 hover:text-ivory-50'}`}
-                  >
-                    <span aria-hidden className="absolute inset-x-0 top-[-1px] h-px overflow-hidden md:right-3">
-                      <span className={`absolute inset-0 bg-ivory-50 transition-opacity duration-[var(--duration-base)] ${on && !auto ? 'opacity-100' : 'opacity-0'}`} />
-                      {on && auto && <span key={`p-${active}`} className="chip-progress absolute inset-0 bg-ivory-50" style={{ ['--dur' as string]: `${DURATION}ms` }} onAnimationEnd={advance} />}
-                    </span>
-                    <span className="text-[0.75rem] tabular-nums opacity-70">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="whitespace-nowrap">{i === 0 ? 'East Africa' : sl.chip}</span>
-                  </button>
-                );
-              })}
-            </div>
-            {auto && (
-              <button type="button" onClick={() => setPaused((p) => !p)} className="press -mr-2 grid min-h-16 w-11 shrink-0 place-items-center text-ivory-50/80 hover:text-ivory-50" aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden fill="currentColor">{paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />}</svg>
-              </button>
-            )}
+      {active === 0 && <p className="caps pointer-events-none absolute bottom-[calc(var(--bar)+0.9rem)] right-[var(--gutter)] z-40 text-[0.5625rem] tracking-[0.24em] text-ivory-50/75 md:text-[0.625rem]">Zanzibar, Tanzania</p>}
+
+      {/* Destinations: set in the lower letterbox bar, like the credits of a film */}
+      <div className="absolute inset-x-0 bottom-0 z-40 h-[var(--bar)]">
+        <div className="wrap flex h-full items-stretch">
+          <div role="group" aria-label="Choose a destination" className="snap-row -ml-[var(--gutter)] flex-1 auto-cols-max pl-[var(--gutter)] scroll-pl-[var(--gutter)] md:ml-0 md:grid md:auto-cols-fr md:overflow-visible md:pl-0">
+            {slides.map((sl, i) => {
+              const on = i === active;
+              return (
+                <button
+                  key={sl.key}
+                  ref={(el) => { chips.current[i] = el; }}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={(e) => choose(i, e)}
+                  onPointerEnter={() => ensure(i)}
+                  onFocus={() => ensure(i)}
+                  className={`caps group relative flex h-full min-h-11 items-center gap-2.5 pr-6 text-left text-[0.625rem] transition-colors duration-[var(--duration-base)] md:pr-3 md:text-[0.6875rem] ${on ? 'text-ivory-50' : 'text-ivory-50/60 hover:text-ivory-50'}`}
+                >
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-px overflow-hidden bg-ivory-50/15 md:right-3">
+                    <span className={`absolute inset-0 bg-ochre-200 transition-opacity duration-[var(--duration-base)] ${on && !auto ? 'opacity-100' : 'opacity-0'}`} />
+                    {on && auto && <span key={`p-${active}`} className="chip-progress absolute inset-0 bg-ochre-200" style={{ ['--dur' as string]: `${DURATION}ms` }} onAnimationEnd={advance} />}
+                  </span>
+                  <span className="tabular-nums opacity-60">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="whitespace-nowrap">{i === 0 ? 'East Africa' : sl.chip}</span>
+                </button>
+              );
+            })}
           </div>
+          {auto && (
+            <button type="button" onClick={() => setPaused((p) => !p)} className="press -mr-2 grid h-full min-h-11 w-11 shrink-0 place-items-center text-ivory-50/80 hover:text-ivory-50" aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden fill="currentColor">{paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />}</svg>
+            </button>
+          )}
         </div>
       </div>
     </section>
   );
 }
 
-const i0 = (active: number, eyebrow: string) => (active === 0 ? 'Zanzibar, Tanzania' : eyebrow);

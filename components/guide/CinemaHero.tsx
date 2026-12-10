@@ -14,12 +14,12 @@ export function CinemaHero({ id, title, lede, image, position, crumbs, eyebrow, 
   id: string; title: string; lede: string; image: ImageId; position?: string; crumbs: Crumb[]; eyebrow?: string; action?: ReactNode; children?: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} data-dark-hero className="on-dark relative isolate flex h-[92svh] min-h-[36rem] flex-col overflow-hidden bg-forest-950 text-ivory-50 md:h-[100svh] md:min-h-[40rem]">
+    <section aria-labelledby={id} data-dark-hero style={{ ['--bar' as string]: 'clamp(2.25rem, 5svh, 3.5rem)' }} className="letterbox on-dark relative isolate flex h-[92svh] min-h-[36rem] flex-col overflow-hidden bg-forest-950 text-ivory-50 md:h-[100svh] md:min-h-[40rem]">
       <div className="absolute inset-0 -z-10 animate-hero-drift"><ArtDirected id={image} position={position} positionDesktopOnly /></div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(10,22,19,0.55)_0%,rgba(10,22,19,0)_24%,rgba(10,22,19,0)_45%,rgba(10,22,19,0.55)_72%,rgba(10,22,19,0.88)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_50%_40%,rgba(11,15,14,0)_40%,rgba(11,15,14,0.45)_100%),linear-gradient(to_bottom,rgba(11,15,14,0.5)_0%,rgba(11,15,14,0)_26%,rgba(11,15,14,0)_44%,rgba(11,15,14,0.6)_72%,rgba(11,15,14,0.92)_100%)]" />
 
-      <div className="wrap hero-copy mt-auto pb-[clamp(1.75rem,5svh,3.5rem)]">
-        <nav aria-label="Breadcrumb" className="text-[0.8125rem] text-ivory-50/80">
+      <div className="wrap hero-copy mt-auto pb-[calc(var(--bar)+clamp(1.25rem,3.5svh,2.75rem))]">
+        <nav aria-label="Breadcrumb" className="caps text-[0.625rem] tracking-[0.2em] text-ivory-50/80">
           <ol className="flex flex-wrap items-center gap-2">
             {crumbs.map((c, i) => (
               <li key={c.label} className="flex items-center gap-2">
@@ -29,8 +29,8 @@ export function CinemaHero({ id, title, lede, image, position, crumbs, eyebrow, 
             ))}
           </ol>
         </nav>
-        {eyebrow && <p className="mt-6 text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-ivory-50/80">{eyebrow}</p>}
-        <WordReveal id={id} text={title} className={`display max-w-[14ch] text-[clamp(3.5rem,0.9rem+9.5vw,12rem)] leading-[0.86] tracking-[-0.03em] [&_em]:text-ochre-200 ${eyebrow ? 'mt-3' : 'mt-5'}`} />
+        {eyebrow && <p className="caps mt-6 text-[0.625rem] tracking-[0.3em] text-ochre-200 md:text-[0.6875rem]">{eyebrow}</p>}
+        <WordReveal id={id} text={title} className={`display title-cine max-w-[14ch] text-[clamp(2.4rem,0.5rem+7.6vw,9.5rem)] leading-[0.86] [&_em]:text-ochre-200 ${eyebrow ? 'mt-4' : 'mt-5'}`} />
         <div className="mt-5 flex flex-col gap-5 md:mt-7 md:flex-row md:items-end md:justify-between">
           <p className="max-w-[44ch] text-[1.0625rem] leading-snug text-ivory-50/90 md:text-[1.25rem]">{lede}</p>
           {action && <div className="shrink-0">{action}</div>}

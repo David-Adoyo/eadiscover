@@ -22,7 +22,7 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace }: { 
 
   if (state.status === 'ok')
     return (
-      <div ref={ok} tabIndex={-1} className="rounded-[var(--radius-panel)] bg-forest-900 p-8 text-ivory-50 outline-none md:p-12">
+      <div ref={ok} tabIndex={-1} className="on-dark rounded-[var(--radius-panel)] bg-forest-900 p-8 text-ivory-50 outline-none md:p-12">
         <svg viewBox="0 0 24 24" className="h-8 w-8 text-ochre-300" aria-hidden><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <p className="display mt-4 text-display-md">Request sent.</p>
         <p className="mt-3 max-w-[52ch] text-lead text-ivory-50/90">{state.message}</p>

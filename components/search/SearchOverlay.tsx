@@ -66,7 +66,7 @@ export function SearchOverlay({ open, initial, onClose }: { open: boolean; initi
   let i = -1;
   return createPortal(
     <div className="fixed inset-0 z-[85]" onKeyDown={onKey}>
-      <div className="absolute inset-0 animate-[fade_var(--duration-base)_ease-out_both] bg-forest-950/55 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 animate-[fade_var(--duration-base)_ease-out_both] bg-black/65 backdrop-blur-sm" onClick={onClose} />
       <div ref={panel} role="dialog" aria-modal="true" aria-label="Search" className="absolute inset-x-0 top-0 flex max-h-[100dvh] flex-col bg-paper shadow-[0_30px_80px_-20px_rgba(15,30,27,0.5)] animate-[drop_var(--duration-slow)_var(--ease-out-premium)_both] sm:inset-x-auto sm:left-1/2 sm:top-[8vh] sm:max-h-[80vh] sm:w-[min(44rem,calc(100%-2rem))] sm:-translate-x-1/2 sm:rounded-[var(--radius-panel)]">
         <div className="flex items-center gap-3 border-b border-forest-900/10 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-0">
           <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-stone-600" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden><path d="m20 20-4.2-4.2M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" /></svg>

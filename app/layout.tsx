@@ -17,17 +17,19 @@ const thumbs = Object.fromEntries([
   ...categories.map((c) => { const i = img[c.image]; return [c.slug, { src: i.src, width: i.width, height: i.height }]; }),
 ]);
 
-// Display: Instrument Serif, a narrow editorial serif set large. One family for roman and italic accents.
+// Accent: Instrument Serif italic, for the single lower-case word a title may turn on.
 const serif = localFont({
   variable: '--font-instrument',
   display: 'swap',
-  preload: true,
+  preload: false,
   src: [
     { path: './fonts/instrument-serif-latin-400-normal.woff2', weight: '400', style: 'normal' },
     { path: './fonts/instrument-serif-latin-400-italic.woff2', weight: '400', style: 'italic' },
   ],
   adjustFontFallback: 'Times New Roman',
 });
+// Titles: Archivo, set in expanded capitals (subset to Latin, weights 500–800, widths 100–125%).
+const archivo = localFont({ variable: '--font-archivo', display: 'swap', preload: true, src: [{ path: './fonts/archivo-latin-sub.woff2', weight: '500 800', style: 'normal' }], adjustFontFallback: 'Arial' });
 const inter = localFont({ variable: '--font-inter', display: 'swap', src: [{ path: './fonts/inter-latin-wght.woff2', weight: '100 900', style: 'normal' }], adjustFontFallback: 'Arial' });
 
 export const metadata: Metadata = {
@@ -39,11 +41,11 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
   manifest: '/manifest.webmanifest',
 };
-export const viewport: Viewport = { themeColor: '#FDFCF9', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#0B0F0E', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${serif.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" className={`${serif.variable} ${archivo.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

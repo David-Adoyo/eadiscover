@@ -26,7 +26,7 @@ export function StubPage({ stub }: { stub: Stub }) {
           <h1 className="display mx-auto mt-3 max-w-[18ch] text-display-lg text-forest-900"><Emph text={stub.title} /></h1>
           {stub.sampleNote && <SampleBadge className="mt-6" />}
         </div>
-        <div className="panel relative mx-3 aspect-[4/3] bg-forest-900 md:mx-[var(--gutter)] md:aspect-[16/9] md:max-h-[75svh] md:w-[calc(100%-2*var(--gutter))]">
+        <div className="panel relative mx-3 aspect-[4/3] bg-sand-200 md:mx-[var(--gutter)] md:aspect-[16/9] md:max-h-[75svh] md:w-[calc(100%-2*var(--gutter))]">
           <div className="absolute inset-0 animate-hero-settle"><Photo id={stub.image} sizes="100vw" priority position={stub.imagePosition} /></div>
         </div>
       </section>

@@ -34,7 +34,7 @@ export default function PartnersPage() {
           <li key={t} className="rounded-[var(--radius-panel)] bg-sand-100 p-7"><span className="text-[0.8125rem] font-semibold text-ochre-700">Step {i + 1}</span><h3 className="mt-2 text-[1.375rem] font-semibold text-forest-900">{t}</h3><p className="mt-2 text-charcoal-900">{b}</p></li>
         ))}</ol>
       </section>
-      <section aria-labelledby="fair" className="bg-forest-900 py-16 text-ivory-50">
+      <section aria-labelledby="fair" className="on-dark bg-forest-900 py-16 text-ivory-50">
         <div className="wrap">
           <h2 id="fair" className="display text-display-sm">Terms you can see</h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-2">{promises.map(([t, b]) => <li key={t} className="border-t border-ivory-50/20 pt-5"><h3 className="text-[1.125rem] font-semibold">{t}</h3><p className="mt-2 text-ivory-50/80">{b}</p></li>)}</ul>

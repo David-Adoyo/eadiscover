@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.0 — Cinematic redesign, site-wide (Dec 2026)
+
+Direction B from the previews, chosen by the owner, now runs across the whole site.
+
+- **Dark cinematic theme:** every page runs on near-black ink (`#0b0f0e`) with warm bone type and a gold accent. The colour scale is inverted in one place (`app/globals.css`, "Cinematic theme"), so every existing page turned over together. Type set over photographs (`.on-dark`) keeps the original values, as do the design previews (`[data-theme='light']`). Native controls, the theme colour and text selection follow.
+- **Type:** titles are Archivo in expanded capitals (`.display`, `.title-cine`, `.caps`), with one word allowed to turn to an Instrument Serif italic in lower case. The font is subset to Latin and limited to the weights and widths in use: 30KB. Buttons, the header, breadcrumbs and labels use the same tracked capitals.
+- **Homepage:** a letterboxed opening ("East Africa" over the dhow, with the destinations set in the lower bar like film credits; picking one still opens its photo from where you click); four full-screen chapters (Plains, Forest, Summit, Coast) that stack over each other as you scroll; Journeys and the closing "Go further east" restyled to match.
+- **Guide and place pages:** letterboxed heroes with the widest cut of the title.
+- **Fixes on the way:** the header no longer wraps or runs off the edge between 1024 and 1680px (Talk to us shows from 1680px, and in the mobile menu); menu and search backdrops stay dark; photo placeholders are dark; feature panels stay deep green.
+- **Checks:** no accessibility issues on 29 pages at desktop and phone width (contrast checked after scrolling every section into view), no overflow, no page errors; Lighthouse phone 100 homepage (LCP 1.5s) and 98–99 Kenya (1.7s), desktop 100; tests 29/29. Homepage JavaScript 177KB (budget 170).
+
 ## 0.10.0 — Three design directions to compare; sharper phone heroes (Dec 2026)
 
 - **Design previews** at `/preview` (private, not indexed): A · Safari journal (Fraunces + Caveat, paper and red earth, off-centre editorial spreads), B · Cinematic (near-black, expanded Archivo caps, letterboxed hero, chapters that stack as you scroll), C · Bright & bold (Bricolage Grotesque, savannah gold, ocean teal, forest green and clay, rounded colour-framed cards, trip finder). Each shows a homepage first screen and one section with real photos and copy. A floating bar switches between them. The site's own header and footer hide on these pages. Fonts are OFL, kept in `app/preview/fonts` with their licences.

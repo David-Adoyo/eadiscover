@@ -98,7 +98,7 @@ export function PlacePage({ g, p, d, trips = [] }: { g: Guide; p: Place; d: Plac
             ))}
           </ol>
           {d.goodToKnow && (
-            <div className="mt-3 flex flex-col gap-2 rounded-[var(--radius-panel)] bg-forest-900 p-6 text-ivory-50 md:flex-row md:items-center md:gap-6 md:p-7">
+            <div className="on-dark mt-3 flex flex-col gap-2 rounded-[var(--radius-panel)] bg-forest-900 p-6 text-ivory-50 md:flex-row md:items-center md:gap-6 md:p-7">
               <span className="inline-flex w-fit shrink-0 rounded-full bg-ochre-300 px-3 py-1 text-[0.75rem] font-semibold text-forest-950">Good to know</span>
               <p className="text-ivory-50/90">{d.goodToKnow}</p>
             </div>
@@ -148,7 +148,7 @@ export function PlacePage({ g, p, d, trips = [] }: { g: Guide; p: Place; d: Plac
               {nearby.map((n) => (
                 <li key={n.slug} className="group">
                   <Link href={`/destinations/${g.slug}/${n.slug}`} className="block">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-forest-900">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-sand-200">
                       <Photo id={n.image} position={n.position} sizes="(min-width:768px) 33vw, 100vw" className="transition-transform duration-[1200ms] ease-[var(--ease-out-premium)] group-hover:scale-[1.05]" />
                     </div>
                     <div className="mt-4 flex items-start justify-between gap-3">
@@ -186,7 +186,7 @@ export function PlacePage({ g, p, d, trips = [] }: { g: Guide; p: Place; d: Plac
             <p className="mt-3 max-w-[56ch] text-stone-600">Samples that show how listings from verified local partners will look. They aren’t bookable yet.</p>
             <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {sample.map((l) => (
-                <li key={l.id} className="group relative overflow-hidden rounded-[var(--radius-panel)] bg-forest-900">
+                <li key={l.id} className="group relative overflow-hidden rounded-[var(--radius-panel)] bg-sand-200">
                   <Link href={`/experiences/${l.category}/${l.id}`} className="flex h-full min-h-[18rem] flex-col justify-end">
                     <div className="absolute inset-0"><Photo id={l.image} sizes="(min-width:1024px) 33vw, 100vw" className="transition-transform duration-[1200ms] group-hover:scale-[1.05]" /></div>
                     <SampleBadge className="absolute left-3 top-3" />

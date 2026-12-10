@@ -42,13 +42,13 @@ export function Sheet({ open, onClose, label, children, full = false, tone = 'li
       <AnimatePresence>
         {open && (
           <div className="fixed inset-0 z-[80]">
-            <m.div className="absolute inset-0 bg-forest-950/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }} onClick={onClose} />
+            <m.div className="absolute inset-0 bg-black/65" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }} onClick={onClose} />
             <m.div
               ref={panel}
               role="dialog"
               aria-modal="true"
               aria-label={label}
-              className={`absolute flex flex-col overflow-hidden ${right ? 'inset-y-3 right-3 w-[min(30rem,calc(100%-1.5rem))] rounded-[var(--radius-panel)] shadow-[0_30px_80px_-20px_rgba(15,30,27,0.45)]' : `inset-x-0 bottom-0 rounded-t-[var(--radius-panel)] ${full ? 'top-0 rounded-none sm:top-6 sm:rounded-t-[var(--radius-panel)]' : 'max-h-[92dvh]'}`} ${tone === 'dark' ? 'bg-forest-900 text-ivory-50' : 'bg-sand-100 text-charcoal-900'}`}
+              className={`absolute flex flex-col overflow-hidden ${right ? 'inset-y-3 right-3 w-[min(30rem,calc(100%-1.5rem))] rounded-[var(--radius-panel)] shadow-[0_30px_80px_-20px_rgba(15,30,27,0.45)]' : `inset-x-0 bottom-0 rounded-t-[var(--radius-panel)] ${full ? 'top-0 rounded-none sm:top-6 sm:rounded-t-[var(--radius-panel)]' : 'max-h-[92dvh]'}`} ${tone === 'dark' ? 'on-dark bg-[#0b0f0e] text-ivory-50' : 'bg-sand-100 text-charcoal-900'}`}
               initial={right ? { x: '108%' } : { y: '100%' }}
               animate={right ? { x: 0 } : { y: 0 }}
               exit={right ? { x: '108%' } : { y: '100%' }}

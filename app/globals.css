@@ -56,7 +56,7 @@
   --color-error: #a33a2b;
   --color-info: #2e5a73;
 
-  --font-display: var(--font-instrument), 'Instrument Serif', Georgia, serif;
+  --font-display: var(--font-archivo), 'Archivo', 'Arial Narrow', system-ui, sans-serif;
   --font-serif: var(--font-instrument), 'Instrument Serif', Georgia, serif;
   --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -69,13 +69,13 @@
   --text-body--line-height: 1.65;
   --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
   --text-lead--line-height: 1.55;
-  --text-display-sm: clamp(1.75rem, 1.45rem + 1vw, 2.375rem);
+  --text-display-sm: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
   --text-display-sm--line-height: 1.1;
-  --text-display-md: clamp(2.625rem, 1.7rem + 3vw, 4.75rem);
+  --text-display-md: clamp(2.125rem, 1.4rem + 2.5vw, 4rem);
   --text-display-md--line-height: 0.98;
-  --text-display-lg: clamp(3rem, 1.8rem + 4.6vw, 6.75rem);
+  --text-display-lg: clamp(2.375rem, 1.4rem + 3.6vw, 5.5rem);
   --text-display-lg--line-height: 0.94;
-  --text-display-xl: clamp(3.75rem, 1.2rem + 9.5vw, 12rem);
+  --text-display-xl: clamp(2.75rem, 0.8rem + 7.5vw, 10rem);
   --text-display-xl--line-height: 0.88;
 
   --radius-xs: 2px;
@@ -111,7 +111,6 @@
     --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
     --section: clamp(4.5rem, 2.8rem + 7vw, 11rem);
     --header-h: 4.5rem;
-    color-scheme: light;
   }
   html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: calc(var(--header-h) + 1rem); }
   body {
@@ -140,11 +139,19 @@
   .wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--gutter); }
   .section { padding-block: var(--section); }
   /* Display: an editorial serif set large and close. One phrase may turn italic as the accent. */
-  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.022em; font-synthesis: none; }
-  .display em, .display i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; padding-right: 0.03em; }
+  .display { font-family: var(--font-display); font-weight: 760; font-stretch: 118%; text-transform: uppercase; letter-spacing: -0.008em; font-synthesis: none; }
+  /* One accent may turn to a serif italic, set in lower case beside the capitals */
+  .display em, .display i { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-stretch: normal; text-transform: none; letter-spacing: -0.01em; padding-right: 0.04em; font-size: 1.08em; }
+  /* Film titles: the widest, heaviest cut for full-screen openings */
+  .title-cine { font-weight: 800; font-stretch: 125%; letter-spacing: -0.012em; }
+  .caps { font-family: var(--font-display); text-transform: uppercase; font-stretch: 125%; font-weight: 600; letter-spacing: 0.16em; }
+  /* Letterbox bars, as on a cinema screen */
+  .letterbox::before, .letterbox::after { content: ''; position: absolute; inset-inline: 0; height: var(--bar, 5.5svh); background: #0b0f0e; z-index: 35; pointer-events: none; }
+  .letterbox::before { top: 0; }
+  .letterbox::after { bottom: 0; }
   .panel { border-radius: var(--radius-panel); overflow: hidden; isolation: isolate; }
-  .eyebrow { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
-  .glass { background: color-mix(in oklab, var(--color-forest-950) 50%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+  .eyebrow { font-family: var(--font-display); font-stretch: 125%; font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; }
+  .glass { background: rgba(11, 15, 14, 0.5); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
 
   /* Homepage: four full-screen pages that settle into place */
   html:has(.home-pages) { scroll-snap-type: y proximity; }
@@ -178,6 +185,78 @@
   .mask-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .mask-word > span { display: inline-block; animation: word-up var(--duration-editorial) var(--ease-out-premium) both; animation-delay: calc(120ms + var(--w, 0) * 55ms); }
   @keyframes word-up { from { transform: translateY(105%); } to { transform: none; } }
+}
+
+
+/* ─────────── Cinematic theme ───────────
+ * The whole site runs dark: near-black ink, warm bone type, gold accent.
+ * The token scale is inverted here so every page (built on the light scale) turns over together:
+ * surfaces (paper, sand) go dark, text colours (forest, stone, charcoal) go light, and the
+ * forest/ivory button pair swaps sides. Anything marked .on-dark (type set over a photograph)
+ * or [data-theme='light'] gets the original light-scale values back.
+ */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --color-paper: #0b0f0e;
+    --color-white: #121816;
+    --color-ivory-50: #0b0f0e;
+    --color-sand-50: #0f1412;
+    --color-sand-100: #131917;
+    --color-sand-200: #19201e;
+    --color-sand-300: #252e2b;
+    --color-sand-400: #36403c;
+    --color-sand-500: #59615c;
+    --color-sand-600: #8a8f87;
+    --color-sand-700: #b4b6ad;
+    --color-sand-800: #d6d3ca;
+    --color-sand-900: #ece7dd;
+    --color-forest-50: #141b19;
+    --color-forest-100: #1c2523;
+    --color-forest-200: #2b3633;
+    --color-forest-300: #4a5753;
+    --color-forest-400: #6f7c77;
+    --color-forest-500: #939d97;
+    --color-forest-600: #b3bab3;
+    --color-forest-700: #cdd0c8;
+    --color-forest-800: #e0ddd4;
+    --color-forest-900: #efe9df;
+    --color-forest-950: #f7f3ec;
+    --color-ochre-50: #1a1610;
+    --color-ochre-100: #251e14;
+    --color-ochre-200: #6b4c26;
+    --color-ochre-300: #7a5629;
+    --color-ochre-600: #d6a462;
+    --color-ochre-700: #e2b77a;
+    --color-ochre-800: #ecca9b;
+    --color-ochre-900: #f4dfc0;
+    --color-charcoal-900: #e6e2da;
+    --color-stone-600: #a7aaa2;
+    --color-stone-400: #747971;
+    --color-success: #7cc29d;
+    --color-warning: #e2b55a;
+    --color-error: #f08f7d;
+    --color-info: #8dbad3;
+    --ink: #0b0f0e;
+  }
+  .on-dark, [data-theme='light'] {
+    --color-paper: #fdfcf9;
+    --color-white: #ffffff;
+    --color-ivory-50: #f9f7f2;
+    --color-sand-50: #fbf9f5; --color-sand-100: #f3eee5; --color-sand-200: #e9e1d2; --color-sand-300: #d9cdb6; --color-sand-400: #c4b394;
+    --color-sand-500: #ac9873; --color-sand-600: #8d7a58; --color-sand-700: #6d5e44; --color-sand-800: #4e4331; --color-sand-900: #322b20;
+    --color-forest-50: #eef3f1; --color-forest-100: #d5e1dd; --color-forest-200: #abc3bb; --color-forest-300: #7e9f95; --color-forest-400: #557c71;
+    --color-forest-500: #3a6156; --color-forest-600: #2a4c43; --color-forest-700: #213d36; --color-forest-800: #1c342f; --color-forest-900: #172d29; --color-forest-950: #0f1e1b;
+    --color-ochre-50: #fbf5ee; --color-ochre-100: #f4e6d3; --color-ochre-200: #e9cca8; --color-ochre-300: #dbae7e; --color-ochre-600: #a8733d; --color-ochre-700: #8a5a2b; --color-ochre-800: #6b4421; --color-ochre-900: #4d3018;
+    --color-charcoal-900: #252724; --color-stone-600: #5e625b; --color-stone-400: #9a9d95;
+    --color-success: #2f6b4f; --color-warning: #8a5f10; --color-error: #a33a2b; --color-info: #2e5a73;
+  }
+  [data-theme='light'] { color-scheme: light; }
+  /* Over a photograph the ink theme's dark surfaces stay dark */
+  .on-dark { --color-forest-950: #0b0f0e; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23efe9df' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  [data-theme='light'] select, .on-dark [data-theme='light'] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23172d29' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  ::selection { background: #e2b77a; color: #0b0f0e; }
 }
 
 /* Page transitions (React <ViewTransition>, see components/ui/PageTransition.tsx) */

@@ -121,7 +121,7 @@ export function CountryGuide({ g }: { g: Guide }) {
                       return (
                         <li key={p.slug} id={`place-${p.slug}`} data-place={p.slug} className="group scroll-mt-40">
                           <Link href={p.href ?? `/destinations/${g.slug}/${p.slug}`} className="block">
-                            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-forest-900">
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-sand-200">
                               <Photo id={p.image} sizes="(min-width:1024px) 28vw, (min-width:640px) 50vw, 100vw" position={p.position} className="transition-transform duration-[1200ms] ease-[var(--ease-out-premium)] group-hover:scale-[1.05]" />
                               <span aria-hidden className="absolute left-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-forest-900 text-[0.8125rem] font-semibold text-ivory-50">{n}</span>
                             </div>
@@ -183,7 +183,7 @@ export function CountryGuide({ g }: { g: Guide }) {
       {/* ── Responsible travel ─────────────────────────────── */}
       <section aria-labelledby={`${pre}-resp`} className="section pt-0">
         <div className="wrap grid items-center gap-8 lg:grid-cols-12">
-          <div className="panel relative aspect-[4/3] bg-forest-900 lg:col-span-6"><Photo id={g.responsible.image} sizes="(min-width:1024px) 50vw, 100vw" /></div>
+          <div className="panel relative aspect-[4/3] bg-sand-200 lg:col-span-6"><Photo id={g.responsible.image} sizes="(min-width:1024px) 50vw, 100vw" /></div>
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="text-[0.9375rem] font-medium text-ochre-700">Travel well</p>
             <h2 id={`${pre}-resp`} className="display mt-2 text-display-md text-forest-900"><Emph text={g.responsible.heading} /></h2>
@@ -203,7 +203,7 @@ export function CountryGuide({ g }: { g: Guide }) {
           </div>
           <ul className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {g.practicals.map((p, i) => (
-              <li key={p.title} data-reveal style={{ ['--i' as string]: i }} className={`flex flex-col rounded-[var(--radius-panel)] p-6 md:p-7 ${p.urgent ? 'bg-forest-900 text-ivory-50' : 'bg-paper text-forest-900'}`}>
+              <li key={p.title} data-reveal style={{ ['--i' as string]: i }} className={`flex flex-col rounded-[var(--radius-panel)] p-6 md:p-7 ${p.urgent ? 'on-dark bg-forest-900 text-ivory-50' : 'bg-paper text-forest-900'}`}>
                 {p.urgent && <span className="mb-4 inline-flex w-fit rounded-full bg-ochre-300 px-3 py-1 text-[0.75rem] font-semibold text-forest-950">{p.urgent}</span>}
                 <h3 className="text-[1.25rem] font-semibold tracking-[-0.02em]">{p.title}</h3>
                 <p className={`mt-3 flex-1 ${p.urgent ? 'text-ivory-50/90' : 'text-charcoal-900'}`}>{p.body}</p>
@@ -211,7 +211,7 @@ export function CountryGuide({ g }: { g: Guide }) {
               </li>
             ))}
             {sample.map((l) => (
-              <li key={l.id} className="group relative overflow-hidden rounded-[var(--radius-panel)] bg-forest-900">
+              <li key={l.id} className="group relative overflow-hidden rounded-[var(--radius-panel)] bg-sand-200">
                 <Link href={`/experiences/${l.category}/${l.id}`} className="flex h-full min-h-[18rem] flex-col justify-end">
                   <div className="absolute inset-0"><Photo id={l.image} sizes="(min-width:1024px) 33vw, 100vw" className="transition-transform duration-[1200ms] group-hover:scale-[1.05]" /></div>
                   <SampleBadge className="absolute left-3 top-3" />
