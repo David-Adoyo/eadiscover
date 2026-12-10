@@ -1,0 +1,39 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PlacePage } from '@/components/guide/PlacePage';
+import { guideBySlug, guides } from '@/lib/guides';
+import { placeDetails } from '@/lib/guides/places';
+import { img } from '@/lib/images.generated';
+
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  guides.flatMap((g) => g.places.filter((p) => !p.href && placeDetails[`${g.slug}/${p.slug}`]).map((p) => ({ market: g.slug, place: p.slug })));
+
+function find(market: string, place: string) {
+  const g = guideBySlug(market);
+  const p = g?.places.find((x) => x.slug === place && !x.href);
+  const d = placeDetails[`${market}/${place}`];
+  return g && p && d ? { g, p, d } : null;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ market: string; place: string }> }): Promise<Metadata> {
+  const { market, place } = await params;
+  const f = find(market, place);
+  if (!f) return {};
+  const where = f.g.slug === 'zanzibar' ? 'Zanzibar, Tanzania' : f.g.name;
+  const title = `${f.p.name}, ${where}: travel guide`;
+  const i = img[f.p.image];
+  return {
+    title,
+    description: f.p.line,
+    alternates: { canonical: `/destinations/${f.g.slug}/${f.p.slug}` },
+    openGraph: { title, description: f.p.line, images: [{ url: i.src, width: i.width, height: i.height, alt: i.alt }] },
+  };
+}
+
+export default async function Page({ params }: { params: Promise<{ market: string; place: string }> }) {
+  const { market, place } = await params;
+  const f = find(market, place);
+  if (!f) notFound();
+  return <PlacePage {...f} />;
+}

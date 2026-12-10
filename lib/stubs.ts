@@ -40,7 +40,7 @@ export function resolveStub(seg: string[]): Stub | null {
   if (a === 'destinations' && b) {
     const m = marketBySlug(b);
     if (!m) return null;
-    if (!c && dedicated.has(m.slug)) return null;
+    if (dedicated.has(m.slug)) return null;
     if (!c) return S({ title: m.kind === 'country' ? `*${m.name}*` : `*Zanzibar*, Tanzania`, eyebrow: m.kind === 'country' ? 'Country guide' : 'Featured destination · Tanzania', intro: m.line, image: m.image, market: m.slug, coming: m.topDestinations.map((d) => d.name), form: { topic: `market:${m.slug}`, cta: `Send me the ${m.name} guide` } });
     const d = m.topDestinations.find((x) => x.slug === c);
     if (!d || seg.length > 3) return null;
@@ -69,7 +69,7 @@ export function resolveStub(seg: string[]): Stub | null {
 
 export function allStubPaths(): string[][] {
   const out: string[][] = Object.keys(fixed).map((k) => k.split('/'));
-  markets.forEach((m) => { if (!dedicated.has(m.slug)) out.push(['destinations', m.slug]); m.topDestinations.forEach((d) => out.push(['destinations', m.slug, d.slug])); });
+  markets.forEach((m) => { if (dedicated.has(m.slug)) return; out.push(['destinations', m.slug]); m.topDestinations.forEach((d) => out.push(['destinations', m.slug, d.slug])); });
   categories.forEach((c) => out.push(['experiences', c.slug]));
   listings.forEach((l) => out.push(['experiences', l.category, l.id]));
   stories.forEach((s) => out.push(['stories', s.slug]));

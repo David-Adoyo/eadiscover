@@ -112,7 +112,7 @@ export function CountryGuide({ g }: { g: Guide }) {
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id={`${pre}-places-title`} className="display text-display-md text-forest-900 [&_em]:text-ochre-700"><Emph text={g.placesHeading} /></h2>
-            <p className="max-w-[40ch] text-stone-600">Full guides to each place are being written with local experts. Point at a place to find it on the map.</p>
+            <p className="max-w-[40ch] text-stone-600">Open a place for what to do, how to get there and when to go. Point at one to find it on the map.</p>
           </div>
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -143,7 +143,7 @@ export function CountryGuide({ g }: { g: Guide }) {
                               <span aria-hidden className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest-900 text-ivory-50 transition-transform duration-[var(--duration-base)] group-hover:-rotate-45"><Arrow /></span>
                             </div>
                             <p className="mt-2 text-charcoal-900">{p.line}</p>
-                            <p className="mt-3 text-[0.8125rem] font-medium text-ochre-700">Full guide coming</p>
+                            <p className="mt-3 text-[0.8125rem] font-medium text-ochre-700">Read the guide</p>
                           </Link>
                           {p.note && <p className="mt-3 rounded-[var(--radius-card)] bg-ochre-100 p-3 text-[0.875rem] text-forest-900">{p.note}</p>}
                           {p.source && <Src k={p.source} className="mt-2 inline-block" />}
