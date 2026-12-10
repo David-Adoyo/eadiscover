@@ -199,7 +199,12 @@ export const img = {
     "credit": "Terry Granger",
     "ref": "https://unsplash.com/photos/icZkvTek6Dg",
     "location": "Samburu, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAGxABAAICAwAAAAAAAAAAAAAAAQADAhESIXH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAFREBAQAAAAAAAAAAAAAAAAAAAQD/2gAMAwEAAhEDEQA/AMPGipoOInrJGrDb2xEAWVC//9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAGxABAAICAwAAAAAAAAAAAAAAAQADAhESIXH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAFREBAQAAAAAAAAAAAAAAAAAAAQD/2gAMAwEAAhEDEQA/AMPGipoOInrJGrDb2xEAWVC//9k=",
+    "portrait": {
+      "src": "/images/destinations/kenya/samburu-giraffe-misty-sunrise-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "keLamuDhow": {
     "src": "/images/destinations/kenya/lamu-dhow-sailing.jpg",
@@ -209,7 +214,12 @@ export const img = {
     "credit": "Stanislav Lvovsky",
     "ref": "https://unsplash.com/photos/88_hfUbp4g0",
     "location": "Lamu, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAdEAACAgEFAAAAAAAAAAAAAAAAAQIDBRUhIlKR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAYEQADAQEAAAAAAAAAAAAAAAAAARESAv/aAAwDAQACEQMRAD8AqszY3HhFbldUu6w8AHyqyXfUR//Z"
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAdEAACAgEFAAAAAAAAAAAAAAAAAQIDBRUhIlKR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAYEQADAQEAAAAAAAAAAAAAAAAAARESAv/aAAwDAQACEQMRAD8AqszY3HhFbldUu6w8AHyqyXfUR//Z",
+    "portrait": {
+      "src": "/images/destinations/kenya/lamu-dhow-sailing-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "keLamuTown": {
     "src": "/images/destinations/kenya/lamu-town-waterfront.jpg",
@@ -219,7 +229,12 @@ export const img = {
     "credit": "Stanislav Lvovsky",
     "ref": "https://unsplash.com/photos/I2JrrXqxsu0",
     "location": "Lamu Island, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHxAAAQMDBQAAAAAAAAAAAAAAAgABAwQRIRNRU5Hh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQADAQAAAAAAAAAAAAAAAAAAAQJR/9oADAMBAAIRAxEAPwCc9YZUpAYg7PnA2u+6w60XG3XqInDek6lYf//Z"
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHxAAAQMDBQAAAAAAAAAAAAAAAgABAwQRIRNRU5Hh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQADAQAAAAAAAAAAAAAAAAAAAQJR/9oADAMBAAIRAxEAPwCc9YZUpAYg7PnA2u+6w60XG3XqInDek6lYf//Z",
+    "portrait": {
+      "src": "/images/destinations/kenya/lamu-town-waterfront-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "keDiani": {
     "src": "/images/destinations/kenya/diani-white-sand-clear-water.jpg",
@@ -229,7 +244,12 @@ export const img = {
     "credit": "Ezekiel Kilimo",
     "ref": "https://unsplash.com/photos/m_06_L3cKY0",
     "location": "Kongo River Beach, Diani, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAIBAAAgEBCQAAAAAAAAAAAAAAAAIBEQMEEhUxQVOB8P/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAYEQACAwAAAAAAAAAAAAAAAAAAAhITUf/aAAwDAQACEQMRAD8Aztckx0ltN5WsFZcnLZe7AFY2hgp//9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAIBAAAgEBCQAAAAAAAAAAAAAAAAIBEQMEEhUxQVOB8P/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAYEQACAwAAAAAAAAAAAAAAAAAAAhITUf/aAAwDAQACEQMRAD8Aztckx0ltN5WsFZcnLZe7AFY2hgp//9k=",
+    "portrait": {
+      "src": "/images/destinations/kenya/diani-white-sand-clear-water-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "keLewa": {
     "src": "/images/destinations/kenya/lewa-black-rhino-oxpeckers.jpg",
@@ -239,7 +259,12 @@ export const img = {
     "credit": "David Clode",
     "ref": "https://unsplash.com/photos/GGuPS7sfbtY",
     "location": "Lewa Wildlife Conservancy, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHBAAAQUAAwAAAAAAAAAAAAAAAQACAwQREiEx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAXEQADAQAAAAAAAAAAAAAAAAAAARES/9oADAMBAAIRAxEAPwCVWzaLWaC+N/h5YQtJtQg9g6iKNMYj/9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHBAAAQUAAwAAAAAAAAAAAAAAAQACAwQREiEx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAXEQADAQAAAAAAAAAAAAAAAAAAARES/9oADAMBAAIRAxEAPwCVWzaLWaC+N/h5YQtJtQg9g6iKNMYj/9k=",
+    "portrait": {
+      "src": "/images/destinations/kenya/lewa-black-rhino-oxpeckers-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "keNaivasha": {
     "src": "/images/destinations/kenya/lake-naivasha-pelicans.jpg",
@@ -249,7 +274,12 @@ export const img = {
     "credit": "Dmitrii Zhodzishskii",
     "ref": "https://unsplash.com/photos/31krZXEDjsA",
     "location": "Lake Naivasha, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAQMFAQAAAAAAAAAAAAAAAAEDEQIEFDGSMv/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwC+PRHp3tTOts1O3OlAGD//2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAQMFAQAAAAAAAAAAAAAAAAEDEQIEFDGSMv/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwC+PRHp3tTOts1O3OlAGD//2Q==",
+    "portrait": {
+      "src": "/images/destinations/kenya/lake-naivasha-pelicans-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "keTsavo": {
     "src": "/images/destinations/kenya/tsavo-elephants-waterhole.jpg",
@@ -274,7 +304,12 @@ export const img = {
     "credit": "Grace Nandi",
     "ref": "https://unsplash.com/photos/7XA8SJ5ODq4",
     "location": "Nairobi National Park, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIF/8QAHBAAAwABBQAAAAAAAAAAAAAAAAECFCEiUWFi/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQT/xAAZEQACAwEAAAAAAAAAAAAAAAAAAQIDEVH/2gAMAwEAAhEDEQA/ANPPUxKmFu0T4JzvCfYBM7p9HEf/2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIF/8QAHBAAAwABBQAAAAAAAAAAAAAAAAECFCEiUWFi/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQT/xAAZEQACAwEAAAAAAAAAAAAAAAAAAQIDEVH/2gAMAwEAAhEDEQA/ANPPUxKmFu0T4JzvCfYBM7p9HEf/2Q==",
+    "portrait": {
+      "src": "/images/destinations/kenya/nairobi-national-park-giraffe-skyline-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "tzNgorongoro": {
     "src": "/images/destinations/tanzania/ngorongoro-zebras-crater-mist.jpg",
@@ -284,7 +319,12 @@ export const img = {
     "credit": "Mustafa Masetic",
     "ref": "https://unsplash.com/photos/wYEBXWMqEdc",
     "location": "Ngorongoro Crater, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAID/8QAIRAAAQMBCQAAAAAAAAAAAAAAAQACAwYRFiExMlSRk9H/xAAVAQEBAAAAAAAAAAAAAAAAAAABA//EABcRAAMBAAAAAAAAAAAAAAAAAAABAhH/2gAMAwEAAhEDEQA/ANxUcI0xSOAGdoGPCu8TdrJ2jxEUXdIMR//Z"
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAID/8QAIRAAAQMBCQAAAAAAAAAAAAAAAQACAwYRFiExMlSRk9H/xAAVAQEBAAAAAAAAAAAAAAAAAAABA//EABcRAAMBAAAAAAAAAAAAAAAAAAABAhH/2gAMAwEAAhEDEQA/ANxUcI0xSOAGdoGPCu8TdrJ2jxEUXdIMR//Z",
+    "portrait": {
+      "src": "/images/destinations/tanzania/ngorongoro-zebras-crater-mist-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "tzTarangire": {
     "src": "/images/destinations/tanzania/tarangire-elephant-dry-season.jpg",
@@ -294,7 +334,12 @@ export const img = {
     "credit": "Nad Hemnani",
     "ref": "https://unsplash.com/photos/6jeijbBJ9V8",
     "location": "Tarangire National Park, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAIRAAAQMCBwEAAAAAAAAAAAAAAQACAwQREhMVISJRUpH/xAAUAQEAAAAAAAAAAAAAAAAAAAAE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECElH/2gAMAwEAAhEDEQA/AKoajKL3CKIXPDDfYdLTqEvhv0oiHuuiXCP/2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAIRAAAQMCBwEAAAAAAAAAAAAAAQACAwQREhMVISJRUpH/xAAUAQEAAAAAAAAAAAAAAAAAAAAE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECElH/2gAMAwEAAhEDEQA/AKoajKL3CKIXPDDfYdLTqEvhv0oiHuuiXCP/2Q==",
+    "portrait": {
+      "src": "/images/destinations/tanzania/tarangire-elephant-dry-season-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "ugBwindi": {
     "src": "/images/destinations/uganda/bwindi-gorilla-amber-eyes.jpg",
@@ -304,7 +349,12 @@ export const img = {
     "credit": "Gabriel Schumacher",
     "ref": "https://unsplash.com/photos/6JKdaD3soBc",
     "location": "Bwindi Impenetrable National Park, Uganda",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACAwQhERIiMUH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAERAv/aAAwDAQACEQMRAD8AyDcbWqNhi1MhduB87VIuTOAJjycnmiIPKDYf/9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACAwQhERIiMUH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAERAv/aAAwDAQACEQMRAD8AyDcbWqNhi1MhduB87VIuTOAJjycnmiIPKDYf/9k=",
+    "portrait": {
+      "src": "/images/destinations/uganda/bwindi-gorilla-amber-eyes-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "ugMurchison": {
     "src": "/images/destinations/uganda/murchison-falls-rainbow.jpg",
@@ -314,7 +364,12 @@ export const img = {
     "credit": "Jonathan Göhner",
     "ref": "https://unsplash.com/photos/dB9uhIxlHyE",
     "location": "Murchison Falls National Park, Uganda",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAeEAACAgICAwAAAAAAAAAAAAABAwARAgQSFCFBcv/EABUBAQEAAAAAAAAAAAAAAAAAAAED/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECAxH/2gAMAwEAAhEDEQA/AKDdHoanNrss2mqAJq/cnF778MZX0IiRvSpfEDP/2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAeEAACAgICAwAAAAAAAAAAAAABAwARAgQSFCFBcv/EABUBAQEAAAAAAAAAAAAAAAAAAAED/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECAxH/2gAMAwEAAhEDEQA/AKDdHoanNrss2mqAJq/cnF778MZX0IiRvSpfEDP/2Q==",
+    "portrait": {
+      "src": "/images/destinations/uganda/murchison-falls-rainbow-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "ugQueenElizabeth": {
     "src": "/images/destinations/uganda/ishasha-tree-climbing-lion.jpg",
@@ -324,7 +379,12 @@ export const img = {
     "credit": "Ivan Sabayuki",
     "ref": "https://unsplash.com/photos/r7n2OIdMS6I",
     "location": "Ishasha, Queen Elizabeth National Park, Uganda",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHRAAAQQCAwAAAAAAAAAAAAAAAQACAxIRIQRBUf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAYEQACAwAAAAAAAAAAAAAAAAAAAQIRIf/aAAwDAQACEQMRAD8AzmlsnHvUiwAG/Fc0PqMSax2ERA3QU3p//9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHRAAAQQCAwAAAAAAAAAAAAAAAQACAxIRIQRBUf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAYEQACAwAAAAAAAAAAAAAAAAAAAQIRIf/aAAwDAQACEQMRAD8AzmlsnHvUiwAG/Fc0PqMSax2ERA3QU3p//9k=",
+    "portrait": {
+      "src": "/images/destinations/uganda/ishasha-tree-climbing-lion-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "ugNile": {
     "src": "/images/destinations/uganda/nile-boat-trip.jpg",
@@ -334,7 +394,12 @@ export const img = {
     "credit": "Derricks Nature Book",
     "ref": "https://unsplash.com/photos/iSGFaRTro1Q",
     "location": "River Nile, Uganda (exact place not stated)",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAED/8QAHhAAAgEDBQAAAAAAAAAAAAAAAAECAwYRExZTYZH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABYRAQEBAAAAAAAAAAAAAAAAAAABEv/aAAwDAQACEQMRAD8AxjdKUGtSpnPSRdzy5qnoBOYH/9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAED/8QAHhAAAgEDBQAAAAAAAAAAAAAAAAECAwYRExZTYZH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABYRAQEBAAAAAAAAAAAAAAAAAAABEv/aAAwDAQACEQMRAD8AxjdKUGtSpnPSRdzy5qnoBOYH/9k=",
+    "portrait": {
+      "src": "/images/destinations/uganda/nile-boat-trip-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "rwVolcanoes": {
     "src": "/images/destinations/rwanda/rwanda-mountain-gorilla.jpg",
@@ -344,7 +409,12 @@ export const img = {
     "credit": "Magdalena Kula Manchee",
     "ref": "https://unsplash.com/photos/-FezT2WMZr4",
     "location": "Rwanda (park not stated; Rwanda’s mountain gorillas live in Volcanoes National Park)",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAdEAEBAAEEAwAAAAAAAAAAAAABAgADBAUhMVFi/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQEBAQEAAAAAAAAAAAAAAAABAAIh/9oADAMBAAIRAxEAPwCfX5Pf7mJksAWiZ66+veVad8g6crUCh4txjI7eEW//2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAdEAEBAAEEAwAAAAAAAAAAAAABAgADBAUhMVFi/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQEBAQEAAAAAAAAAAAAAAAABAAIh/9oADAMBAAIRAxEAPwCfX5Pf7mJksAWiZ66+veVad8g6crUCh4txjI7eEW//2Q==",
+    "portrait": {
+      "src": "/images/destinations/rwanda/rwanda-mountain-gorilla-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "rwKivu": {
     "src": "/images/destinations/rwanda/lake-kivu-island-haze.jpg",
@@ -354,7 +424,12 @@ export const img = {
     "credit": "Serrah Galos",
     "ref": "https://unsplash.com/photos/bVMnhNOfFCo",
     "location": "Lake Kivu, Rwanda",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAQMFAQAAAAAAAAAAAAAAAAECEQQFFSNRcv/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECEQP/2gAMAwEAAhEDEQA/AK1t+SNbI9JJkz7OKAT526WsVzjP/9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAQMFAQAAAAAAAAAAAAAAAAECEQQFFSNRcv/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECEQP/2gAMAwEAAhEDEQA/AK1t+SNbI9JJkz7OKAT526WsVzjP/9k=",
+    "portrait": {
+      "src": "/images/destinations/rwanda/lake-kivu-island-haze-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "rwKigali": {
     "src": "/images/destinations/rwanda/kigali-nyamirambo-rooftops.jpg",
@@ -364,7 +439,12 @@ export const img = {
     "credit": "Protais Benjamin MUGENZI",
     "ref": "https://unsplash.com/photos/K15V22xU1zs",
     "location": "Nyamirambo, Kigali, Rwanda",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAgEEAwAAAAAAAAAAAAAAAAIBAwQSEzFBU//EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADMUH/2gAMAwEAAhEDEQA/AMcu6zg9Z0eOuSmu59wATYw7EWtDon//2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAgEEAwAAAAAAAAAAAAAAAAIBAwQSEzFBU//EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADMUH/2gAMAwEAAhEDEQA/AMcu6zg9Z0eOuSmu59wATYw7EWtDon//2Q==",
+    "portrait": {
+      "src": "/images/destinations/rwanda/kigali-nyamirambo-rooftops-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "rwNyungwe": {
     "src": "/images/destinations/rwanda/nyungwe-forest-road.jpg",
@@ -374,7 +454,12 @@ export const img = {
     "credit": "Faustin T",
     "ref": "https://unsplash.com/photos/cryqKSeLX74",
     "location": "Nyungwe National Park, Rwanda",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAHhAAAgEDBQAAAAAAAAAAAAAAAAECAwQREiExgqH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAFxEBAQEBAAAAAAAAAAAAAAAAAQACEf/aAAwDAQACEQMRAD8AylaVp03NRS7ckMXC20+oAJ0gR8v/2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAHhAAAgEDBQAAAAAAAAAAAAAAAAECAwQREiExgqH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAFxEBAQEBAAAAAAAAAAAAAAAAAQACEf/aAAwDAQACEQMRAD8AylaVp03NRS7ckMXC20+oAJ0gR8v/2Q==",
+    "portrait": {
+      "src": "/images/destinations/rwanda/nyungwe-forest-road-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "safari": {
     "src": "/images/experiences/safari/serengeti-sunrise-game-drive.jpg",
@@ -404,7 +489,12 @@ export const img = {
     "credit": "Owner-supplied",
     "ref": "Supplied by owner in project chat, Dec 2026",
     "location": "Kilimanjaro (viewpoint not stated)",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHxAAAQQBBQEAAAAAAAAAAAAAAQACAwQRBSExUXLR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQEAAwAAAAAAAAAAAAAAAAAAARES/9oADAMBAAIRAxEAPwCTtTrBjg2vvjrlZTPTJyY5AfI+oinuSn//2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHxAAAQQBBQEAAAAAAAAAAAAAAQACAwQRBSExUXLR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQEAAwAAAAAAAAAAAAAAAAAAARES/9oADAMBAAIRAxEAPwCTtTrBjg2vvjrlZTPTJyY5AfI+oinuSn//2Q==",
+    "portrait": {
+      "src": "/images/experiences/mountains/kilimanjaro-summit-above-cloud-portrait.jpg",
+      "width": 962,
+      "height": 1336
+    }
   },
   "adventure": {
     "src": "/images/experiences/adventure/kilimanjaro-rongai-route-hikers.jpg",
@@ -414,7 +504,12 @@ export const img = {
     "credit": "Crispin Jones",
     "ref": "https://unsplash.com/photos/DDEBAl7ULAo",
     "location": "Rongai route, Kilimanjaro, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAHBABAAIDAAMAAAAAAAAAAAAAAQACAwQREiGR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABYRAQEBAAAAAAAAAAAAAAAAAAEAAv/aAAwDAQACEQMRAD8Ax03drNSzkv31xbAsg1VB8z5EQOlmZC//2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAHBABAAIDAAMAAAAAAAAAAAAAAQACAwQREiGR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABYRAQEBAAAAAAAAAAAAAAAAAAEAAv/aAAwDAQACEQMRAD8Ax03drNSzkv31xbAsg1VB8z5EQOlmZC//2Q==",
+    "portrait": {
+      "src": "/images/experiences/adventure/kilimanjaro-rongai-route-hikers-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "beaches": {
     "src": "/images/experiences/beaches/palm-hammock-white-sand.jpg",
@@ -424,7 +519,12 @@ export const img = {
     "credit": "Danai Tsoutreli",
     "ref": "https://unsplash.com/photos/G4zORfstMW0",
     "location": "Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACAwUREiEiYdL/xAAUAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAABES/9oADAMBAAIRAxEAPwDRhpby1zoxi3laxUOEw0WSa7HpETRl/9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACAwUREiEiYdL/xAAUAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAABES/9oADAMBAAIRAxEAPwDRhpby1zoxi3laxUOEw0WSa7HpETRl/9k=",
+    "portrait": {
+      "src": "/images/experiences/beaches/palm-hammock-white-sand-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "culture": {
     "src": "/images/experiences/culture/stone-town-alley.jpg",
@@ -434,7 +534,12 @@ export const img = {
     "credit": "Alferio Njau",
     "ref": "https://unsplash.com/photos/C5vXTys_gl8",
     "location": "Stone Town, Zanzibar, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAHhAAAgICAgMAAAAAAAAAAAAAAQIAEQMxBAUiYeH/xAAUAQEAAAAAAAAAAAAAAAAAAAAB/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/AL4PZvicYjtyQGr38md3Uu17s34iIhDX/9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAHhAAAgICAgMAAAAAAAAAAAAAAQIAEQMxBAUiYeH/xAAUAQEAAAAAAAAAAAAAAAAAAAAB/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/AL4PZvicYjtyQGr38md3Uu17s34iIhDX/9k=",
+    "portrait": {
+      "src": "/images/experiences/culture/stone-town-alley-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "food": {
     "src": "/images/experiences/food/zanzibar-mango-market-stall.jpg",
@@ -444,7 +549,12 @@ export const img = {
     "credit": "Mathias Katz",
     "ref": "https://unsplash.com/photos/i2O8WrB14g0",
     "location": "Zanzibar, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEF/8QAHRABAQABBAMAAAAAAAAAAAAAAQIAAwQRMRMhcf/EABUBAQEAAAAAAAAAAAAAAAAAAAED/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAS/9oADAMBAAIRAxEAPwDN0t1MSRqeOBF5IV+d9ZSZoGbOH2cmMZPIS3//2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEF/8QAHRABAQABBAMAAAAAAAAAAAAAAQIAAwQRMRMhcf/EABUBAQEAAAAAAAAAAAAAAAAAAAED/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAS/9oADAMBAAIRAxEAPwDN0t1MSRqeOBF5IV+d9ZSZoGbOH2cmMZPIS3//2Q==",
+    "portrait": {
+      "src": "/images/experiences/food/zanzibar-mango-market-stall-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "wellness": {
     "src": "/images/experiences/wellness/tanzania-coast-aerial-calm.jpg",
@@ -454,7 +564,12 @@ export const img = {
     "credit": "Moses Londo",
     "ref": "https://unsplash.com/photos/vxo_PFcaVAw",
     "location": "Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACBAMREyEVMZH/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABcRAQEBAQAAAAAAAAAAAAAAAAECABH/2gAMAwEAAhEDEQA/ANZktisGCk1lh2Bv1Q5eSdghETcANDF1VPXf/9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACBAMREyEVMZH/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABcRAQEBAQAAAAAAAAAAAAAAAAECABH/2gAMAwEAAhEDEQA/ANZktisGCk1lh2Bv1Q5eSdghETcANDF1VPXf/9k=",
+    "portrait": {
+      "src": "/images/experiences/wellness/tanzania-coast-aerial-calm-portrait.jpg",
+      "width": 1293,
+      "height": 1796
+    }
   },
   "celebrations": {
     "src": "/images/experiences/celebrations/bush-breakfast-table-plains.jpg",
@@ -519,7 +634,12 @@ export const img = {
     "credit": "Javi Lorbada",
     "ref": "https://unsplash.com/photos/nkLfKiCf3EQ",
     "location": "Stone Town, Zanzibar, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACBBEDEyEiUfD/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABkRAQACAwAAAAAAAAAAAAAAAAEAEQIDEv/aAAwDAQACEQMRAD8ApIjw9AZsvFp2sXZPu1glzbNWiJcFqR7A6qf/2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACBBEDEyEiUfD/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABkRAQACAwAAAAAAAAAAAAAAAAEAEQIDEv/aAAwDAQACEQMRAD8ApIjw9AZsvFp2sXZPu1glzbNWiJcFqR7A6qf/2Q==",
+    "portrait": {
+      "src": "/images/experiences/culture/stone-town-aerial-shoreline-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "xpRwenzori": {
     "src": "/images/experiences/adventure/rwenzori-foothills-mist.jpg",
@@ -529,7 +649,12 @@ export const img = {
     "credit": "Itote Rubombora",
     "ref": "https://unsplash.com/photos/8PF8fl6e6yE",
     "location": "Rwenzori Mountains, Uganda",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEC/8QAHhAAAgIABwAAAAAAAAAAAAAAAAIBAwYSFiJRcaH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDC4lbLtpRY6JqW7iPQBUv/2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEC/8QAHhAAAgIABwAAAAAAAAAAAAAAAAIBAwYSFiJRcaH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDC4lbLtpRY6JqW7iPQBUv/2Q==",
+    "portrait": {
+      "src": "/images/experiences/adventure/rwenzori-foothills-mist-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "storyMigration": {
     "src": "/images/editorial/great-migration-herd-plains.jpg",
@@ -539,7 +664,12 @@ export const img = {
     "credit": "Harshil Gudka",
     "ref": "https://unsplash.com/photos/aKcVSSDotgo",
     "location": "Great Migration (location not specified)",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAQQCAwAAAAAAAAAAAAAAAgABBBEFIQMicv/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQADAQAAAAAAAAAAAAAAAAAAARIC/9oADAMBAAIRAxEAPwDYGXJg1HGq32UHzPLb1HGvSIgtjRk//9k="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHRAAAQQCAwAAAAAAAAAAAAAAAgABBBEFIQMicv/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQADAQAAAAAAAAAAAAAAAAAAARIC/9oADAMBAAIRAxEAPwDYGXJg1HGq32UHzPLb1HGvSIgtjRk//9k=",
+    "portrait": {
+      "src": "/images/editorial/great-migration-herd-plains-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "storySlow": {
     "src": "/images/editorial/elephants-evening-light.jpg",
@@ -559,7 +689,12 @@ export const img = {
     "credit": "Matthew Stephenson",
     "ref": "https://unsplash.com/photos/BlQTC_JzRLY",
     "location": "Northern Tanzania (exact place not stated)",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACAwUREiIxQVH/xAAVAQEBAAAAAAAAAAAAAAAAAAABA//EABYRAQEBAAAAAAAAAAAAAAAAAAEAEf/aAAwDAQACEQMRAD8AmmudgEYcDjt5Wc6znLidQ59KIpizhf/Z"
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACAwUREiIxQVH/xAAVAQEBAAAAAAAAAAAAAAAAAAABA//EABYRAQEBAAAAAAAAAAAAAAAAAAEAEf/aAAwDAQACEQMRAD8AmmudgEYcDjt5Wc6znLidQ59KIpizhf/Z",
+    "portrait": {
+      "src": "/images/editorial/tanzania-highlands-lake-view-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "zebras": {
     "src": "/images/editorial/tanzania-zebras-light-shafts.jpg",
@@ -569,7 +704,12 @@ export const img = {
     "credit": "Hendrik Cornelissen",
     "ref": "https://unsplash.com/photos/qs4E9t0hJc0",
     "location": "Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACAwQREjEyQpH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAGREAAgMBAAAAAAAAAAAAAAAAAAIBAxNR/9oADAMBAAIRAxEAPwDXFXMZFjiwu3xOlI15v18KIgi5+iZqf//Z"
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAME/8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACAwQREjEyQpH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAGREAAgMBAAAAAAAAAAAAAAAAAAIBAxNR/9oADAMBAAIRAxEAPwDXFXMZFjiwu3xOlI15v18KIgi5+iZqf//Z",
+    "portrait": {
+      "src": "/images/editorial/tanzania-zebras-light-shafts-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "serengetiGold": {
     "src": "/images/editorial/serengeti-golden-hour-acacia.jpg",
@@ -579,7 +719,12 @@ export const img = {
     "credit": "Hu Chen",
     "ref": "https://unsplash.com/photos/60XLoOgwkfA",
     "location": "Serengeti, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAeEAACAgAHAAAAAAAAAAAAAAABAgADBAUVITFRkf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFREBAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AJpmWGKljXSzHksx2kNV6sT2Ihitf//Z"
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAeEAACAgAHAAAAAAAAAAAAAAABAgADBAUVITFRkf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFREBAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AJpmWGKljXSzHksx2kNV6sT2Ihitf//Z",
+    "portrait": {
+      "src": "/images/editorial/serengeti-golden-hour-acacia-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
   },
   "mistyHills": {
     "src": "/images/editorial/misty-sunrise-hills.jpg",

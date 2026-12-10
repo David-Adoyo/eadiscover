@@ -15,7 +15,7 @@ export function CinemaHero({ id, title, lede, image, position, crumbs, eyebrow, 
 }) {
   return (
     <section aria-labelledby={id} data-dark-hero className="on-dark relative isolate flex h-[92svh] min-h-[36rem] flex-col overflow-hidden bg-forest-950 text-ivory-50 md:h-[100svh] md:min-h-[40rem]">
-      <div className="absolute inset-0 -z-10 animate-hero-drift"><ArtDirected id={image} position={position} /></div>
+      <div className="absolute inset-0 -z-10 animate-hero-drift"><ArtDirected id={image} position={position} positionDesktopOnly /></div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(10,22,19,0.55)_0%,rgba(10,22,19,0)_24%,rgba(10,22,19,0)_45%,rgba(10,22,19,0.55)_72%,rgba(10,22,19,0.88)_100%)]" />
 
       <div className="wrap hero-copy mt-auto pb-[clamp(1.75rem,5svh,3.5rem)]">

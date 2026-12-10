@@ -201,3 +201,6 @@
   .g-pin-dot { transform-box: fill-box; transform-origin: center; transform: scale(calc(1 + var(--pin-on) * 0.35)); fill: color-mix(in oklab, var(--color-ochre-600) calc(var(--pin-on) * 100%), var(--color-forest-900)); transition: transform var(--duration-base) var(--ease-out-premium), fill var(--duration-base); }
   .g-pin-halo { transform-box: fill-box; transform-origin: center; fill: var(--color-ochre-500); opacity: calc(var(--pin-on) * 0.28); transform: scale(calc(0.6 + var(--pin-on) * 0.8)); transition: transform var(--duration-slow) var(--ease-out-premium), opacity var(--duration-base); }
 }
+
+/* Design previews (/preview/*) bring their own header and footer. */
+html:has([data-preview]) [data-chrome] { display: none; }

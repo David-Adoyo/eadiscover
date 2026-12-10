@@ -35,7 +35,7 @@ export function Photo({ id, sizes, className = '', priority, alt, usePortrait, p
 }
 
 /** Art-directed <picture>: portrait crop below 768px, landscape above. Used for the LCP hero. */
-export function ArtDirected({ id, desktopId, className = '', alt, position, priority = true }: { id: ImageId; desktopId?: ImageId; className?: string; alt?: string; position?: string; priority?: boolean }) {
+export function ArtDirected({ id, desktopId, className = '', alt, position, priority = true, positionDesktopOnly = false }: { id: ImageId; desktopId?: ImageId; className?: string; alt?: string; position?: string; priority?: boolean; /** apply `position` from 768px up; the phone crop stays centred */ positionDesktopOnly?: boolean }) {
   const im = img[desktopId ?? id];
   const mi = img[id];
   const common = { alt: alt ?? im.alt, quality: priority ? 75 : 80, priority };
@@ -43,12 +43,16 @@ export function ArtDirected({ id, desktopId, className = '', alt, position, prio
   const mob = 'portrait' in mi && mi.portrait
     ? getImageProps({ ...common, quality: 70, src: mi.portrait.src, width: mi.portrait.width, height: mi.portrait.height, sizes: '100vw' }).props
     : null;
+  // Without a portrait crop, a landscape photo fills a tall phone screen by cropping its sides,
+  // so it must be fetched at about three times the screen width to stay sharp.
+  const split = Boolean(mob && position && positionDesktopOnly);
+  const tallSizes = `${Math.ceil(Math.min(2.4, 2 * (im.width / im.height)) * 100)}vw`;
   return (
     <picture>
-      {mob && <source media="(max-width: 767px)" srcSet={mob.srcSet} sizes="100vw" />}
+      {mob ? <source media="(max-width: 767px)" srcSet={mob.srcSet} sizes="100vw" /> : <source media="(max-width: 767px)" srcSet={desk.srcSet} sizes={tallSizes} />}
       <source media="(min-width: 768px)" srcSet={desk.srcSet} sizes="100vw" />
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-      <img {...desk} className={`h-full w-full object-cover ${className}`} style={{ ...desk.style, objectPosition: position, backgroundImage: `url(${im.blurDataURL})`, backgroundSize: 'cover' }} fetchPriority={priority ? 'high' : undefined} loading={priority ? undefined : 'lazy'} />
+      <img {...desk} className={`h-full w-full object-cover ${split ? 'object-center md:[object-position:var(--pos)]' : ''} ${className}`} style={{ ...desk.style, ...(split ? { '--pos': position } as React.CSSProperties : { objectPosition: position }), backgroundImage: `url(${im.blurDataURL})`, backgroundSize: 'cover' }} fetchPriority={priority ? 'high' : undefined} loading={priority ? undefined : 'lazy'} />
     </picture>
   );
 }

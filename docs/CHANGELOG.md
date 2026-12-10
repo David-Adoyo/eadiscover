@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 — Three design directions to compare; sharper phone heroes (Dec 2026)
+
+- **Design previews** at `/preview` (private, not indexed): A · Safari journal (Fraunces + Caveat, paper and red earth, off-centre editorial spreads), B · Cinematic (near-black, expanded Archivo caps, letterboxed hero, chapters that stack as you scroll), C · Bright & bold (Bricolage Grotesque, savannah gold, ocean teal, forest green and clay, rounded colour-framed cards, trip finder). Each shows a homepage first screen and one section with real photos and copy. A floating bar switches between them. The site's own header and footer hide on these pages. Fonts are OFL, kept in `app/preview/fonts` with their licences.
+- **Sharper phone heroes:** 30 more photos get a tall phone crop, so guide and place heroes are sharp on phones without heavier downloads (Serengeti phone LCP 2.0s). Place-page crop positions now apply from tablet width up; the phone crop stays centred on its subject. Landscape-only heroes fetch a larger image on phones instead of stretching a small one.
+
 ## 0.9.2 — Error alerts and visit tracking (Dec 2026)
 
 - **Sentry** (`instrumentation.ts`, `instrumentation-client.ts`, `lib/reportError.ts`, `app/global-error.tsx`): server, edge and browser errors go to the `eadiscover` Sentry project, and the team gets an email for new, returning or regressed errors. The browser part costs nothing on normal visits: the SDK downloads only when an error happens (at most 10 reports per page view). No personal data is attached.

@@ -20,7 +20,7 @@ export function Footer() {
   const wa = site.company.whatsappNumber;
   const socials = Object.entries(site.social).filter(([, v]) => !isPlaceholder(v));
   return (
-    <footer className="mt-3 bg-sand-200 text-forest-900">
+    <footer data-chrome className="mt-3 bg-sand-200 text-forest-900">
       <div className="wrap pb-8 pt-16 md:pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">

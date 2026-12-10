@@ -69,7 +69,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
   return (
     <>
       <a href="#main" className="fixed left-4 top-3 z-[90] -translate-y-24 rounded-[10px] bg-forest-900 px-4 py-3 text-ivory-50 focus:translate-y-0">Skip to content</a>
-      <header
+      <header data-chrome
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-[var(--duration-base)] ease-[var(--ease-out-premium)] ${overHero ? 'on-dark bg-[linear-gradient(to_bottom,rgba(10,22,19,0.5),rgba(10,22,19,0))] text-ivory-50' : 'text-forest-900'} ${hidden ? '-translate-y-full' : ''} ${scrolled || mega ? 'bg-paper/85 shadow-[0_1px_0_rgba(23,45,41,0.07)] backdrop-blur-xl' : ''}`}
         onMouseLeave={scheduleClose}
       >
