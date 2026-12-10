@@ -289,3 +289,9 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
   ('partner-evidence', 'partner-evidence', false, 15728640, array['image/jpeg', 'image/png', 'image/webp', 'application/pdf']),
   ('public-media', 'public-media', true, 5242880, array['image/webp', 'image/jpeg'])
 on conflict (id) do nothing;
+
+-- API wrapper for the rate limiter; only the service role may call it.
+create or replace function public.hit_rate_limit(k text, max_hits integer, window_seconds integer) returns boolean
+language sql security definer set search_path = '' as $$ select private.hit_rate_limit(k, max_hits, window_seconds) $$;
+revoke all on function public.hit_rate_limit(text, integer, integer) from public, anon, authenticated;
+grant execute on function public.hit_rate_limit(text, integer, integer) to service_role;

@@ -5,7 +5,8 @@ import { supabaseServer } from '@/lib/supabase/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { signOut } from '@/app/auth/actions';
 import { openSupportCase, updateProfile } from './actions';
-import { ActionForm, fieldCls, labelCls } from '@/components/account/ActionForm';
+import { ActionForm } from '@/components/account/ActionForm';
+import { fieldCls, labelCls } from '@/components/account/fields';
 import { SavesSync } from '@/components/account/SavesSync';
 
 export const metadata: Metadata = { title: 'Your account', robots: { index: false } };

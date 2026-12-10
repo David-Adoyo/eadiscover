@@ -1,0 +1,191 @@
+'use server';
+import { randomUUID } from 'node:crypto';
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { requireViewer } from '@/lib/auth';
+import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseAdmin } from '@/lib/supabase/admin';
+import { audit, rateLimit, str, toMinor } from '@/lib/guard';
+import { CHECK_LABELS, KINDS, MARKETS, PARTNER_TERMS_VERSION, PRODUCT_TYPES, requirePartner, requiredChecks } from '@/lib/partner';
+import type { FormResult } from '@/app/account/actions';
+
+const err = (message: string): FormResult => ({ status: 'error', message });
+const okMsg = (message: string): FormResult => ({ status: 'ok', message });
+const has = <T extends readonly (readonly [string, string])[]>(list: T, v: string) => list.some(([k]) => k === v);
+const url = (v: string) => (v === '' ? null : /^https?:\/\/[^\s]+\.[^\s]+$/.test(v) ? v : undefined);
+
+export async function applyAsPartner(_p: FormResult, fd: FormData): Promise<FormResult> {
+  const v = await requireViewer('/partners/apply');
+  if (fd.get('company')) return okMsg('Thank you.');
+  if (!(await rateLimit('partner-apply', 3, 3600, v.id))) return err('Too many attempts. Please try again in an hour.');
+  const name = str(fd, 'name', 120), kind = str(fd, 'kind'), market = str(fd, 'market'), base_place = str(fd, 'base_place', 120) || null;
+  const website = url(str(fd, 'website', 300)), phone = str(fd, 'phone', 40) || null, licence_number = str(fd, 'licence_number', 80) || null, bio = str(fd, 'bio', 4000);
+  if (name.length < 2) return err('Add your business or trading name.');
+  if (!has(KINDS, kind) || !has(MARKETS, market)) return err('Choose what you offer and where you’re based.');
+  if (website === undefined) return err('Website should start with https://');
+  if (bio.length < 40) return err('Tell travellers a little more about you (at least a couple of sentences).');
+  if (fd.get('terms') !== 'on') return err('Please confirm the partner declaration.');
+  const sb = await supabaseServer();
+  const { data: existing } = await sb.from('partners').select('id').eq('owner_id', v.id).is('deleted_at', null).limit(1);
+  if (existing?.length) redirect('/partner');
+  const { data: p, error } = await sb.from('partners').insert({ owner_id: v.id, name, kind, market, base_place, website, phone, licence_number, bio, status: 'applied', terms_version: PARTNER_TERMS_VERSION, terms_accepted_at: new Date().toISOString() }).select('id').single();
+  if (error || !p) return err('We couldn’t save your application. Please try again.');
+  await sb.from('partner_checks').insert(requiredChecks(kind).map((check_type) => ({ partner_id: p.id, check_type, status: 'pending' })));
+  const admin = supabaseAdmin();
+  if (v.role === 'traveller') await admin.from('profiles').update({ role: 'partner' }).eq('id', v.id);
+  await audit(v.id, 'apply', 'partners', p.id);
+  redirect('/partner?welcome=1');
+}
+
+export async function updatePartnerProfile(_p: FormResult, fd: FormData): Promise<FormResult> {
+  const { partner } = await requirePartner();
+  const website = url(str(fd, 'website', 300));
+  if (website === undefined) return err('Website should start with https://');
+  const bio = str(fd, 'bio', 4000);
+  if (bio.length < 40) return err('Your introduction should be at least a couple of sentences.');
+  const sb = await supabaseServer();
+  const { error } = await sb.from('partners').update({ bio, website, phone: str(fd, 'phone', 40) || null, base_place: str(fd, 'base_place', 120) || null, licence_number: str(fd, 'licence_number', 80) || null }).eq('id', partner.id);
+  if (error) return err('We couldn’t save those changes.');
+  revalidatePath('/partner');
+  return okMsg('Profile saved.');
+}
+
+const EVIDENCE_TYPES: Record<string, string> = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+export async function uploadEvidence(_p: FormResult, fd: FormData): Promise<FormResult> {
+  const { viewer, partner } = await requirePartner();
+  const check = str(fd, 'check_type', 40);
+  const file = fd.get('file');
+  if (!CHECK_LABELS[check]) return err('Unknown check.');
+  if (!(file instanceof File) || file.size === 0) return err('Choose a file to upload.');
+  if (file.size > 15 * 1024 * 1024) return err('Files must be 15 MB or smaller.');
+  const ext = EVIDENCE_TYPES[file.type];
+  if (!ext) return err('Upload a PDF, JPEG, PNG or WebP file.');
+  if (!(await rateLimit('evidence', 30, 3600, viewer.id))) return err('Too many uploads. Please try again later.');
+  const admin = supabaseAdmin();
+  const { data: row } = await admin.from('partner_checks').select('id, status').eq('partner_id', partner.id).eq('check_type', check).maybeSingle();
+  if (row?.status === 'passed') return err('This check has already passed.');
+  const path = `${partner.id}/${check}/${randomUUID()}.${ext}`;
+  const { error } = await admin.storage.from('partner-evidence').upload(path, Buffer.from(await file.arrayBuffer()), { contentType: file.type, upsert: false });
+  if (error) return err('Upload failed. Please try again.');
+  if (row) await admin.from('partner_checks').update({ evidence_path: path, status: 'pending', decided_at: null }).eq('id', row.id);
+  else await admin.from('partner_checks').insert({ partner_id: partner.id, check_type: check, evidence_path: path, status: 'pending' });
+  await audit(viewer.id, 'upload_evidence', 'partner_checks', partner.id, { check });
+  revalidatePath('/partner/verification');
+  return okMsg(`${CHECK_LABELS[check]} uploaded. We’ll review it.`);
+}
+
+export async function submitForReview(): Promise<void> {
+  const { viewer, partner } = await requirePartner();
+  if (!['applied', 'changes_requested'].includes(partner.status)) redirect('/partner/verification');
+  const admin = supabaseAdmin();
+  await admin.from('partners').update({ status: 'in_review' }).eq('id', partner.id).in('status', ['applied', 'changes_requested']);
+  await audit(viewer.id, 'submit_for_review', 'partners', partner.id);
+  revalidatePath('/partner', 'layout');
+  redirect('/partner/verification?sent=1');
+}
+
+const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-').slice(0, 80);
+
+export async function saveListing(_p: FormResult, fd: FormData): Promise<FormResult> {
+  const { viewer, partner } = await requirePartner();
+  const id = str(fd, 'id', 40);
+  const title = str(fd, 'title', 140), summary = str(fd, 'summary', 400), body = str(fd, 'body', 8000);
+  const product_type = str(fd, 'product_type'), booking_mode = str(fd, 'booking_mode'), market = str(fd, 'market'), category_slug = str(fd, 'category_slug', 40);
+  const currency = str(fd, 'currency', 3);
+  const price = toMinor(str(fd, 'price', 20)), pass = toMinor(str(fd, 'pass_through', 20) || '0');
+  if (title.length < 4) return err('Give the listing a title of at least four characters.');
+  if (!has(PRODUCT_TYPES, product_type) || !has(MARKETS, market) || !category_slug) return err('Choose a type, a country and a category.');
+  if (!['enquire', 'request', 'instant'].includes(booking_mode)) return err('Choose how travellers book.');
+  if (!['USD', 'EUR', 'GBP', 'KES', 'TZS', 'UGX', 'RWF'].includes(currency)) return err('Choose a currency.');
+  if (booking_mode !== 'enquire' && price == null) return err('Add a price per person to accept bookings.');
+  if (pass == null || (price != null && pass > price)) return err('Park fees and permits can’t be more than the full price.');
+  const capacity = Number(str(fd, 'capacity', 4)) || null;
+  const row = {
+    title, summary: summary || null, body: body || null, product_type, booking_mode, market, category_slug, currency,
+    destination_slug: str(fd, 'destination_slug', 80) || null, duration_label: str(fd, 'duration_label', 60) || null,
+    from_price_minor: price, pass_through_minor: pass, pass_through_note: str(fd, 'pass_through_note', 400) || null,
+    price_includes: str(fd, 'price_includes', 1000) || null, cancellation_policy: str(fd, 'cancellation_policy', 2000) || null,
+    capacity: capacity && capacity > 0 && capacity <= 500 ? capacity : null,
+  };
+  const sb = await supabaseServer();
+  if (id) {
+    const { data: cur } = await sb.from('listings').select('status').eq('id', id).eq('partner_id', partner.id).maybeSingle();
+    if (!cur) return err('Listing not found.');
+    // Changes to a live listing go back to our editors before travellers see them.
+    const relist = cur.status === 'published';
+    const { error } = await sb.from('listings').update(relist ? { ...row, status: 'in_review' } : row).eq('id', id).eq('partner_id', partner.id);
+    if (error) return err('We couldn’t save the listing.');
+    revalidatePath(`/partner/listings/${id}`);
+    return okMsg(relist ? 'Saved and sent for review. It will be live again once approved.' : 'Listing saved.');
+  }
+  const { data, error } = await sb.from('listings').insert({ ...row, partner_id: partner.id, slug: `${slugify(title)}-${randomUUID().slice(0, 6)}`, status: 'draft' }).select('id').single();
+  if (error || !data) return err('We couldn’t create the listing.');
+  await audit(viewer.id, 'create', 'listings', data.id);
+  redirect(`/partner/listings/${data.id}?created=1`);
+}
+
+export async function setListingStatus(fd: FormData): Promise<void> {
+  const { partner } = await requirePartner();
+  const id = str(fd, 'id', 40), to = str(fd, 'to', 20);
+  if (!['in_review', 'paused', 'draft', 'archived'].includes(to)) return;
+  const sb = await supabaseServer();
+  const { data: l } = await sb.from('listings').select('status').eq('id', id).eq('partner_id', partner.id).maybeSingle();
+  if (!l) return;
+  const allowed: Record<string, string[]> = { in_review: ['draft', 'paused'], paused: ['published'], draft: ['in_review'], archived: ['draft', 'paused', 'in_review'] };
+  if (!allowed[to]!.includes(l.status)) return;
+  await sb.from('listings').update({ status: to }).eq('id', id);
+  revalidatePath(`/partner/listings/${id}`);
+  revalidatePath('/partner/listings');
+}
+
+export async function addAvailability(_p: FormResult, fd: FormData): Promise<FormResult> {
+  const { partner } = await requirePartner();
+  const listing_id = str(fd, 'listing_id', 40), start_date = str(fd, 'start_date', 10), end_date = str(fd, 'end_date', 10) || null;
+  const seats = Number(str(fd, 'seats', 4));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start_date) || start_date < new Date().toISOString().slice(0, 10)) return err('Choose a start date from today onwards.');
+  if (end_date && end_date < start_date) return err('End date must be after the start date.');
+  if (!Number.isInteger(seats) || seats < 1 || seats > 500) return err('Seats must be between 1 and 500.');
+  const sb = await supabaseServer();
+  const { data: l } = await sb.from('listings').select('id').eq('id', listing_id).eq('partner_id', partner.id).maybeSingle();
+  if (!l) return err('Listing not found.');
+  const price = str(fd, 'price', 20), pass = str(fd, 'pass_through', 20);
+  const { error } = await sb.from('availability').upsert({ listing_id, start_date, end_date, seats, price_minor: price ? toMinor(price) : null, pass_through_minor: pass ? toMinor(pass) : null }, { onConflict: 'listing_id,start_date' });
+  if (error) return err('We couldn’t save that date.');
+  revalidatePath(`/partner/listings/${listing_id}`);
+  return okMsg('Date saved.');
+}
+
+export async function removeAvailability(fd: FormData): Promise<void> {
+  await requirePartner();
+  const sb = await supabaseServer();
+  const id = str(fd, 'id', 40), listing = str(fd, 'listing_id', 40);
+  await sb.from('availability').delete().eq('id', id);
+  revalidatePath(`/partner/listings/${listing}`);
+}
+
+export async function reportOffPlatform(_p: FormResult, fd: FormData): Promise<FormResult> {
+  const { viewer, partner } = await requirePartner();
+  const enquiry_ref = str(fd, 'enquiry_ref', 120), confirmed_on = str(fd, 'confirmed_on', 10), currency = str(fd, 'currency', 3);
+  const gross = toMinor(str(fd, 'gross', 20)), pass = toMinor(str(fd, 'pass_through', 20) || '0');
+  if (enquiry_ref.length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(confirmed_on)) return err('Add the enquiry reference and the date you confirmed it.');
+  if (gross == null || pass == null || pass > gross) return err('Check the amounts: park fees can’t exceed the total.');
+  const { error } = await supabaseAdmin().from('offplatform_reports').insert({ partner_id: partner.id, enquiry_ref, confirmed_on, currency, gross_minor: gross, pass_through_minor: pass, note: str(fd, 'note', 2000) || null, created_by: viewer.id });
+  if (error) return err('We couldn’t save the report.');
+  await audit(viewer.id, 'report', 'offplatform_reports', partner.id, { enquiry_ref });
+  revalidatePath('/partner/earnings');
+  return okMsg('Reported. We’ll issue a commission invoice for it.');
+}
+
+export async function decideBooking(fd: FormData): Promise<void> {
+  const { viewer } = await requirePartner();
+  const { decideRequest } = await import('@/lib/commerce/bookings');
+  await decideRequest(viewer.id, str(fd, 'id', 40), fd.get('accept') === '1');
+  revalidatePath('/partner/bookings');
+}
+
+export async function completeBooking(fd: FormData): Promise<void> {
+  const { viewer } = await requirePartner();
+  const { markCompleted } = await import('@/lib/commerce/bookings');
+  await markCompleted(viewer.id, str(fd, 'id', 40), false);
+  revalidatePath('/partner/bookings');
+}
