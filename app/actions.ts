@@ -27,3 +27,40 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
     message: kind === 'newsletter' ? 'You’re on the list. The first letter arrives when we publish it — nothing before.' : 'Thank you — we’ll write to you when this opens. Nothing else.',
   };
 }
+
+export type PlanState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name' | 'where', string>> };
+const MARKETS = ['kenya', 'tanzania', 'zanzibar', 'uganda', 'rwanda'];
+const one = (fd: FormData, k: string, max = 80) => String(fd.get(k) ?? '').trim().slice(0, max);
+
+/** Trip request from /plan. Stored as an enquiry with the trip details as a readable message. */
+export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanState> {
+  if (fd.get('company')) return { status: 'ok', message: 'Thank you.' };
+  const where = fd.getAll('where').map(String).filter((w) => MARKETS.includes(w));
+  const interests = fd.getAll('interest').map((s) => String(s).slice(0, 40)).slice(0, 12);
+  const email = one(fd, 'email', 200);
+  const name = one(fd, 'name');
+  const consent = fd.get('consent') === 'on';
+  const fieldErrors: PlanState['fieldErrors'] = {};
+  if (!name) fieldErrors.name = 'Tell us your name so we know who to reply to';
+  if (!EMAIL.test(email)) fieldErrors.email = 'Enter an email address like name@example.com';
+  if (!where.length && !fd.get('unsure')) fieldErrors.where = 'Choose at least one place, or tick “Not sure yet”';
+  if (!consent) fieldErrors.consent = 'Please confirm we may email you about your trip';
+  if (Object.keys(fieldErrors).length) return { status: 'error', fieldErrors };
+
+  const lines = [
+    `Where: ${where.length ? where.join(', ') : 'Not sure yet'}${one(fd, 'place') ? ` (from ${one(fd, 'place')})` : ''}`,
+    `When: ${one(fd, 'month') || 'Flexible'} ${one(fd, 'year')}`.trim(),
+    `Length: ${one(fd, 'length') || 'Not sure'}`,
+    `Travellers: ${one(fd, 'adults') || '?'} adults, ${one(fd, 'children') || '0'} children`,
+    `Interests: ${interests.join(', ') || 'None chosen'}`,
+    `Budget per person: ${one(fd, 'budget') || 'Not given'}`,
+    '',
+    one(fd, 'message', 2000),
+  ];
+  const { stored } = await storeSubmission({
+    kind: 'enquiry', topic: `plan:${where.join('+') || 'unsure'}`, email, name, message: lines.join('\n').trim(), consent,
+    consentText: one(fd, 'consent_text', 300) || 'Email me about my trip.', at: new Date().toISOString(),
+  });
+  if (!stored) return { status: 'error', message: 'We couldn’t send that just now. Please try again in a moment.' };
+  return { status: 'ok', message: `Thank you, ${name}. A person will read your request and reply by email. Nothing is booked until you decide.` };
+}

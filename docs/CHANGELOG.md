@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.0 — Stage 3: all country guides, 26 destination pages, seasons and trip planning (Dec 2026)
+
+### Added
+- **Country guides for Tanzania, Zanzibar, Uganda and Rwanda** at `/destinations/{market}`, on one shared template (`components/guide/CountryGuide.tsx`, content in `lib/guides/*.ts`). Each has its own map (Natural Earth outline), places grouped by region, a month-by-month season strip, a "Before you go" band with official sources checked 10 December 2026, FAQs and JSON-LD. Kenya moved onto the same template with no visual change.
+- **26 destination pages** at `/destinations/{market}/{place}` (`components/guide/PlacePage.tsx`, content in `lib/guides/places.ts`): what to do, getting there with the place highlighted on the map, the country's month strip, places to pair it with, sample listings and sources. Destinations can be saved and now appear on `/saved`.
+- **`/destinations`**: the five guides as large photo panels, then every place by country.
+- **`/seasons`**: pick a month to see the season in each of the five places, plus sourced highlights worth planning around.
+- **`/plan`**: a four-step trip request (where, when, who and interests, contact). Requests are saved to Supabase as enquiries with the trip details; links from guides and destination pages pre-fill the country and place.
+- **Supabase**: project `eadiscover` (eu-west-3) with 17 tables, row-level security on all of them, and four migrations in `supabase/migrations`. All forms now save there when the keys are set (they are, on Vercel).
+- **Photography**: nine new licensed photos for Tanzania, Uganda and Rwanda (Unsplash licence, credited in `docs/asset-register.csv`).
+- Sitemap now lists the guides, destinations, `/destinations`, `/seasons` and `/plan`.
+
+### Checks
+- axe: 0 issues across 21 pages at desktop and phone widths.
+- The trip form was submitted end to end and the row checked in Supabase, then the test row was deleted.
+
 ## 0.4.2 — Lighter background and the dhow hero (Dec 2026)
 
 ### Changed

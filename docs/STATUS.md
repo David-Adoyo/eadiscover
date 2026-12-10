@@ -1,5 +1,17 @@
 # Status — Stage 3 started: Kenya guide ready for review
 
+## Stage 3 progress (v0.5.0, 10 Dec 2026)
+
+**Done:** all five country guides; 26 destination pages; `/destinations`; `/seasons`; `/plan` (saves to Supabase); saved destinations; Supabase schema with RLS and keys on Vercel (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`).
+
+**Supabase advisors:** security advisor clean. Performance advisor: 30 "multiple permissive policies" warnings accepted to keep policies readable; "unused index" notes are expected while the database is empty.
+
+**Still "opening soon" (need partners, owner input or later stages):** experiences and categories (no verified partners yet), journeys, stories (drafts in review), local experts, celebrations, partners, trust, responsible travel, about, contact, FAQs, moments, account, legal pages.
+
+**Needs an editorial check before launch:** the destination text in `lib/guides/places.ts` and the guide content were written from official and operator sources plus general knowledge, and should be read by someone who knows each place. Season sources for Tanzania, Zanzibar, Uganda and Rwanda are tour operators, not official agencies. Gorilla permit prices come from an operator page citing UWA and RDB; confirm against UWA and RDB directly. Entry, insurance and health rules change often.
+
+**Next (Stage 4):** sign-in with Supabase Auth, traveller accounts with saves across devices, partner sign-up and verification, an admin view of enquiries, and the Moments flow.
+
 ## Colour and hero update (v0.4.2, 10 Dec 2026)
 
 - Page background lightened to warm ivory (#FDFCF9); sand kept for cards and bands.
