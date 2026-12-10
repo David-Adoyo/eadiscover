@@ -193,7 +193,7 @@ export function HeroSwitcher({ slides, initialTime, frozen }: { slides: HeroSlid
         {/* Inset story card */}
         <div className="absolute inset-x-0 bottom-0 z-40 px-[calc(var(--gutter)+0.75rem)] pb-4 md:pb-6">
           <div key={s.key} className="max-w-[27rem] animate-rise rounded-[18px] bg-ivory-50 p-4 sm:p-5 text-forest-900 shadow-[0_24px_60px_-24px_rgba(15,30,27,0.6)] md:p-6">
-            <p className="text-[0.8125rem] font-medium text-stone-600" suppressHydrationWarning>{i0(active, s.eyebrow, time)}</p>
+            <p className="text-[0.8125rem] font-medium text-stone-600" suppressHydrationWarning>{i0(active, s.eyebrow)}</p>
             <p className="mt-1.5 text-[1rem] font-medium leading-snug tracking-[-0.01em] sm:mt-2 md:text-[1.1875rem]">{s.line}</p>
             <div className="mt-3 flex gap-2 sm:mt-4">
               <Link href={s.href} className="press group/btn inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[var(--radius-btn)] bg-forest-900 px-3.5 text-[0.875rem] sm:px-4 font-medium text-ivory-50 transition-colors hover:bg-forest-800">
@@ -209,4 +209,4 @@ export function HeroSwitcher({ slides, initialTime, frozen }: { slides: HeroSlid
   );
 }
 
-const i0 = (active: number, eyebrow: string, time: string) => (active === 0 ? `Live · ${time} in Nairobi` : eyebrow);
+const i0 = (active: number, eyebrow: string) => (active === 0 ? 'Zanzibar, Tanzania' : eyebrow);
