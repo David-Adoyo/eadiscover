@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1 — Kenya photo shows Kenyan wildlife (Dec 2026)
+
+- The Kenya photo on the homepage hero, menus and destination grids is now red-dusted elephants at a Tsavo waterhole, with a tall crop for phones. It replaces the Amboseli view of Kilimanjaro, which sits in Tanzania. The Amboseli card keeps its own Kilimanjaro view, since that is the real view from Amboseli.
+- Kenya's one-line description now reads "Red-dusted elephants in Tsavo, the great herds of the Mara and a coast where Swahili history meets the reef."
+
 ## 0.8.0 — Editorial redesign: cinematic hero, new type, varied sections (Dec 2026)
 
 - **Type:** display headings are now Instrument Serif (SIL Open Font License, `app/fonts/INSTRUMENT-SERIF-OFL.txt`), roman and italic from one family, set larger. Inter Tight and Cormorant are no longer loaded.

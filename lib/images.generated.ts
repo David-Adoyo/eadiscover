@@ -229,7 +229,12 @@ export const img = {
     "credit": "Evans Dims",
     "ref": "https://unsplash.com/photos/9aIS6zFni5w",
     "location": "Mgeno Wildlife Conservancy, Tsavo, Kenya",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAgEAABAgUFAAAAAAAAAAAAAAAAAQIDBBEhJAUSFJHR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwC/H1B8NubtteiEFkZmq58XpfQBQn//2Q=="
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAGAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAgEAABAgUFAAAAAAAAAAAAAAAAAQIDBBEhJAUSFJHR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwC/H1B8NubtteiEFkZmq58XpfQBQn//2Q==",
+    "portrait": {
+      "src": "/images/destinations/kenya/tsavo-elephants-waterhole-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "keNairobi": {
     "src": "/images/destinations/kenya/nairobi-national-park-giraffe-skyline.jpg",

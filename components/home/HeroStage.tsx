@@ -6,7 +6,7 @@ import { HeroSwitcher, type HeroSlide } from './HeroSwitcher';
 
 /** The opening photograph, the same at every hour: a dhow sailing home off Zanzibar at sunset. */
 const heroDhow = { image: 'xpDhow' as ImageId, position: '50% 50%', line: 'Off Zanzibar, a dhow sails home on the evening wind.' };
-const marketPos: Partial<Record<string, string>> = { kenya: '50% 45%', tanzania: '50% 50%', zanzibar: '50% 50%', uganda: '50% 30%', rwanda: '50% 60%' };
+const marketPos: Partial<Record<string, string>> = { kenya: '50% 55%', tanzania: '50% 50%', zanzibar: '50% 50%', uganda: '50% 30%', rwanda: '50% 60%' };
 
 const thumbOf = (id: ImageId) => { const i = img[id]; return { src: i.src, width: i.width, height: i.height }; };
 

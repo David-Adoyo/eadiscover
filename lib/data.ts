@@ -22,8 +22,8 @@ export type Market = {
 
 export const markets: Market[] = [
   {
-    slug: 'kenya', name: 'Kenya', kind: 'country', label: 'Kenya', image: 'kenya', href: '/destinations/kenya',
-    line: 'Big-sky savannah, elephants beneath Kilimanjaro and a coast where Swahili history meets the reef.',
+    slug: 'kenya', name: 'Kenya', kind: 'country', label: 'Kenya', image: 'keTsavo', href: '/destinations/kenya',
+    line: 'Red-dusted elephants in Tsavo, the great herds of the Mara and a coast where Swahili history meets the reef.',
     bestFor: ['Safari', 'Coast', 'Culture'],
     topDestinations: [
       { name: 'Maasai Mara', slug: 'maasai-mara', image: 'keMaraLion' }, { name: 'Amboseli', slug: 'amboseli', image: 'kenya' },
