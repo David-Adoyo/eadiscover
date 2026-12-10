@@ -9,9 +9,12 @@ import { MomentsSection } from '@/components/home/Moments';
 import { SectionHead } from '@/components/ui/SectionHead';
 import { site } from '@/config/site';
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   await connection(); // render per request so the Living Hero matches the real time in East Africa
   const now = new Date();
+  // Review aid: /?hero=dawn|day|golden|night previews each Living Hero state.
+  const h = (await searchParams).hero;
+  const force = h === 'dawn' || h === 'day' || h === 'golden' || h === 'night' ? h : undefined;
   const eatMonth = new Date(now.getTime() + 3 * 3600_000).getUTCMonth() + 1;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -23,7 +26,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero now={now} />
+      <Hero now={now} force={force} />
       <ExploreMarkets />
       <ExperienceMosaic />
       <section aria-labelledby="seasons-title" className="on-dark section bg-forest-900 text-ivory-50">

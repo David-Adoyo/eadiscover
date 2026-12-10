@@ -132,14 +132,15 @@ const searchIcon = <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stro
 export function MobileSearch() {
   const { q, setQ, submit } = useQuery();
   const [sheet, setSheet] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const close = useCallback(() => setSheet(false), []);
   return (
     <>
-      <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className="press flex min-h-14 w-full items-center gap-3 rounded-[4px] bg-ivory-50 px-4 text-left text-forest-900 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]">
+      <button type="button" onClick={() => { setMounted(true); setSheet(true); }} onPointerEnter={() => setMounted(true)} aria-haspopup="dialog" className="press flex min-h-14 w-full items-center gap-3 rounded-[4px] bg-ivory-50 px-4 text-left text-forest-900 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]">
         {searchIcon}
         <span className="flex-1"><span className="block text-[0.9375rem] font-medium">Where to?</span><span className="block text-[0.8125rem] text-stone-600">Anywhere · Any month · 2 adults</span></span>
       </button>
-      <Sheet open={sheet} onClose={close} label="Search" full>
+      {mounted && <Sheet open={sheet} onClose={close} label="Search" full>
         <form role="search" onSubmit={(e) => { e.preventDefault(); close(); submit(); }} className="flex min-h-full flex-col px-6 pb-6">
           <div className="flex items-center justify-between">
             <p className="display text-[2rem]">Where <em>to?</em></p>
@@ -159,7 +160,7 @@ export function MobileSearch() {
             <button type="submit" className="press flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[3px] bg-forest-900 font-medium text-ivory-50">{searchIcon} Search</button>
           </div>
         </form>
-      </Sheet>
+      </Sheet>}
     </>
   );
 }

@@ -21,7 +21,7 @@ async function write(pipeline, rel) {
   return { src: '/images/' + rel + '.jpg', width: info.width, height: info.height, bytes: info.size };
 }
 async function blur(buf) {
-  const b = await sharp(buf).resize(20).jpeg({ quality: 50 }).toBuffer();
+  const b = await sharp(buf).resize(10).blur(0.4).jpeg({ quality: 40 }).toBuffer();
   return 'data:image/jpeg;base64,' + b.toString('base64');
 }
 

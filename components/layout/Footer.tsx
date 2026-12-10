@@ -57,7 +57,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p aria-hidden className="display pointer-events-none select-none whitespace-nowrap px-[var(--gutter)] pb-4 text-[clamp(4rem,15vw,16rem)] leading-[0.8] text-ivory-50/[0.06]">East Africa <em>Discover</em></p>
+      <div aria-hidden className="footer-mark display pointer-events-none select-none whitespace-nowrap px-[var(--gutter)] pb-6 text-center text-[min(11.6vw,13.5rem)] leading-[0.85] text-ivory-50/[0.06]" />
     </footer>
   );
 }

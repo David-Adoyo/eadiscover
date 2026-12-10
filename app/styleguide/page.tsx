@@ -60,7 +60,7 @@ export default function Styleguide() {
             <div key={name} className="grid grid-cols-[6rem_1fr] items-center gap-4">
               <p className="font-medium text-forest-900">{name}</p>
               <ul className="grid grid-cols-10 overflow-hidden rounded-[3px]">
-                {hexes.map((h, i) => <li key={h} className="h-16 p-2 text-[0.625rem] leading-tight" style={{ background: h, color: contrast('#252724', h) > 4.5 ? '#252724' : '#F9F7F2' }}>{steps[i]}<br />{h}</li>)}
+                {hexes.map((h, i) => <li key={h} className="h-16 p-2 text-[0.625rem] leading-tight" style={{ background: h, color: contrast('#000000', h) >= contrast('#FFFFFF', h) ? '#000000' : '#FFFFFF' }}>{steps[i]}<br />{h}</li>)}
               </ul>
             </div>
           ))}
@@ -72,7 +72,7 @@ export default function Styleguide() {
           <thead className="text-stone-600"><tr><th className="py-2 font-medium">Sample</th><th className="font-medium">Text</th><th className="font-medium">Background</th><th className="font-medium">Ratio</th><th className="font-medium">Grade</th></tr></thead>
           <tbody>
             {pairs.map(([fn, f, bn, b]) => { const r = contrast(f, b); return (
-              <tr key={fn + bn} className="border-t border-forest-900/10"><td className="py-2"><span className="inline-block rounded-[2px] px-3 py-1" style={{ color: f, background: b }}>Aa Kigali</span></td><td>{fn}</td><td>{bn}</td><td className="tabular-nums">{r.toFixed(2)}:1</td><td className={grade(r) === 'Fail' || fn.includes('decorative') ? 'text-error' : ''}>{grade(r)}{fn.includes('decorative') ? ' — never for text' : ''}</td></tr>
+              <tr key={fn + bn} className="border-t border-forest-900/10"><td className="py-2">{fn.includes('decorative') ? <span aria-hidden className="inline-flex h-7 w-24 items-center justify-center rounded-[2px]" style={{ background: b }}><span className="h-1 w-14 rounded-full" style={{ background: f }} /></span> : <span className="inline-block rounded-[2px] px-3 py-1" style={{ color: f, background: b }}>Aa Kigali</span>}</td><td>{fn}</td><td>{bn}</td><td className="tabular-nums">{r.toFixed(2)}:1</td><td className={grade(r) === 'Fail' || fn.includes('decorative') ? 'text-error' : ''}>{grade(r)}{fn.includes('decorative') ? ' — never for text' : ''}</td></tr>
             ); })}
           </tbody>
         </table>

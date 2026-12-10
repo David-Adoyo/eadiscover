@@ -13,8 +13,8 @@ export function Celebrate() {
     <section aria-labelledby="celebrate-title" className="section bg-sand-100">
       <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div data-reveal className="relative lg:col-span-7">
-          <div className="relative aspect-[4/3.6] overflow-hidden rounded-[4px] bg-sand-200 lg:aspect-[4/4.2]">
-            <Photo id="celebrations" sizes="(min-width:1024px) 56vw, 100vw" position="35% 50%" />
+          <div className="relative aspect-[4/3.4] overflow-hidden rounded-[4px] bg-sand-200 lg:aspect-[4/3.6]">
+            <Photo id="celebrations" sizes="(min-width:1024px) 80vw, 140vw" position="85% 100%" className="origin-bottom-right scale-[1.4]" />
           </div>
           <p className="mt-3 text-[0.8125rem] text-stone-600">Breakfast laid out on open grassland.</p>
         </div>
@@ -39,10 +39,10 @@ export function Celebrate() {
   );
 }
 
-const expertFields = [
-  { region: 'Maasai Mara, Kenya', speciality: 'Big-cat behaviour and photography', langs: 'English · Kiswahili · Maa' },
-  { region: 'Bwindi, Uganda', speciality: 'Gorilla trekking and forest birds', langs: 'English · Rukiga' },
-  { region: 'Stone Town, Zanzibar', speciality: 'Swahili architecture and food', langs: 'English · Kiswahili' },
+const expertFields: { region: string; speciality: string; langs: string; image: 'xpBalloon' | 'uganda' | 'xpStoneTown' }[] = [
+  { image: 'xpBalloon', region: 'Maasai Mara, Kenya', speciality: 'Big-cat behaviour and photography', langs: 'English · Kiswahili · Maa' },
+  { image: 'uganda', region: 'Bwindi, Uganda', speciality: 'Gorilla trekking and forest birds', langs: 'English · Rukiga' },
+  { image: 'xpStoneTown', region: 'Stone Town, Zanzibar', speciality: 'Swahili architecture and food', langs: 'English · Kiswahili' },
 ];
 
 export function ExpertsPreview() {
@@ -50,14 +50,18 @@ export function ExpertsPreview() {
     <section aria-labelledby="experts-title" className="section">
       <div className="wrap">
         <SectionHead id="experts-title" eyebrow="Meet the local experts" title="The guide *is the journey*." intro="Guides, trackers, skippers and hosts who have spent their lives in these places. We’re onboarding our first partners now — this is a preview of how they’ll appear." link={{ href: '/partners', label: 'Are you a guide? Apply' }} />
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        <ul tabIndex={0} aria-label="Preview of expert profiles" className="snap-row -mx-[var(--gutter)] mt-14 auto-cols-[80%] gap-4 px-[var(--gutter)] scroll-px-[var(--gutter)] md:mx-0 md:grid md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
           {expertFields.map((e, i) => (
             <li key={e.region} data-reveal style={{ ['--i' as string]: i }} className={i === 1 ? 'md:mt-16' : ''}>
               <article className="relative" aria-label={`Preview card: expert in ${e.region}`}>
-                <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[4px] border border-dashed border-forest-900/25 bg-sand-100">
-                  <svg viewBox="0 0 120 120" className="h-24 w-24 text-forest-900/20" aria-hidden><circle cx="60" cy="44" r="22" fill="currentColor" /><path d="M18 112c4-24 22-38 42-38s38 14 42 38Z" fill="currentColor" /></svg>
-                  <Badge tone="outline" className="absolute left-3 top-3 bg-ivory-50">Preview</Badge>
-                  <p className="absolute inset-x-6 bottom-6 text-center text-[0.8125rem] text-stone-600">Portrait appears with the expert’s consent</p>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-forest-900">
+                  <div className="absolute inset-0 opacity-60 grayscale-[35%]"><Photo id={e.image} sizes="(min-width:768px) 31vw, 100vw" alt="" /></div>
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/30 to-forest-950/10" />
+                  <Badge tone="glass" className="absolute left-3 top-3">Preview</Badge>
+                  <div className="absolute inset-x-6 bottom-6 text-ivory-50">
+                    <span className="grid h-14 w-14 place-items-center rounded-full border border-ivory-50/50"><svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8c.9-3.4 4-5.5 7.5-5.5s6.6 2.1 7.5 5.5" /></svg></span>
+                    <p className="mt-3 text-[0.8125rem] text-ivory-50/85">Their portrait appears here, with their consent.</p>
+                  </div>
                 </div>
                 <div className="mt-4">
                   <p className="display text-[1.625rem] leading-none text-forest-900">Name of expert</p>
@@ -116,9 +120,9 @@ export function Stories() {
             <h3 className="display mt-3 max-w-[22ch] text-display-sm text-forest-900"><span className="link-underline">{lead.title}</span></h3>
             <p className="mt-3 max-w-xl text-stone-600">{lead.dek}</p>
           </Link>
-          <div className="grid gap-10 lg:col-span-5">
+          <div className="grid content-start gap-8 lg:col-span-5">
             {rest.map((s, i) => (
-              <Link key={s.slug} href={`/stories/${s.slug}`} data-reveal style={{ ['--i' as string]: i + 1 }} className="group grid grid-cols-5 gap-5">
+              <Link key={s.slug} href={`/stories/${s.slug}`} data-reveal style={{ ['--i' as string]: i + 1 }} className="group grid grid-cols-5 gap-5 border-t border-forest-900/12 pt-8 first:border-0 first:pt-0">
                 <div className="relative col-span-2 aspect-[4/5] overflow-hidden rounded-[4px] bg-sand-200">
                   <Photo id={s.image} sizes="(min-width:1024px) 16vw, 40vw" className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-premium)] group-hover:scale-[1.04]" />
                 </div>
@@ -175,8 +179,8 @@ export function TrustAndResponsibility() {
 export function PartnerInvite() {
   return (
     <section aria-labelledby="partner-title" className="on-dark relative isolate overflow-hidden bg-forest-950 text-ivory-50">
-      <div className="absolute inset-0 -z-10 opacity-45"><Photo id="zebras" sizes="100vw" alt="" /></div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950 via-forest-950/85 to-forest-950/30" />
+      <div className="absolute inset-0 -z-10 opacity-80"><Photo id="zebras" sizes="100vw" alt="" position="70% 60%" /></div>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950 via-forest-950/80 to-forest-950/10" />
       <div className="wrap section grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <p data-reveal className="eyebrow flex items-center gap-3 text-ochre-500"><span className="h-px w-8 bg-ochre-500" aria-hidden />For guides, camps and operators</p>

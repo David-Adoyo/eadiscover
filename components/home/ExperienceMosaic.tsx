@@ -9,7 +9,7 @@ export function ExperienceMosaic() {
   const Tile = ({ c, n, tall }: { c: (typeof categories)[number]; n: number; tall?: boolean }) => (
     <Link href={`/experiences/${c.slug}`} className="group relative block overflow-hidden rounded-[4px] bg-sand-200">
       <div className={tall ? 'aspect-[4/5]' : 'aspect-[4/3.4]'}>
-        <Photo id={c.image} sizes="(min-width:1024px) 31vw, 80vw" className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-premium)] group-hover:scale-[1.045]" />
+        <Photo id={c.image} sizes="(min-width:1024px) 31vw, 80vw" position={c.slug === 'celebrations' ? '70% 100%' : undefined} className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-premium)] group-hover:scale-[1.045]" />
       </div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest-950/70 via-forest-950/5 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ivory-50 md:p-6">

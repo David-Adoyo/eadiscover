@@ -1,0 +1,146 @@
+# Status — Stages 0–2 complete, paused for homepage approval
+
+_Last updated: 10 Dec 2026_
+
+## Stage 0 — Audit
+- The repository was empty (no commits, code, database or integrations), so nothing existing needed preserving. Built fresh on the brief's preferred stack.
+- Scope: Kenya, Tanzania, Uganda and Rwanda, with Zanzibar modelled as a featured region of Tanzania (`kind: 'featured-region', parent: 'tanzania'`) and always labelled "Zanzibar, Tanzania". Burundi does not appear anywhere.
+- Benchmark craft notes: `docs/benchmark-notes.md`.
+- Risks:
+  - The network policy blocks the image CDNs. Photos were captured from Unsplash photo pages through Firecrawl and cropped locally.
+  - Supabase is not yet connected, so forms write to `./data/*.ndjson`.
+  - Four owner-supplied photos have unconfirmed licences.
+
+## Stage 1 — Brand and design foundation
+- **Logo:** three original directions. A · Horizon is recommended and in use; B · Waypoint and C · Meridian are alternatives. Rationale is on `/styleguide`. No continent shapes or animal marks.
+- **Tokens:** defined in `app/globals.css` and shown on `/styleguide`, where contrast is computed live.
+- **Measured contrast (WCAG 2.x):**
+
+| Pair | Ratio |
+|---|---|
+| charcoal-900 on ivory-50 | 14.07:1 |
+| forest-900 on ivory-50 | 13.59:1 |
+| stone-600 on ivory-50 | 5.81:1 |
+| ochre-700 on ivory-50 | 5.48:1 |
+| ochre-700 on sand-100 | 5.08:1 |
+| stone-600 on sand-100 | 5.39:1 |
+| ivory-50 on forest-900 | 13.59:1 |
+| ochre-500 on forest-900 | 4.90:1 |
+| forest-950 on ochre-500 (ochre buttons) | 5.79:1 |
+| error on ivory-50 | 6.13:1 |
+| ochre-500 on ivory-50 | **2.77:1 — decorative only, never used for text** |
+
+- **Motion:** the tokens from Section 5.2 are in CSS. Sheet springs use stiffness 170 and damping 26. Under `prefers-reduced-motion`, all motion collapses to near-instant.
+- **Fonts:** Cormorant Garamond (300/400/500 plus italics) and Inter variable. Both are self-hosted under the SIL OFL, with the licences in `app/fonts/`. The display face is set in one variable (`--font-display`), so `{{PREMIUM_FONT_LICENCE}}` can be swapped in one place.
+
+## Stage 2 — Flagship homepage
+All 15 sections of Section 8 are built. Moments (9b) is deliberately hidden: no approved traveller moments exist yet.
+
+**Every link goes somewhere real.**
+- **Real pages:** `/search` (typeahead → results), `/saved` (local saves), `/credits`, `/styleguide`.
+- **Opening-soon pages:** 65 pages built from `lib/stubs.ts`, each with a working form. All are `noindex`.
+
+**Honesty measures.**
+- **Listings:** all are labelled "Sample listing" (`isDemo: true`), show no price ("Price set by partner") and show "Pending verification".
+- **Expert profiles:** shown as a labelled preview with no invented people.
+- **Stories:** labelled "Draft".
+- **Statistics, reviews and partners:** none appear.
+- **Seasons:** every pick cites its source.
+
+## Quality gates
+
+### Performance and accessibility
+Measured against the production build on localhost with Lighthouse 12 (default mobile throttling):
+
+| Metric | Mobile | Desktop | Budget |
+|---|---|---|---|
+| Performance | 97 (runs: 95, 96, 97) | 100 | ≥ 90 |
+| Accessibility | 100 | 100 | 100 |
+| Best practices | 100 | 100 | ≥ 95 |
+| SEO | 100 | 100 | 100 |
+| LCP | 1.1 s | 0.3 s | ≤ 2.0 s |
+| CLS | 0 | 0 | ≤ 0.05 |
+| TBT | 210 ms | 0 ms | — |
+| JS transferred | 176 KB (≈164 KB gzipped module JS) | same | ≤ 170 KB |
+| Hero image on mobile | AVIF at 390–828 px, < 60 KB | — | ≤ 200 KB |
+
+- **JS budget:** about 117 KB of the JavaScript is the Next.js and React runtime. The sheet and Motion code (~50 KB) loads only when a sheet is first opened.
+- **Caveat:** these are lab numbers. Field (CrUX) data will exist only after deployment.
+- **axe-core** (WCAG 2.2 AA plus best practice): 0 violations on 11 page and viewport combinations: home at 390 and 1440, country hub, category, sample listing, search, saved, style guide, partners, credits and 404.
+
+### Self-critique — round 1 (fixed)
+1. Dawn hero headline sat on top of the balloon. Fixed with per-state text alignment (dawn aligns right).
+2. Mobile secondary CTA ignored its `hidden` class and pushed the search bar down. Fixed.
+3. Seasons grid left an empty fourth cell in months with three picks. Columns now follow the number of picks.
+4. Celebrations image showed mostly sky. Recropped to the breakfast table.
+5. Expert preview cards read as empty grey templates. They now use regional imagery, a Preview badge and a consent note.
+6. Journey map: "Maasai Mara" collided with the Nairobi label, and the Kigali → Bwindi curve looped. Labels and curves redrawn.
+7. Stories side column had a large dead gap. Items now pack to the top, with rules between them.
+8. Partner section background was nearly invisible. Image raised to 80% opacity with a directional scrim.
+9. Footer wordmark was clipped at the right edge. It now fits the width at any size.
+10. Search sheet opened beneath the header, trapped by the hero's stacking context. Now rendered in a portal.
+11. Map labels were unreadable on mobile. Responsive SVG type added.
+12. Expert previews stacked into a very long column on mobile. Now a snap carousel.
+
+### Self-critique — round 2 (fixed)
+1. Header wrapped at 1024 px. The full desktop nav now starts at 1280 px, with the menu sheet below that.
+2. Mobile JS was over budget because Motion loaded eagerly. Sheets now load on first intent (hover or tap).
+3. The image manifest, with 30 blur placeholders, was shipped in client JS. Menu thumbnails are now passed from the server.
+4. Blur placeholders were 20 px, which bloated the HTML. Reduced to 10 px.
+5. Footer ghost wordmark failed axe contrast. Now drawn with CSS generated content.
+6. Style-guide swatch labels failed contrast. Labels now pick the higher-contrast colour, and the ochre-on-ivory row is a swatch rather than text.
+7. Expert carousel was not keyboard-focusable. Fixed.
+8. Previewing hero states showed the wrong sentence. The forced state now drives its own line.
+
+**Deliverables:**
+- Screenshots: `docs/screenshots/stage-2/` (390, 768, 1024, 1440 and 1920 px; fold and full page).
+- Mobile interaction recording: `docs/screenshots/stage-2/mobile-interactions.webm` (search sheet with typeahead, scroll, save, menu sheet).
+
+## Photography
+30 images in `/public/images` (39 files including portrait crops, 8.9 MB of masters). Formats are served by `next/image`. The full register is `docs/asset-register.csv`.
+
+**Unsplash (26 images):** used under the Unsplash License and credited on `/credits`.
+
+**Owner-supplied (4 images), licence to be confirmed by the owner:**
+
+| File | Used for |
+|---|---|
+| `hero/golden/elephants-golden-grass-silhouettes` | Golden-hour hero |
+| `destinations/zanzibar/zanzibar-reef-jetty-aerial` | Zanzibar card |
+| `experiences/wildlife/elephant-herd-dust-track` | Wildlife tile |
+| `experiences/mountains/kilimanjaro-summit-above-cloud` | Mountains tile |
+
+**Location notes:**
+- Where a source gave no location (silverback, elephants at sunset, misty hills), the alt text claims none.
+- The Zanzibar aerial appears to show a specific resort, so confirm before launch that there is no implied partnership.
+- "Above the crater rim" uses an image found while searching for Ngorongoro. Verify the location before publishing the story.
+
+## Unresolved owner placeholders
+- **Site and company:** `{{DOMAIN}}`, `{{COMPANY_LEGAL_NAME}}`, `{{CONTACT_EMAIL}}`, `{{WHATSAPP_NUMBER}}`, `{{SUPPORT_HOURS}}`, `{{SOCIAL_HANDLES}}`.
+- **Integrations:** `{{NEWSLETTER_PROVIDER}}`, `{{MAPS_PROVIDER_KEY}}`, `{{PAYMENT_PROVIDERS}}`.
+- **Partners:** `{{PARTNER_RESPONSE_SLA}}`, `{{PARTNER_TERMS_URL}}`, `{{FOUNDING_PARTNER_COUNT}}`.
+- **Brand:** `{{RESPONSIBLE_TRAVEL_COMMITMENTS}}`, `{{PREMIUM_FONT_LICENCE}}`.
+- **Moments:** `{{MOMENTS_MAX_PHOTOS}}`, `{{MOMENTS_MIN_TO_DISPLAY}}`, `{{MOMENTS_EMAIL_DELAY}}`, `{{MOMENTS_REMOVAL_SLA}}`, `{{MOMENTS_TERMS_URL}}`.
+- **Not yet referenced in code:** `{{FOUNDING_RATE_NOTICE_DAYS}}`, `{{PROCESSING_FEE_POLICY}}`, `{{OFFPLATFORM_REPORTING_DAYS}}`, `{{COMMISSION_TAX_RULES}}`, `{{DATE}}` (Stages 4–5).
+
+How the UI handles them meanwhile:
+- Contact details and social links stay hidden and "Contact us" links to `/contact`.
+- The © line shows the brand name.
+- The responsible-travel section says commitments are coming.
+
+## Known limitations
+- **Forms:** submissions are stored in `./data/*.ndjson`. Hosts without a writable disk (for example Vercel) will show an honest error until Supabase is connected in Stage 4. No newsletter is sent until `{{NEWSLETTER_PROVIDER}}` is chosen.
+- **Seasons sources:** these are reputable operator and guide pages, not official park authorities. They need an editorial review before launch.
+- **No live deployment yet.** Vercel access is available but was not used without approval.
+- **View Transitions** (card → hero morph) are deferred to Stage 3, when detail pages exist.
+- **Journey map:** labels touch the route line in places at 1440 px. Minor, and it will be refined with the Stage 3 composer map.
+- **Header icons:** the Account icon links to an honest "coming soon" page; sign-in arrives in Stage 4.
+
+## Proposed Stage 3 plan
+1. Prove the **Kenya** country hub and the **Maasai Mara** destination page to full quality: editorial long-form, seasons, sample listings, a map in the brand style, and moments strips (hidden until real). Get approval, then roll out to Tanzania, Zanzibar, Uganda and Rwanda.
+2. Experience category and detail pages: three booking modes shown as enquiry-only, a sticky mobile action bar, View Transitions from card to hero.
+3. A full `/seasons` page, with sources reviewed by an editor.
+4. Stories: an article template, and three pieces taken from draft to published (written with, or reviewed by, local experts).
+5. Search filters in a bottom sheet, and maps (needs `{{MAPS_PROVIDER_KEY}}`).
+6. Journey Composer entry: a route builder that sends a tailor-made enquiry.
+7. Supabase schema for markets, destinations, experiences, partners, enquiries and newsletter consent, with RLS. Move form storage there.

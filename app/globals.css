@@ -138,6 +138,8 @@
   .snap-row { display: grid; grid-auto-flow: column; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .snap-row::-webkit-scrollbar { display: none; }
   .snap-row > * { scroll-snap-align: start; }
+  /* Decorative wordmark drawn with generated content so it never enters the accessibility tree */
+  .footer-mark::before { content: 'East Africa Discover'; }
   .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 
   /* Reveal on scroll: progressive enhancement, content visible without JS */

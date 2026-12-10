@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
-import { Photo } from '@/components/ui/Photo';
+import { Thumb, type ThumbData } from '@/components/ui/Thumb';
 import { categories, markets, primaryNav } from '@/lib/data';
 import { useSaved } from '@/lib/saved';
 
@@ -22,13 +22,14 @@ const Svg = ({ k }: { k: keyof typeof Icon }) => (
 
 const SOLID = ['/search', '/saved', '/styleguide', '/credits', '/legal', '/account'];
 
-export function Header() {
+export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
   const path = usePathname();
   const overlay = !SOLID.some((p) => path.startsWith(p));
   const [solid, setSolid] = useState(!overlay);
   const [hidden, setHidden] = useState(false);
   const [mega, setMega] = useState<null | 'destinations' | 'experiences'>(null);
   const [menu, setMenu] = useState(false);
+  const [menuMounted, setMenuMounted] = useState(false); // load the sheet code only when first needed
   const { list } = useSaved();
   const closeT = useRef<ReturnType<typeof setTimeout>>(undefined);
   const lastY = useRef(0);
@@ -72,7 +73,7 @@ export function Header() {
             <Logo className="[&_span]:text-[1.3rem] sm:[&_span]:text-[1.45rem]" />
           </Link>
 
-          <nav aria-label="Primary" className="ml-6 hidden lg:block">
+          <nav aria-label="Primary" className="ml-4 hidden xl:block">
             <ul className="flex items-center gap-1">
               {primaryNav.map((item) => (
                 <li key={item.href} onMouseEnter={() => (item.mega ? open(item.mega) : scheduleClose())}>
@@ -82,13 +83,13 @@ export function Header() {
                       aria-expanded={mega === item.mega}
                       aria-controls={`mega-${item.mega}`}
                       onClick={() => setMega(mega === item.mega ? null : item.mega)}
-                      className="press flex min-h-11 items-center gap-1.5 rounded-[3px] px-3 text-[0.9375rem] font-medium"
+                      className="press flex min-h-11 items-center gap-1.5 rounded-[3px] whitespace-nowrap px-3 text-[0.9375rem] font-medium"
                     >
                       <span className="link-underline">{item.label}</span>
                       <svg viewBox="0 0 12 12" className={`h-3 w-3 transition-transform duration-[var(--duration-fast)] ${mega === item.mega ? 'rotate-180' : ''}`} aria-hidden><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
                     </button>
                   ) : (
-                    <Link href={item.href} className="press flex min-h-11 items-center rounded-[3px] px-3 text-[0.9375rem] font-medium" aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                    <Link href={item.href} className="press flex min-h-11 items-center whitespace-nowrap rounded-[3px] px-3 text-[0.9375rem] font-medium" aria-current={path.startsWith(item.href) ? 'page' : undefined}>
                       <span className="link-underline">{item.label}</span>
                     </Link>
                   )}
@@ -103,17 +104,17 @@ export function Header() {
               <Svg k="heart" />
               {list.length > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-ochre-500 px-1 text-[0.625rem] font-semibold text-forest-950">{list.length}</span>}
             </Link>
-            <Link href="/account" className="press hidden h-11 w-11 place-items-center rounded-full hover:bg-current/10 lg:grid" aria-label="Account"><Svg k="user" /></Link>
-            <Link href="/plan" className={`press ml-3 hidden min-h-11 items-center rounded-[3px] px-5 text-[0.9375rem] font-medium transition-colors duration-[var(--duration-fast)] lg:inline-flex ${light ? 'bg-ivory-50 text-forest-900 hover:bg-white' : 'bg-forest-900 text-ivory-50 hover:bg-forest-700'}`}>
+            <Link href="/account" className="press hidden h-11 w-11 place-items-center rounded-full hover:bg-current/10 xl:grid" aria-label="Account"><Svg k="user" /></Link>
+            <Link href="/plan" className={`press ml-3 hidden min-h-11 items-center rounded-[3px] px-5 text-[0.9375rem] font-medium transition-colors duration-[var(--duration-fast)] xl:inline-flex ${light ? 'bg-ivory-50 text-forest-900 hover:bg-white' : 'bg-forest-900 text-ivory-50 hover:bg-forest-700'}`}>
               Plan Your Journey
             </Link>
-            <button type="button" className="press grid h-11 w-11 place-items-center rounded-full lg:hidden" aria-label="Open menu" aria-haspopup="dialog" onClick={() => setMenu(true)}><Svg k="menu" /></button>
+            <button type="button" className="press grid h-11 w-11 place-items-center rounded-full xl:hidden" aria-label="Open menu" aria-haspopup="dialog" onPointerEnter={() => setMenuMounted(true)} onClick={() => { setMenuMounted(true); setMenu(true); }}><Svg k="menu" /></button>
           </div>
         </div>
 
         {/* Mega-menus */}
         {mega && (
-          <div id={`mega-${mega}`} className="hidden border-t border-forest-900/10 bg-ivory-50 text-forest-900 lg:block" onMouseEnter={() => clearTimeout(closeT.current)}>
+          <div id={`mega-${mega}`} className="hidden border-t border-forest-900/10 bg-ivory-50 text-forest-900 xl:block" onMouseEnter={() => clearTimeout(closeT.current)}>
             <div className="wrap grid animate-[rise_var(--duration-base)_var(--ease-out-premium)_both] grid-cols-12 gap-8 py-10">
               {mega === 'destinations' ? (
                 <>
@@ -127,7 +128,7 @@ export function Header() {
                       <li key={mk.slug}>
                         <Link href={mk.href} className="group block">
                           <div className="relative aspect-[3/4] overflow-hidden rounded-[4px] bg-sand-200">
-                            <Photo id={mk.image} usePortrait sizes="220px" alt="" className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-premium)] group-hover:scale-[1.04]" />
+                            <Thumb data={thumbs[mk.slug]!} sizes="220px" className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-premium)] group-hover:scale-[1.04]" />
                           </div>
                           <p className="display mt-3 text-[1.5rem] leading-none">{mk.name}</p>
                           {mk.parent && <p className="mt-1 text-[0.8125rem] text-stone-600">Tanzania</p>}
@@ -152,7 +153,7 @@ export function Header() {
                     {categories.map((c) => (
                       <li key={c.slug}>
                         <Link href={`/experiences/${c.slug}`} className="group flex items-center gap-4 rounded-[4px] p-2 transition-colors hover:bg-sand-200/60">
-                          <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[3px] bg-sand-200"><Photo id={c.image} sizes="64px" alt="" /></span>
+                          <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[3px] bg-sand-200"><Thumb data={thumbs[c.slug]!} sizes="64px" /></span>
                           <span>
                             <span className="display block text-[1.5rem] leading-none">{c.name}</span>
                             <span className="mt-1 block text-[0.8125rem] text-stone-600">{c.line}</span>
@@ -168,7 +169,7 @@ export function Header() {
         )}
       </header>
 
-      <Sheet open={menu} onClose={closeMenu} label="Menu" full tone="dark">
+      {menuMounted && <Sheet open={menu} onClose={closeMenu} label="Menu" full tone="dark">
         <nav aria-label="Mobile" className="on-dark px-6 pb-10 pt-2">
           <div className="flex items-center justify-between">
             <Logo className="text-ivory-50" />
@@ -186,7 +187,7 @@ export function Header() {
             {markets.map((mk) => (
               <li key={mk.slug}>
                 <Link href={mk.href} onClick={closeMenu} className="block">
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-[4px] bg-forest-800"><Photo id={mk.image} usePortrait sizes="45vw" alt="" /></div>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-[4px] bg-forest-800"><Thumb data={thumbs[mk.slug]!} sizes="45vw" /></div>
                   <span className="display mt-2 block text-[1.5rem] leading-none">{mk.name}</span>
                 </Link>
               </li>
@@ -197,7 +198,7 @@ export function Header() {
             <Link href="/account" onClick={closeMenu} className="press flex min-h-12 items-center justify-center rounded-[3px] border border-ivory-50/30">Account</Link>
           </div>
         </nav>
-      </Sheet>
+      </Sheet>}
     </>
   );
 }

@@ -41,7 +41,7 @@ export function Logo({ direction = 'horizon', stacked = false, className = '' }:
   return (
     <span className={`inline-flex items-center ${stacked ? 'flex-col gap-2 text-center' : 'gap-2.5'} ${className}`}>
       <Symbol direction={direction} className={stacked ? 'h-12 w-12' : 'h-8 w-8 shrink-0'} />
-      <span className="font-display leading-none tracking-[-0.01em]" style={{ fontSize: stacked ? '1.75rem' : '1.5rem' }}>
+      <span className="whitespace-nowrap font-display leading-none tracking-[-0.01em]" style={{ fontSize: stacked ? '1.75rem' : '1.5rem' }}>
         East Africa <em className="italic">Discover</em>
       </span>
     </span>

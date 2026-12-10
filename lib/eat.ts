@@ -13,11 +13,11 @@ export function eatClock(now: Date = new Date()) {
   return { h, m, state, time };
 }
 
-export const heroStates: Record<HeroState, { image: ImageId; desktop: ImageId; line: string; tone: string }> = {
-  dawn: { image: 'heroDawn', desktop: 'heroDawn', line: 'Mist is lifting off the Mara and the first balloons are rising.', tone: 'Dawn' },
-  day: { image: 'heroDay', desktop: 'heroDay', line: 'On the Zanzibar coast, the water is at its clearest blue.', tone: 'Day' },
-  golden: { image: 'heroGolden', desktop: 'heroGolden', line: 'The light is turning gold over the plains.', tone: 'Golden hour' },
-  night: { image: 'heroNight', desktop: 'heroNight', line: 'Kigali’s hills are lit and the camps on the plains have gone quiet.', tone: 'Night' },
+export const heroStates: Record<HeroState, { image: ImageId; desktop: ImageId; line: string; tone: string; align: 'left' | 'right' }> = {
+  dawn: { image: 'heroDawn', desktop: 'heroDawn', line: 'Mist is lifting off the Mara and the first balloons are rising.', tone: 'Dawn', align: 'right' },
+  day: { image: 'heroDay', desktop: 'heroDay', line: 'On the Zanzibar coast, the water is at its clearest blue.', tone: 'Day', align: 'left' },
+  golden: { image: 'heroGolden', desktop: 'heroGolden', line: 'The light is turning gold over the plains.', tone: 'Golden hour', align: 'left' },
+  night: { image: 'heroNight', desktop: 'heroNight', line: 'Kigali’s hills are lit and the camps on the plains have gone quiet.', tone: 'Night', align: 'left' },
 };
 
 export function heroLine(now?: Date) {

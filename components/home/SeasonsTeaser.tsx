@@ -43,7 +43,7 @@ export function SeasonsTeaser({ initialMonth }: { initialMonth: number }) {
       </div>
       <div aria-hidden className="h-px bg-ivory-50/15" />
       <div id="season-panel" role="tabpanel" aria-live="polite" aria-label={`Best in ${monthNames[month - 1]}`} className="mt-10">
-        <ol key={month} className="grid gap-px overflow-hidden rounded-[4px] bg-ivory-50/12 md:grid-cols-2 lg:grid-cols-4">
+        <ol key={month} className="grid gap-px overflow-hidden rounded-[4px] bg-ivory-50/12 md:grid-cols-2 lg:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]" style={{ ['--n' as string]: picks.length }}>
           {picks.map((p, i) => (
             <li key={p.title} className="flex flex-col bg-forest-900 p-6 md:p-7" style={{ animation: `rise 520ms ${i * 70}ms var(--ease-out-premium) both` }}>
               <span className="text-[0.75rem] font-semibold tabular-nums tracking-[0.14em] text-ochre-500">0{i + 1}</span>

@@ -6,6 +6,13 @@ import { Footer } from '@/components/layout/Footer';
 import { RevealObserver } from '@/components/ui/RevealObserver';
 import { Announcer } from '@/components/ui/Announcer';
 import { site } from '@/config/site';
+import { img } from '@/lib/images.generated';
+import { categories, markets } from '@/lib/data';
+
+const thumbs = Object.fromEntries([
+  ...markets.map((m) => { const i = img[m.image]; const p = 'portrait' in i && i.portrait ? i.portrait : i; return [m.slug, { src: p.src, width: p.width, height: p.height }]; }),
+  ...categories.map((c) => { const i = img[c.image]; return [c.slug, { src: i.src, width: i.width, height: i.height }]; }),
+]);
 
 const cormorant = localFont({
   variable: '--font-cormorant',
@@ -40,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        <Header />
+        <Header thumbs={thumbs} />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
         <RevealObserver />

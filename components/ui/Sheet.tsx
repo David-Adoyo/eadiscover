@@ -1,6 +1,7 @@
 'use client';
 import { AnimatePresence, LazyMotion, domMax, m, useDragControls, type PanInfo } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 const spring = { type: 'spring' as const, stiffness: 170, damping: 26, mass: 0.9 };
 
@@ -33,7 +34,8 @@ export function Sheet({ open, onClose, label, children, full = false, tone = 'li
 
   const onDragEnd = (_: unknown, info: PanInfo) => { if (info.offset.y > 120 || info.velocity.y > 600) onClose(); };
 
-  return (
+  if (typeof document === 'undefined') return null;
+  return createPortal(
     <LazyMotion features={domMax} strict>
       <AnimatePresence>
         {open && (
@@ -64,6 +66,7 @@ export function Sheet({ open, onClose, label, children, full = false, tone = 'li
           </div>
         )}
       </AnimatePresence>
-    </LazyMotion>
+    </LazyMotion>,
+    document.body,
   );
 }
