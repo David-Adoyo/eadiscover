@@ -542,18 +542,18 @@ export const img = {
     }
   },
   "food": {
-    "src": "/images/experiences/food/zanzibar-mango-market-stall.jpg",
+    "src": "/images/experiences/food/zanzibar-forodhani-night-grill.jpg",
     "width": 2560,
-    "height": 1702,
-    "alt": "Ripe mangoes stacked in neat rows on a wooden roadside stall in Zanzibar",
-    "credit": "Mathias Katz",
-    "ref": "https://unsplash.com/photos/i2O8WrB14g0",
-    "location": "Zanzibar, Tanzania",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEF/8QAHRABAQABBAMAAAAAAAAAAAAAAQIAAwQRMRMhcf/EABUBAQEAAAAAAAAAAAAAAAAAAAED/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAS/9oADAMBAAIRAxEAPwDN0t1MSRqeOBF5IV+d9ZSZoGbOH2cmMZPIS3//2Q==",
+    "height": 1706,
+    "alt": "Grilled octopus, prawns and seafood skewers laid out under lamplight at the Forodhani night market in Stone Town, Zanzibar",
+    "credit": "Polly Sadler",
+    "ref": "https://unsplash.com/photos/q6rhRGXW3ic",
+    "location": "Forodhani, Stone Town, Zanzibar, Tanzania",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAeEAACAgICAwAAAAAAAAAAAAABAgADBBIhMRFB4f/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8Aioz8RqmRW0DFdlCkDjoeeZDc1Bucivtj7+RELwqpD//Z",
     "portrait": {
-      "src": "/images/experiences/food/zanzibar-mango-market-stall-portrait.jpg",
+      "src": "/images/experiences/food/zanzibar-forodhani-night-grill-portrait.jpg",
       "width": 1400,
-      "height": 1945
+      "height": 1944
     }
   },
   "wellness": {
