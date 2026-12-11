@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'East Africa Discover', short_name: 'EA Discover', start_url: '/', display: 'standalone',
-    background_color: '#F9F7F2', theme_color: '#172D29',
+    background_color: '#0B0F0E', theme_color: '#0B0F0E',
     icons: [
       { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.1 — New logo (Dec 2026)
+
+- **Mark:** an acacia against a rising sun over still water. Where the tree crosses the sun it is cut out of it, so the mark holds in a single colour on dark or light backgrounds and at any size.
+- **Wordmark:** "EAST AFRICA" in the site's expanded Archivo capitals, with "DISCOVER" set between two fine rules. Text is converted to outlines, so the files need no font.
+- **Versions** (`public/brand`): horizontal and stacked, each for the dark site (bone and gold) and for paper (ink and ochre), plus the mark alone. The browser-tab icon zooms in on the sun and tree so it reads at 16px; app icons (`app/apple-icon.png`, `public/icons/*`) use the full mark on ink, the maskable icon inside the safe zone. The web app manifest now uses the site's ink colours.
+- **Made as code:** `python3 scripts/brand/make_logo.py` then `node scripts/brand/make_icons.mjs` regenerate everything. Review sheet: `docs/screenshots/logo-v2.jpg`. The owner-supplied map logo it replaces stays in git history.
+- Header logo one step larger so "DISCOVER" stays legible; the header still fits at every width from 1024 to 1920px.
+
 ## 0.11.0 — Cinematic redesign, site-wide (Dec 2026)
 
 Direction B from the previews, chosen by the owner, now runs across the whole site.
