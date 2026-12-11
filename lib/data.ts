@@ -80,7 +80,7 @@ export const categories: Category[] = [
   { slug: 'adventure', name: 'Adventure', line: 'Trails, rivers and long days outside', image: 'adventure' },
   { slug: 'mountains', name: 'Mountains', line: 'Kilimanjaro, Mount Kenya, the Rwenzori', image: 'mountains' },
   { slug: 'beaches', name: 'Beaches & water', line: 'Reefs, dhows and quiet lagoons', image: 'beaches' },
-  { slug: 'culture', name: 'Culture', line: 'Swahili towns, music, makers', image: 'culture' },
+  { slug: 'culture', name: 'Culture', line: 'Swahili towns, music, makers', image: 'xpCulture' },
   { slug: 'food', name: 'Food', line: 'Markets, spice farms, coastal kitchens', image: 'food' },
   { slug: 'wellness', name: 'Wellness', line: 'Slow mornings by the Indian Ocean', image: 'wellness' },
   { slug: 'celebrations', name: 'Celebrations', line: 'Honeymoons, milestones, gatherings', image: 'celebrations' },

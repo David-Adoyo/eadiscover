@@ -541,6 +541,21 @@ export const img = {
       "height": 1945
     }
   },
+  "xpCulture": {
+    "src": "/images/experiences/culture/uganda-wedding-drummer.jpg",
+    "width": 2560,
+    "height": 1706,
+    "alt": "A drummer in red, beads and an armband plays traditional drums at a wedding celebration in Uganda",
+    "credit": "Andrew Itaga",
+    "ref": "https://unsplash.com/photos/gMV_f4xq2QQ",
+    "location": "Uganda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEC/8QAHRAAAgICAwEAAAAAAAAAAAAAAQMAAhETITFR8P/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQEAAwAAAAAAAAAAAAAAAAAAAREh/9oADAMBAAIRAxEAPwCobqYnSbkYItngkeTDEtLLHYRkn7uIgWeMf//Z",
+    "portrait": {
+      "src": "/images/experiences/culture/uganda-wedding-drummer-portrait.jpg",
+      "width": 1400,
+      "height": 1944
+    }
+  },
   "food": {
     "src": "/images/experiences/food/zanzibar-forodhani-night-grill.jpg",
     "width": 2560,

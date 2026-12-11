@@ -14,7 +14,7 @@ const out = {};
 const today = new Date().toISOString().slice(0, 10);
 const portraitIds = new Set(['heroDawn', 'heroDay', 'heroGolden', 'heroNight', 'kenya', 'keTsavo', 'tzSerengetiLion', 'zbJambianiDhow', 'tanzania', 'zanzibar', 'uganda', 'rwanda', 'celebrations', 'keMaraDawn', 'xpDhow',
   // Guide and place heroes fill a tall phone screen, so they get a portrait crop too.
-  'adventure', 'beaches', 'culture', 'food', 'keDiani', 'keLamuDhow', 'keLamuTown', 'keLewa', 'keNairobi', 'keNaivasha', 'keSamburu', 'mountains', 'rwKigali', 'rwKivu', 'rwNyungwe', 'rwVolcanoes', 'serengetiGold', 'storyHighlands', 'storyMigration', 'tzNgorongoro', 'tzTarangire', 'ugBwindi', 'ugMurchison', 'ugNile', 'ugQueenElizabeth', 'wellness', 'xpRwenzori', 'xpStoneTown', 'zebras',
+  'adventure', 'beaches', 'culture', 'xpCulture', 'food', 'keDiani', 'keLamuDhow', 'keLamuTown', 'keLewa', 'keNairobi', 'keNaivasha', 'keSamburu', 'mountains', 'rwKigali', 'rwKivu', 'rwNyungwe', 'rwVolcanoes', 'serengetiGold', 'storyHighlands', 'storyMigration', 'tzNgorongoro', 'tzTarangire', 'ugBwindi', 'ugMurchison', 'ugNile', 'ugQueenElizabeth', 'wellness', 'xpRwenzori', 'xpStoneTown', 'zebras',
 ]);
 const SHARPEN = { sigma: 0.55, m1: 0.6, m2: 1.6 };
 const focus = { kenya: 0.55, tanzania: 0.5, zanzibar: 0.47, uganda: 0.35, rwanda: 0.5 };
