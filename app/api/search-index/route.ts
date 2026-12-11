@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { markets, categories } from '@/lib/data';
+import { markets, categories, stories } from '@/lib/data';
+import { legalDocs } from '@/lib/legal';
 import { guides } from '@/lib/guides';
 import { placeDetails } from '@/lib/guides/places';
 import { img, type ImageId } from '@/lib/images.generated';
@@ -40,8 +41,14 @@ export async function GET() {
     ['Questions', 'How booking, prices and payments work', '/faqs', 'faq help payments refunds cancellation'],
     ['Travel with confidence', 'Verification, prices and what is live', '/trust', 'trust safety verification verified'],
     ['Contact', 'Talk to us', '/contact', 'email help support whatsapp'],
+    ['About us', 'Who we are and how it works', '/about', 'company mission how it works'],
+    ['Local experts', 'Verified guides and partners', '/experts', 'guides operators verified'],
+    ['Responsible travel', 'Wildlife and community standards', '/responsible-travel', 'ethical sustainable conservation'],
+    ['Stories', 'Field guides and essays', '/stories', 'articles blog read'],
   ];
   for (const [label, sub, href, kw] of pages) items.push({ kind: 'Page', label, sub, href, keywords: kw });
+  for (const d of legalDocs) items.push({ kind: 'Page', label: d.title, sub: 'Policies and rules', href: `/legal/${d.slug}`, keywords: 'legal policy rules terms' });
+  for (const st of stories.filter((x) => x.status === 'published')) items.push({ kind: 'Page', label: st.title, sub: `Story · ${st.kicker}`, href: `/stories/${st.slug}`, thumb: thumb(st.image), keywords: st.dek });
   const trips = await findTrips({ limit: 120 });
   for (const t of trips) items.push({ kind: 'Trip', label: t.title, sub: `${t.partner}${t.route.length ? ' · ' + t.route.slice(0, 3).join(', ') : ''}`, href: `/listings/${t.slug}`, thumb: thumb(t.image), keywords: `${t.summary ?? ''} ${t.route.join(' ')} ${t.productType}`, boost: 1 });
   return NextResponse.json({ items }, { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } });

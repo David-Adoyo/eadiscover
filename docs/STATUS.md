@@ -1,5 +1,9 @@
 # Status — all six stages built; launch needs the owner
 
+## Footer pages complete (v0.12.0, 11 Dec 2026)
+
+Every footer link now opens a finished page: six policies under `/legal/`, About, Contact, Responsible travel, Local experts, Stories and eight experience category pages. Still "opening soon": `/journeys` and `/celebrations` (linked from the menu and homepage, not the footer). Before launch the policies need a lawyer's review and the owner's registered company name, address and governing law.
+
 ## Cinematic redesign (v0.11.0, 10 Dec 2026)
 
 - The owner chose direction B (Cinematic) from `/preview`. It now runs site-wide: dark ink theme, expanded-capital titles, letterboxed heroes, four stacked chapters on the homepage. See CHANGELOG 0.11.0.

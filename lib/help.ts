@@ -39,7 +39,7 @@ export const faqGroups: QAGroup[] = [
     items: [
       { q: 'Is it safe to travel?', a: 'Each country guide has a “Before you go” section linking to official entry, health and travel advice, with the date we last checked it. Rules change, so always check the latest official advice before you travel.', link: { href: '/destinations/kenya#before', label: 'See the Kenya guide' } },
       { q: 'What do you do with my details?', a: 'We use them to answer your request and run your booking. Partners see only the details they need for your trip. Partner documents are stored privately and only our verification team can open them. Location data is removed from photos uploaded to the site.' },
-      { q: 'Can I get my data deleted?', a: 'Yes. Ask us and we’ll delete your account and the details we hold, apart from records we must keep for completed bookings. Our full privacy policy will be published before launch.' },
+      { q: 'Can I get my data deleted?', a: 'Yes. Ask us and we’ll delete your account and the details we hold, apart from records we must keep for completed bookings. Our privacy policy at /legal/privacy explains what we keep and for how long.' },
     ],
   },
 ];

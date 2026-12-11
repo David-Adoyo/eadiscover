@@ -27,7 +27,7 @@ export function PageIntro({ eyebrow, title, lede }: { eyebrow: string; title: Re
     <section className="pt-[var(--header-h)]">
       <div className="wrap pb-14 pt-[clamp(3rem,12svh,8rem)] md:pb-20">
         <p className="eyebrow text-ochre-700">{eyebrow}</p>
-        <h1 className="display mt-4 max-w-[14ch] text-display-xl text-forest-900 [&_em]:text-ochre-700">{title}</h1>
+        <h1 className="display mt-4 max-w-[14ch] text-display-xl text-forest-900 max-sm:text-[2.125rem] [&_em]:text-ochre-700">{title}</h1>
         <p className="mt-6 max-w-[52ch] text-lead text-charcoal-900">{lede}</p>
       </div>
     </section>

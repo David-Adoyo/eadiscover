@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 — Every footer page built (Dec 2026)
+
+- **Policies (`/legal/*`):** Terms of use, Privacy policy, Cookie policy, Cancellation & refunds, Partner terms and a new House rules page. Each describes how the site actually works today (enquiries, 30-minute instant holds, 48-hour request bookings, partner cancellation policies, park fees without commission, test-mode payments, data kept and for how long, the only cookies and storage used). Company legal name, address and governing law say they will be published once registered; they are not invented. Needs a lawyer's review before launch.
+- **Company pages:** About, Contact (form plus where to go for each kind of question, emergencies, data requests), Responsible travel, Local experts (verified partners only, from the database, with an honest empty state) and Stories (three researched, sourced articles).
+- **Experience pages (`/experiences/<category>`):** safari, wildlife, adventure, mountains, beaches & water, culture, food and wellness. Each has a cinematic hero, what to expect, live trips from verified partners (filtered by the new category filter, never samples), where to go linking to destination guides, good-to-know rules, and an enquiry form. `/experiences/celebrations` redirects to `/celebrations`.
+- FAQ and Trust text updated now the policies are published. Sitemap and search include all new pages.
+- Checks: 24 pages axe-clean at desktop and phone; Lighthouse phone 93–100 (category hero LCP 2.9s on a cold image cache); tests pass. Fixed a phone overflow on long page titles.
+
 ## 0.11.3 — Fix: homepage photos turning black (Dec 2026)
 
 - After the homepage slideshow went round once, some slides (Tanzania, Zanzibar and others) came back as a black screen with only the text showing, also after scrolling away and back. Cause: slides not on show were hidden with `visibility: hidden`, and Chromium sometimes left the photo inside a returning slide hidden. Inactive slides are now hidden with `opacity: 0` and `pointer-events: none` (`components/home/HeroSwitcher.tsx`), which avoids it. They stay `aria-hidden`.

@@ -22,7 +22,7 @@ const labels: [string, string][] = [
 const notYet: string[] = [
   'Online payments: the system runs in test mode, so no real card is charged. Trips start as an enquiry.',
   'Reviews: none yet. They open once travellers complete booked trips.',
-  'Our full terms, privacy and cancellation policies: being written, and published before launch.',
+  'Legal review of our terms, privacy and cancellation policies: they are published and describe how the site works today, and will be reviewed by a lawyer before launch.',
 ];
 
 function Grid({ items }: { items: [string, string][] }) {

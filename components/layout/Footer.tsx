@@ -12,7 +12,7 @@ const cols = [
 ];
 const legal = [
   { label: 'Terms', href: '/legal/terms' }, { label: 'Privacy', href: '/legal/privacy' }, { label: 'Cookies', href: '/legal/cookies' },
-  { label: 'Cancellation & refunds', href: '/legal/cancellation' }, { label: 'Partner terms', href: '/legal/partner-terms' }, { label: 'Photo credits', href: '/credits' },
+  { label: 'Cancellation & refunds', href: '/legal/cancellation' }, { label: 'Partner terms', href: '/legal/partner-terms' }, { label: 'House rules', href: '/legal/house-rules' }, { label: 'Photo credits', href: '/credits' },
 ];
 
 export function Footer() {

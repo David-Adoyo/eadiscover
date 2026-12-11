@@ -133,11 +133,11 @@ export const picksForMonth = (m: number) => seasonPicks.filter((p) => p.months.i
 export const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /* ─────────────────────── Stories (drafts) ─────────────────────── */
-export type Story = { slug: string; title: string; dek: string; kicker: string; image: ImageId; status: 'draft' };
+export type Story = { slug: string; title: string; dek: string; kicker: string; image: ImageId; status: 'draft' | 'published' };
 export const stories: Story[] = [
-  { slug: 'reading-the-great-migration', status: 'draft', kicker: 'Field guide', image: 'storyMigration', title: 'Reading the Great Migration, month by month', dek: 'Where the herds tend to be, why the rains decide everything, and how to plan without chasing.' },
-  { slug: 'the-case-for-slow-safari', status: 'draft', kicker: 'Essay', image: 'storySlow', title: 'The case for the slow safari', dek: 'Fewer parks, longer stays, more time with one guide. What changes when you stop counting animals.' },
-  { slug: 'northern-tanzania-highlands', status: 'draft', kicker: 'Journey', image: 'storyHighlands', title: 'Above the crater rim', dek: 'Cool mornings, farm lunches and the long view across Tanzania’s northern highlands.' },
+  { slug: 'reading-the-great-migration', status: 'published', kicker: 'Field guide', image: 'storyMigration', title: 'Reading the Great Migration, month by month', dek: 'Where the herds tend to be, why the rains decide everything, and how to plan without chasing.' },
+  { slug: 'the-case-for-slow-safari', status: 'published', kicker: 'Essay', image: 'storySlow', title: 'The case for the slow safari', dek: 'Fewer parks, longer stays, more time with one guide. What changes when you stop counting animals.' },
+  { slug: 'northern-tanzania-highlands', status: 'published', kicker: 'Journey', image: 'storyHighlands', title: 'Above the crater rim', dek: 'Cool mornings, farm lunches and the long view across Tanzania’s northern highlands.' },
 ];
 
 /* ─────────────────────── Celebrations ─────────────────────── */

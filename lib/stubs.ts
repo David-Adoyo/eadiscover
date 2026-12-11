@@ -1,5 +1,5 @@
 import type { ImageId } from './images.generated';
-import { categories, categoryBySlug, listings, marketBySlug, markets, stories } from './data';
+import { categoryBySlug, listings, marketBySlug, markets } from './data';
 
 export type Stub = {
   title: string; eyebrow: string; intro: string; image: ImageId; imagePosition?: string;
@@ -13,12 +13,7 @@ const S = (s: Partial<Stub> & Pick<Stub, 'title' | 'intro' | 'image'>): Stub => 
 
 const fixed: Record<string, Stub> = {
   journeys: S({ title: 'Curated *journeys*', intro: 'Multi-day routes across borders, designed with guides who know every handover. Our first journeys are being written now.', image: 'mountains', coming: ['Itineraries across two or more countries', 'Indicative durations, clearly marked as estimates', 'Tailor any journey with an expert'] }),
-  stories: S({ title: 'Stories from *the region*', eyebrow: 'Stories', intro: 'Field guides, essays and journeys. Our first pieces are in editorial review.', image: 'storySlow', extra: undefined, coming: ['Month-by-month field guides', 'Essays from local experts', 'Practical planning advice'] }),
-  experts: S({ title: 'Local *experts*', intro: 'Guides, trackers, skippers and hosts — each with a verified profile. We’re onboarding the first partners now, and no profile appears until it’s real.', image: 'xpRwenzori', coming: ['Portrait-led profiles, with consent', 'Precise verification status', 'Message an expert directly'] }),
   celebrations: S({ title: 'Celebrate *differently*', eyebrow: 'Celebrations', intro: 'Honeymoons, weddings, anniversaries, milestone birthdays, retreats. Tell us the occasion and we’ll shape it with local hosts.', image: 'celebrations', form: { topic: 'celebration-enquiry', cta: 'Start the conversation', withName: true, withMessage: true, kind: 'enquiry' } }),
-  'responsible-travel': S({ title: 'Responsible *travel*', eyebrow: 'Our approach', intro: 'More of what you spend should stay where you travel. Our measurable commitments are being agreed with our first partners and will be published here when ready.', image: 'storyHighlands', coming: ['Commitments we can measure and report on', 'Ethical wildlife standards for every listing', 'How we choose and support local partners'] }),
-  about: S({ title: 'About *us*', eyebrow: 'About', intro: 'East Africa Discover connects travellers with verified local experts across Kenya, Tanzania, Zanzibar, Uganda and Rwanda.', image: 'adventure' }),
-  contact: S({ title: '*Contact* us', eyebrow: 'Contact', intro: 'Our contact details will be published shortly. In the meantime, send a message and we’ll reply by email.', image: 'wellness', form: { topic: 'contact', cta: 'Send message', withName: true, withMessage: true, kind: 'enquiry' } }),
 };
 
 /** Markets with their own full page; the catch-all must not generate them. */
@@ -40,20 +35,10 @@ export function resolveStub(seg: string[]): Stub | null {
   if (a === 'experiences' && b) {
     const cat = categoryBySlug(b);
     if (!cat) return null;
-    if (!c) return S({ title: `*${cat.name}*`, eyebrow: 'Experiences', intro: `${cat.line}. Listings from verified partners are on their way; these samples show how they’ll appear.`, image: cat.image, extra: 'listings', listingCategory: cat.slug, form: { topic: `category:${cat.slug}`, cta: 'Tell me when listings open' } });
+    if (!c) return null;
     const l = listings.find((x) => x.id === c && x.category === b);
     if (!l || seg.length > 3) return null;
     return S({ title: l.title, eyebrow: `Sample listing · ${l.place}`, intro: 'This is a sample that shows how a real experience will be presented. It isn’t bookable, and no partner is attached yet. Tell us you’re interested and we’ll match you with a verified local expert when one is available.', image: l.image, sampleNote: true, form: { topic: `sample:${l.id}`, cta: 'I’m interested', withName: true, withMessage: true, kind: 'enquiry' } });
-  }
-  if (a === 'stories' && b && !c) {
-    const s = stories.find((x) => x.slug === b);
-    if (!s) return null;
-    return S({ title: s.title, eyebrow: `${s.kicker} · Draft in review`, intro: s.dek, image: s.image, form: { topic: `story:${s.slug}`, cta: 'Email me when it’s published' } });
-  }
-  if (a === 'legal' && b && !c) {
-    const names: Record<string, string> = { terms: 'Terms of use', privacy: 'Privacy policy', cookies: 'Cookie policy', cancellation: 'Cancellation & refunds', 'partner-terms': 'Partner terms' };
-    if (!names[b]) return null;
-    return S({ title: names[b]!, eyebrow: 'Legal', intro: 'This policy is being prepared with legal advisers and will be published before any booking or account features go live.', image: 'wellness', form: { topic: `legal:${b}`, cta: 'Notify me when published' } });
   }
   return null;
 }
@@ -61,9 +46,5 @@ export function resolveStub(seg: string[]): Stub | null {
 export function allStubPaths(): string[][] {
   const out: string[][] = Object.keys(fixed).map((k) => k.split('/'));
   markets.forEach((m) => { if (dedicated.has(m.slug)) return; out.push(['destinations', m.slug]); m.topDestinations.forEach((d) => out.push(['destinations', m.slug, d.slug])); });
-  categories.forEach((c) => out.push(['experiences', c.slug]));
-  listings.forEach((l) => out.push(['experiences', l.category, l.id]));
-  stories.forEach((s) => out.push(['stories', s.slug]));
-  ['terms', 'privacy', 'cookies', 'cancellation', 'partner-terms'].forEach((d) => out.push(['legal', d]));
   return out;
 }
