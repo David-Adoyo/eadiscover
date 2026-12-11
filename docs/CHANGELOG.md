@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.2 — Warmer Rwanda and celebration photos (Dec 2026)
+
+- **Rwanda:** sunrise glowing orange through mist behind silhouetted trees outside Kigali (maxime niyomwungeri, Unsplash; location confirmed on the photo page). Replaces the aerial green-fields photo on the homepage Rwanda slide, menus, destination grids and the Rwanda guide hero, with a tall crop for phones.
+- **Honeymoons & milestones:** friends laughing on and around a Land Rover roof at sunset in Kenya (Alexandre Barbosa, Unsplash). Replaces the empty breakfast table, whose location was never verified. Also used in the Talk to us panel and on `/celebrations`; now has a phone crop. The journey line now opens "Sundowners on the plains with your favourite people".
+- Old files removed; `docs/asset-register.csv` updated. Rwanda guide: Lighthouse phone 99, LCP 1.7s (warm cache); homepage 97; axe clean.
+
 ## 0.11.1 — New logo (Dec 2026)
 
 - **Mark:** an acacia against a rising sun over still water. Where the tree crosses the sun it is cut out of it, so the mark holds in a single colour on dark or light backgrounds and at any size.

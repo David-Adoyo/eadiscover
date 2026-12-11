@@ -152,16 +152,16 @@ export const img = {
     }
   },
   "rwanda": {
-    "src": "/images/destinations/rwanda/rwanda-green-hills-aerial.jpg",
+    "src": "/images/destinations/rwanda/kigali-misty-sunrise.jpg",
     "width": 2560,
-    "height": 1706,
-    "alt": "From the air, bright green fields and winding tracks cover the hills of Rwanda",
-    "credit": "Rowan Simpson",
-    "ref": "https://unsplash.com/photos/Bo7aDZlq270",
-    "location": "Rwanda (exact place not stated)",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAcEAABBAMBAAAAAAAAAAAAAAABAAIDERMhMXH/xAAVAQEBAAAAAAAAAAAAAAAAAAADBf/EABgRAAMBAQAAAAAAAAAAAAAAAAARMQEh/9oADAMBAAIRAxEAPwA6aSQ2152NAcChwRHt36iKVnIGnT//2Q==",
+    "height": 1700,
+    "alt": "Sunrise glows orange through the mist behind a line of silhouetted trees outside Kigali",
+    "credit": "maxime niyomwungeri",
+    "ref": "https://unsplash.com/photos/z-lNmXoXt-k",
+    "location": "Kigali, Rwanda",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAIRAAAQMBCQAAAAAAAAAAAAAAAAEDEQIFBhIVIVJUodH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAC/9oADAMBAAIRAxEAPwCSXreRtacM1bo1j0zM9tLmvdABMhN0t//Z",
     "portrait": {
-      "src": "/images/destinations/rwanda/rwanda-green-hills-aerial-portrait.jpg",
+      "src": "/images/destinations/rwanda/kigali-misty-sunrise-portrait.jpg",
       "width": 1400,
       "height": 1944
     }
@@ -572,14 +572,19 @@ export const img = {
     }
   },
   "celebrations": {
-    "src": "/images/experiences/celebrations/bush-breakfast-table-plains.jpg",
+    "src": "/images/experiences/celebrations/friends-sundowner-land-rover.jpg",
     "width": 2560,
-    "height": 1715,
-    "alt": "A long table laid for breakfast on open grassland beneath a lone acacia and a wide sky",
-    "credit": "Robbie Walls",
-    "ref": "https://unsplash.com/photos/VS2vNgy5p3s",
-    "location": "Not verified (source caption inconsistent)",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEF/8QAHxAAAgEDBQEAAAAAAAAAAAAAAQIAAxEhBAUSE2GR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAWEQEBAQAAAAAAAAAAAAAAAAABAgD/2gAMAwEAAhEDEQA/ANmjrWpo3MM4vgAAWH3Mo3BCAel8+iIgLrVIHf/Z"
+    "height": 1362,
+    "alt": "Friends laugh and climb onto the roof of a Land Rover as the sun sets over the plains in Kenya",
+    "credit": "Alexandre Barbosa",
+    "ref": "https://unsplash.com/photos/cj7zHNRqp4w",
+    "location": "Kenya",
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAFAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAID/8QAHhAAAgIBBQEAAAAAAAAAAAAAAQIAAwYEESQxQpH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDFshcPWU01aIvaj1LOQDc8Gr6YiIj/2Q==",
+    "portrait": {
+      "src": "/images/experiences/celebrations/friends-sundowner-land-rover-portrait.jpg",
+      "width": 1400,
+      "height": 1945
+    }
   },
   "xpBalloon": {
     "src": "/images/experiences/safari/maasai-mara-balloon-flight.jpg",
@@ -734,7 +739,7 @@ export const img = {
     "credit": "maxime niyomwungeri",
     "ref": "https://unsplash.com/photos/z-lNmXoXt-k",
     "location": "Not verified",
-    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAIRAAAQMBCQAAAAAAAAAAAAAAAAEDEQIFBhIVIVJUodH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAC/9oADAMBAAIRAxEAPwCSXseRtacM1bo1j0zM8tHmvdABMhN0t//Z"
+    "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAHAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAIRAAAQMBCQAAAAAAAAAAAAAAAAEDEQIFBhIVIVJUodH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAC/9oADAMBAAIRAxEAPwCSXreRtacM1bo1j0zM9tLmvdABMhN0t//Z"
   }
 } as const satisfies Record<string, SiteImage>;
 export type ImageId = keyof typeof img;
