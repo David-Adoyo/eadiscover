@@ -12,8 +12,6 @@ const S = (s: Partial<Stub> & Pick<Stub, 'title' | 'intro' | 'image'>): Stub => 
 });
 
 const fixed: Record<string, Stub> = {
-  journeys: S({ title: 'Curated *journeys*', intro: 'Multi-day routes across borders, designed with guides who know every handover. Our first journeys are being written now.', image: 'mountains', coming: ['Itineraries across two or more countries', 'Indicative durations, clearly marked as estimates', 'Tailor any journey with an expert'] }),
-  celebrations: S({ title: 'Celebrate *differently*', eyebrow: 'Celebrations', intro: 'Honeymoons, weddings, anniversaries, milestone birthdays, retreats. Tell us the occasion and we’ll shape it with local hosts.', image: 'celebrations', form: { topic: 'celebration-enquiry', cta: 'Start the conversation', withName: true, withMessage: true, kind: 'enquiry' } }),
 };
 
 /** Markets with their own full page; the catch-all must not generate them. */

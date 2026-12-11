@@ -4,6 +4,7 @@ import { placeDetails } from '@/lib/guides/places';
 import { stories } from '@/lib/data';
 import { experienceGuides } from '@/lib/experienceContent';
 import { legalDocs } from '@/lib/legal';
+import { journeys } from '@/lib/journeys';
 
 export const dynamic = 'force-static';
 
@@ -28,6 +29,10 @@ export function GET() {
     `- [Plan a journey with us](${u('/plan')})`,
     `- [Trips from verified partners](${u('/experiences')})`,
     ...experienceGuides.map((g) => `- [${g.title.replace(/\*/g, '')}](${u(`/experiences/${g.slug}`)}): ${g.lede}`),
+    '',
+    '## Journeys (routes, not packages)',
+    ...journeys.map((j) => `- [${j.title.replace(/\*/g, '')}](${u(`/journeys/${j.slug}`)}): ${j.summary}`),
+    `- [Honeymoons and celebrations](${u('/celebrations')})`,
     '',
     '## Stories',
     ...stories.filter((s) => s.status === 'published').map((s) => `- [${s.title}](${u(`/stories/${s.slug}`)}): ${s.dek}`),

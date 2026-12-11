@@ -1,6 +1,7 @@
 import 'server-only';
 import { after } from 'next/server';
 import { site } from '@/config/site';
+import { brandEmail, textToBodyHtml } from '@/lib/emailLayout';
 
 /**
  * Transactional email through Resend's HTTP API. Configured by environment:
@@ -10,17 +11,14 @@ import { site } from '@/config/site';
  * With any of these missing, nothing is sent and nothing fails: records are
  * always saved first, and email is only ever a courtesy on top.
  */
-export type Mail = { to: string | string[]; subject: string; text: string; replyTo?: string };
+export type Mail = { to: string | string[]; subject: string; text: string; replyTo?: string; html?: string; heading?: { kicker?: string; title?: string; accent?: string } };
 
 export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 const team = () => (process.env.TEAM_EMAIL ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-
-/** Plain, readable HTML version of a text email, in the brand colours. */
-export function toHtml(text: string): string {
-  const body = esc(text).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#1E4A3E">$1</a>').split(/\n{2,}/).map((p) => `<p style="margin:0 0 16px">${p.replace(/\n/g, '<br>')}</p>`).join('');
-  return `<!doctype html><html><body style="margin:0;background:#FBF8F2"><div style="max-width:560px;margin:0 auto;padding:32px 24px;font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1d2422"><p style="margin:0 0 24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a5a2b;font-weight:600">${esc(site.name)}</p>${body}</div></body></html>`;
+/** Branded HTML version of a text email. The first line becomes the headline. */
+export function toHtml(text: string, opts: { kicker?: string; title?: string; accent?: string; to?: string } = {}): string {
+  return brandEmail({ kicker: opts.kicker ?? 'East Africa Discover', title: opts.title ?? 'A note from', accent: opts.accent ?? 'us.', bodyHtml: textToBodyHtml(text), siteUrl: site.url, to: opts.to });
 }
 
 export async function sendEmail(m: Mail): Promise<{ sent: boolean; reason?: string }> {
@@ -31,7 +29,7 @@ export async function sendEmail(m: Mail): Promise<{ sent: boolean; reason?: stri
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to, subject: m.subject.slice(0, 200), text: m.text, html: toHtml(m.text), ...(m.replyTo ? { reply_to: m.replyTo } : {}) }),
+      body: JSON.stringify({ from: process.env.EMAIL_FROM, to, subject: m.subject.slice(0, 200), text: m.text, html: m.html ?? toHtml(m.text, { ...m.heading, to: to.length === 1 ? to[0] : undefined }), ...(m.replyTo ? { reply_to: m.replyTo } : {}) }),
       signal: AbortSignal.timeout(8000),
       cache: 'no-store',
     });
@@ -49,16 +47,16 @@ export function sendLater(m: Mail) { after(() => sendEmail(m).then(() => undefin
 /** Alert the team. Silently skipped when TEAM_EMAIL is not set. */
 export function alertTeam(subject: string, text: string, replyTo?: string) {
   const to = team();
-  if (to.length) sendLater({ to, subject: `[${site.name}] ${subject}`, text, replyTo });
+  if (to.length) sendLater({ to, subject: `[${site.name}] ${subject}`, text, replyTo, heading: { kicker: 'Team alert', title: 'New on the', accent: 'site.' } });
 }
 
 /** Email a signed-in user by their account id. */
-export function emailUser(userId: string, subject: string, text: string) {
+export function emailUser(userId: string, subject: string, text: string, heading?: Mail['heading']) {
   after(async () => {
     if (!emailConfigured()) return;
     const { supabaseAdmin } = await import('@/lib/supabase/admin');
     const { data } = await supabaseAdmin().auth.admin.getUserById(userId);
-    if (data.user?.email) await sendEmail({ to: data.user.email, subject, text });
+    if (data.user?.email) await sendEmail({ to: data.user.email, subject, text, heading });
   });
 }
 

@@ -12,7 +12,7 @@ const err = 'mt-1.5 text-[0.8125rem] text-error';
 const chip = 'press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-forest-900/20 bg-paper px-4 text-[0.9375rem] font-medium text-forest-900 transition-colors duration-[var(--duration-base)] has-[:checked]:border-forest-900 has-[:checked]:bg-forest-900 has-[:checked]:text-ivory-50 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ochre-500';
 
 type Opt = { value: string; label: string };
-export function PlanForm({ markets, interests, initialMarket, initialPlace }: { markets: Opt[]; interests: Opt[]; initialMarket?: string; initialPlace?: string }) {
+export function PlanForm({ markets, interests, initialMarket, initialPlace, initialMarkets = [], initialInterests = [], initialMessage }: { markets: Opt[]; interests: Opt[]; initialMarket?: string; initialPlace?: string; initialMarkets?: string[]; initialInterests?: string[]; initialMessage?: string }) {
   const [state, action, pending] = useActionState<PlanState, FormData>(submitPlan, { status: 'idle' });
   const id = useId();
   const ok = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace }: { 
         <div className="mt-4 flex flex-wrap gap-2">
           {markets.map((m) => (
             <label key={m.value} className={chip}>
-              <input type="checkbox" name="where" value={m.value} defaultChecked={m.value === initialMarket} className="sr-only" />{m.label}
+              <input type="checkbox" name="where" value={m.value} defaultChecked={m.value === initialMarket || initialMarkets.includes(m.value)} className="sr-only" />{m.label}
             </label>
           ))}
           <label className={chip}><input type="checkbox" name="unsure" className="sr-only" />Not sure yet</label>
@@ -84,7 +84,7 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace }: { 
         </div>
         <p className="mt-6 text-[0.8125rem] font-medium text-forest-900">Interests</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          {interests.map((i) => <label key={i.value} className={chip}><input type="checkbox" name="interest" value={i.label} className="sr-only" />{i.label}</label>)}
+          {interests.map((i) => <label key={i.value} className={chip}><input type="checkbox" name="interest" value={i.label} defaultChecked={initialInterests.includes(i.label)} className="sr-only" />{i.label}</label>)}
         </div>
       </fieldset>
 
@@ -104,7 +104,7 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace }: { 
         </div>
         <div className="mt-4">
           <label htmlFor={`${id}-msg`} className={label}>Anything else? <span className="font-normal text-stone-600">(optional)</span></label>
-          <textarea id={`${id}-msg`} name="message" rows={4} className={`${field} py-3`} placeholder="A special occasion, the pace you like, places you’ve already been…" />
+          <textarea id={`${id}-msg`} name="message" rows={4} defaultValue={initialMessage} className={`${field} py-3`} placeholder="A special occasion, the pace you like, places you’ve already been…" />
         </div>
         <label className="mt-4 flex min-h-11 cursor-pointer items-start gap-3 text-[0.875rem] leading-snug text-stone-600">
           <input type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 rounded-[2px] accent-forest-900" aria-invalid={!!fe.consent} aria-describedby={fe.consent ? `${id}-c-err` : undefined} />

@@ -14,7 +14,7 @@ export function ResetForm() {
     return (
       <div ref={done} tabIndex={-1} className="on-dark rounded-[var(--radius-panel)] bg-forest-900 p-7 text-ivory-50 outline-none">
         <p className="display text-[1.75rem]">Check your email</p>
-        <p className="mt-3 text-ivory-50/90">If there’s an account for <strong>{state.email}</strong>, we’ve sent a link to choose a new password. Open it in this browser. It works once and expires in an hour.</p>
+        <p className="mt-3 text-ivory-50/90">If there’s an account for <strong>{state.email}</strong>, we’ve sent a link to choose a new password. Open it to continue. It works once and expires in an hour.</p>
         <p className="mt-4 text-[0.875rem] text-ivory-50/75">Nothing arrived after a few minutes? Check your spam folder, or sign in with an email link instead.</p>
       </div>
     );

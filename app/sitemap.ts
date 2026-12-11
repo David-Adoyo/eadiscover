@@ -7,6 +7,7 @@ import { legalDocs } from '@/lib/legal';
 import { supabasePublic } from '@/lib/supabase/public';
 import { img } from '@/lib/images.generated';
 import { experienceGuides } from '@/lib/experienceContent';
+import { journeys } from '@/lib/journeys';
 
 // Only indexable pages with real content. "Opening soon" pages stay out (they are noindex).
 export const revalidate = 3600;
@@ -35,6 +36,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: u('/experiences'), changeFrequency: 'daily', priority: 0.8 },
     ...categories.filter((c) => experienceGuides.some((g) => g.slug === c.slug)).map((c) => ({ url: u(`/experiences/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7, images: pic(c.image) })),
     ...trips.map((t) => ({ url: u(`/listings/${t.slug}`), lastModified: t.updated_at ? new Date(t.updated_at) : undefined, changeFrequency: 'weekly' as const, priority: 0.7 })),
+    { url: u('/journeys'), changeFrequency: 'monthly', priority: 0.8, images: pic('tanzania') },
+    ...journeys.map((j) => ({ url: u(`/journeys/${j.slug}`), changeFrequency: 'monthly' as const, priority: 0.7, images: pic(j.image) })),
+    { url: u('/celebrations'), changeFrequency: 'monthly', priority: 0.7, images: pic('celebrations') },
     { url: u('/stories'), changeFrequency: 'weekly', priority: 0.6 },
     ...stories.filter((s) => s.status === 'published').map((s) => ({ url: u(`/stories/${s.slug}`), changeFrequency: 'monthly' as const, priority: 0.6, images: pic(s.image) })),
     ...['/about', '/contact', '/experts', '/responsible-travel', '/partners'].map((p) => ({ url: u(p), changeFrequency: 'monthly' as const, priority: 0.5 })),

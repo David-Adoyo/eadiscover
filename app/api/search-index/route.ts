@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { journeys as journeyList } from '@/lib/journeys';
 import { markets, categories, stories } from '@/lib/data';
 import { legalDocs } from '@/lib/legal';
 import { guides } from '@/lib/guides';
@@ -22,14 +23,10 @@ export async function GET() {
     }
   }
   for (const c of categories) items.push({ kind: 'Experience', label: c.name, sub: c.line, href: `/experiences/${c.slug}`, thumb: thumb(c.image), keywords: 'experiences things to do', boost: 2 });
-  const journeys: [string, string, string, ImageId][] = [
-    ['The migration', 'Kenya & Tanzania · river crossings, usually July to October', '/plan?journey=migration', 'tanzania'],
-    ['Gorilla trekking', 'Uganda & Rwanda · permits, habituated families', '/plan?journey=gorillas', 'uganda'],
-    ['Kilimanjaro climb', 'Tanzania · routes, days, altitude', '/plan?journey=kilimanjaro', 'mountains'],
-    ['Zanzibar and the coast', 'Beaches, Stone Town, dhows', '/plan?journey=coast', 'xpDhow'],
-    ['Honeymoons and celebrations', 'Milestones, families, occasions', '/celebrations', 'celebrations'],
-  ];
-  for (const [label, sub, href, im] of journeys) items.push({ kind: 'Journey', label, sub, href, thumb: thumb(im), keywords: 'plan journey trip itinerary', boost: 4 });
+  for (const j of journeyList) items.push({ kind: 'Journey', label: j.title.replace(/\*/g, ''), sub: `${j.countries} · ${j.length}`, href: `/journeys/${j.slug}`, thumb: thumb(j.image), keywords: `plan journey trip itinerary route ${j.stops.map((s) => s.place).join(' ')}`, boost: 4 });
+  items.push({ kind: 'Journey', label: 'Honeymoons and celebrations', sub: 'Milestones, families, occasions', href: '/celebrations', thumb: thumb('celebrations'), keywords: 'honeymoon anniversary birthday wedding proposal family', boost: 4 });
+  items.push({ kind: 'Journey', label: 'Gorilla trekking', sub: 'Uganda & Rwanda · permits, habituated families', href: '/plan?journey=gorillas', thumb: thumb('uganda'), keywords: 'gorilla trek bwindi volcanoes permit', boost: 4 });
+  items.push({ kind: 'Page', label: 'All journeys', sub: 'Six routes across East Africa', href: '/journeys', thumb: thumb('tanzania'), keywords: 'itineraries routes ideas', boost: 2 });
   const pages: [string, string, string, string?][] = [
     ['Plan a journey', 'Tell us where and when', '/plan', 'enquiry quote itinerary trip planner'],
     ['When to go', 'Seasons and months across the region', '/seasons', 'weather seasons rains dry month calendar'],

@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation';
 import { supabaseServer } from '@/lib/supabase/server';
 import { safeNext } from '@/lib/auth';
 import { rateLimit } from '@/lib/guard';
+import { after } from 'next/server';
+import { sendBrandedSignIn, sendBrandedReset, sendPasswordChangedNotice } from '@/lib/authMail';
 
 export type SignInState = { status: 'idle' | 'sent' | 'error'; message?: string; email?: string };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -16,6 +18,8 @@ export async function sendSignInLink(_prev: SignInState, fd: FormData): Promise<
   if (!(await rateLimit('signin-ip', 10, 3600)) || !(await rateLimit('signin-email', 3, 900, email))) return { status: 'error', email, message: 'Too many sign-in emails have been requested. Please try again a little later.' };
   const h = await headers();
   const origin = `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('x-forwarded-host') ?? h.get('host')}`;
+  const branded = await sendBrandedSignIn(email, next, origin);
+  if (branded === 'sent') return { status: 'sent', email };
   const sb = await supabaseServer();
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`, shouldCreateUser: true } });
   if (error) {
@@ -58,6 +62,8 @@ export async function setPassword(_prev: PasswordState, fd: FormData): Promise<P
   if (!(await rateLimit('pw-set', 5, 3600, data.user.id))) return { status: 'error', message: 'Too many changes. Please try again later.' };
   const { error } = await sb.auth.updateUser({ password: pw });
   if (error) return { status: 'error', message: /weak|pwned|leak/i.test(error.message) ? 'That password is too easy to guess or has appeared in a data breach. Choose another.' : 'We couldn’t save your password. Please try again.' };
+  const who = data.user.email;
+  if (who) after(() => sendPasswordChangedNotice(who));
   return { status: 'ok', message: 'Password saved. You can now sign in with your email and password.' };
 }
 
@@ -71,6 +77,8 @@ export async function requestPasswordReset(_prev: ResetState, fd: FormData): Pro
   if (!(await rateLimit('reset-ip', 10, 3600)) || !(await rateLimit('reset-email', 3, 3600, email))) return { status: 'error', email, message: 'Too many reset emails have been requested. Please try again later.' };
   const h = await headers();
   const origin = `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('x-forwarded-host') ?? h.get('host')}`;
+  const branded = await sendBrandedReset(email, origin);
+  if (branded === 'sent' || branded === 'no-account') return { status: 'sent', email };
   const sb = await supabaseServer();
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent('/reset-password/new')}` });
   if (error && (error.status === 429 || /rate|limit/i.test(error.message))) return { status: 'error', email, message: 'Too many emails have been sent in the last hour. Please try again a little later.' };

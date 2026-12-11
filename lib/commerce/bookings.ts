@@ -79,7 +79,7 @@ export async function createBooking(t: Traveller, input: { listingId: string; av
   await audit(t.id, 'create', 'bookings', b.id, { mode: l.booking_mode });
   await notify(partner.owner_id, 'booking', instant ? `New booking ${reference} awaiting payment` : `New booking request ${reference}`, '/partner/bookings');
   const what = `${l.title}\n${input.travellers} traveller${input.travellers === 1 ? '' : 's'}${startDate ? `, starting ${startDate}` : ''}`;
-  emailUser(partner.owner_id, instant ? `New booking ${reference}` : `Booking request ${reference}: please reply within 48 hours`, `${instant ? 'A traveller has booked and is paying now.' : 'A traveller has asked to book. Please accept or decline within 48 hours.'}\n\n${what}\n\nOpen it: ${link('/partner/bookings')}`);
+  emailUser(partner.owner_id, instant ? `New booking ${reference}` : `Booking request ${reference}: please reply within 48 hours`, `${instant ? 'A traveller has booked and is paying now.' : 'A traveller has asked to book. Please accept or decline within 48 hours.'}\n\n${what}\n\nOpen it: ${link('/partner/bookings')}`, { kicker: instant ? 'New booking' : 'Booking request', title: instant ? 'You have a' : 'Please', accent: instant ? 'booking.' : 'reply.' });
   alertTeam(`Booking ${reference}`, `${instant ? 'Instant booking' : 'Booking request'} for ${what}\n\n${link('/admin/bookings')}`);
   return { reference: b.reference } as const;
 }

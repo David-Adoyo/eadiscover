@@ -27,7 +27,7 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
   if (!stored) return { status: 'error', message: 'We couldn’t save that just now. Please try again in a moment.', values: { email, name } };
   if (kind === 'enquiry') {
     alertTeam(`New message: ${topic}`, `From: ${name ?? '(no name)'} <${email}>\nTopic: ${topic}\n\n${message ?? '(no message)'}\n\nAll messages: ${link('/admin/inbox')}`, email);
-    sendLater({ to: email, subject: 'We’ve got your message', text: `${name ? `Hello ${name},` : 'Hello,'}\n\nThank you for writing to East Africa Discover. A person on our team will read your message and reply to this address.\n\nWhat you sent:\n${message ?? '(no message)'}\n\nNothing is booked and there is nothing to pay.` });
+    sendLater({ to: email, subject: 'We’ve got your message', heading: { kicker: 'Your message', title: 'Message', accent: 'received.' }, text: `${name ? `Hello ${name},` : 'Hello,'}\n\nThank you for writing to East Africa Discover. A person on our team will read your message and reply to this address.\n\nWhat you sent:\n${message ?? '(no message)'}\n\nNothing is booked and there is nothing to pay.` });
   } else if (kind === 'interest') {
     alertTeam(`Interest: ${topic}`, `${email} asked to hear when “${topic}” opens.\n\nAll sign-ups: ${link('/admin/inbox')}`);
   }
@@ -74,6 +74,6 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
   if (!stored) return { status: 'error', message: 'We couldn’t send that just now. Please try again in a moment.' };
   const summary = lines.join('\n').trim();
   alertTeam(`Trip request from ${name}`, `From: ${name} <${email}>\n\n${summary}\n\nAll requests: ${link('/admin/inbox')}`, email);
-  sendLater({ to: email, subject: 'Your trip request', text: `Hello ${name},\n\nThank you for planning with East Africa Discover. A person on our team will read your request and reply to this address. Nothing is booked until you decide.\n\nWhat you asked for:\n${summary}` });
+  sendLater({ to: email, subject: 'Your trip request', heading: { kicker: 'Trip request', title: 'Your journey', accent: 'begins.' }, text: `Hello ${name},\n\nThank you for planning with East Africa Discover. A person on our team will read your request and reply to this address. Nothing is booked until you decide.\n\nWhat you asked for:\n${summary}` });
   return { status: 'ok', message: `Thank you, ${name}. A person will read your request and reply by email. Nothing is booked until you decide.` };
 }

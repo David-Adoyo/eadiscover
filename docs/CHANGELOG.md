@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 — Journeys, Celebrations and branded emails (Dec 2026)
+
+- **Journeys (`/journeys`, `/journeys/[slug]`):** six researched routes (Great Migration, Rwanda gorillas, Uganda primates and savannah, Kilimanjaro, Northern Tanzania, Kenya safari and coast), each with an estimated length, best months, a stop-by-stop route linked to the guides, things to know, an enquiry form and a "Start planning" link that pre-fills `/plan`.
+- **Celebrations (`/celebrations`):** honeymoons, anniversaries, milestone birthdays, family gatherings, proposals and weddings (with a paperwork caveat), where to celebrate, what to tell us and an enquiry form. Both pages are in the sitemap, search and `/llms.txt`.
+- **Branded emails:** every email the site sends now uses one dark, branded layout with the logo (`lib/emailLayout.ts`). Sign-in links, new-account confirmations, password resets and a new "password changed" security notice are sent by the site itself through Resend (`lib/authMail.ts`) with one-time links through `/auth/confirm` that work on any device; Supabase's plain emails are only a fallback while Resend isn't configured. Supabase's free plan refuses custom templates on its built-in email, so the matching templates in `docs/email-templates/` are ready for when custom SMTP or a paid plan is set up (`python3 scripts/email-templates.py --push`). Message, trip-request, booking and team-alert emails got their own headlines.
+
 ## 0.13.0 — Admin access, SEO and video ads (Dec 2026)
 
 - **Admin:** the owner's account exists and has the admin role. Sign-in now also accepts an email and password; anyone signed in can set a password (12+ characters) under Account > Password. Supabase now requires at least 12 characters. Password attempts are rate-limited. **Forgot password:** a "Forgot password?" link on the password form leads to `/reset-password`, which emails a one-time link (same reply whether or not an account exists); the link signs the person in and opens `/reset-password/new` to choose a new password. Reset emails need custom SMTP to reach anyone outside the Supabase team.

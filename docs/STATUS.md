@@ -1,8 +1,13 @@
 # Status — all six stages built; launch needs the owner
 
+## Journeys, Celebrations and branded emails (v0.14.0, 11 Dec 2026)
+
+- `/journeys` (six routes) and `/celebrations` are built; no menu or footer link leads to an "opening soon" page any more. Accessibility checks clean on all 11 new URLs.
+- Every email the site sends uses one branded layout with the logo. Sign-in, confirmation, reset and password-changed emails are sent by the site through Resend once `RESEND_API_KEY`, `EMAIL_FROM` and `TEAM_EMAIL` are set in Vercel (needs a domain verified in Resend). Tested end to end locally with Resend's test inbox: both emails delivered, the sign-in link signed in, the reset link opened the new-password page, and a used link was refused. Until then sign-in falls back to Supabase's plain email. Preview: `docs/screenshots/branded-emails-v0.14.0.jpg`.
+
 ## Footer pages complete (v0.12.0, 11 Dec 2026)
 
-Every footer link now opens a finished page: six policies under `/legal/`, About, Contact, Responsible travel, Local experts, Stories and eight experience category pages. Still "opening soon": `/journeys` and `/celebrations` (linked from the menu and homepage, not the footer). Before launch the policies need a lawyer's review and the owner's registered company name, address and governing law.
+Every footer link now opens a finished page: six policies under `/legal/`, About, Contact, Responsible travel, Local experts, Stories and eight experience category pages. Before launch the policies need a lawyer's review and the owner's registered company name, address and governing law.
 
 ## Cinematic redesign (v0.11.0, 10 Dec 2026)
 
