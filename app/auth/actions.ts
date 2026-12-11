@@ -60,3 +60,19 @@ export async function setPassword(_prev: PasswordState, fd: FormData): Promise<P
   if (error) return { status: 'error', message: /weak|pwned|leak/i.test(error.message) ? 'That password is too easy to guess or has appeared in a data breach. Choose another.' : 'We couldn’t save your password. Please try again.' };
   return { status: 'ok', message: 'Password saved. You can now sign in with your email and password.' };
 }
+
+export type ResetState = { status: 'idle' | 'sent' | 'error'; message?: string; email?: string };
+
+/** Email a password-reset link. The answer is the same whether or not an account exists. */
+export async function requestPasswordReset(_prev: ResetState, fd: FormData): Promise<ResetState> {
+  const email = String(fd.get('email') ?? '').trim().toLowerCase().slice(0, 200);
+  if (!EMAIL.test(email)) return { status: 'error', message: 'Enter an email address like name@example.com', email };
+  if (fd.get('company')) return { status: 'sent', email };
+  if (!(await rateLimit('reset-ip', 10, 3600)) || !(await rateLimit('reset-email', 3, 3600, email))) return { status: 'error', email, message: 'Too many reset emails have been requested. Please try again later.' };
+  const h = await headers();
+  const origin = `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('x-forwarded-host') ?? h.get('host')}`;
+  const sb = await supabaseServer();
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent('/reset-password/new')}` });
+  if (error && (error.status === 429 || /rate|limit/i.test(error.message))) return { status: 'error', email, message: 'Too many emails have been sent in the last hour. Please try again a little later.' };
+  return { status: 'sent', email };
+}

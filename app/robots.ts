@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/config/site';
 
-const privateAreas = ['/styleguide', '/preview', '/search', '/saved', '/account', '/partner$', '/partner/', '/admin', '/pay/', '/sign-in', '/auth/', '/api/'];
+const privateAreas = ['/styleguide', '/preview', '/search', '/saved', '/account', '/partner$', '/partner/', '/admin', '/pay/', '/sign-in', '/reset-password', '/auth/', '/api/'];
 
 export default function robots(): MetadataRoute.Robots {
   return {

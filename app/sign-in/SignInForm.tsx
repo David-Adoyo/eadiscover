@@ -1,6 +1,7 @@
 'use client';
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { sendSignInLink, signInWithPassword, type PasswordState, type SignInState } from '@/app/auth/actions';
+import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { announce } from '@/components/ui/Announcer';
 
@@ -53,7 +54,7 @@ function PasswordForm({ next, onLink }: { next: string; onLink: () => void }) {
         <input id={`${id}-email`} name="email" type="email" inputMode="email" autoComplete="username" required defaultValue={state.email} className={field} placeholder="name@example.com" />
       </div>
       <div>
-        <label htmlFor={`${id}-pw`} className="text-[0.8125rem] font-medium text-forest-900">Password</label>
+        <div className="flex items-baseline justify-between gap-3"><label htmlFor={`${id}-pw`} className="text-[0.8125rem] font-medium text-forest-900">Password</label><Link href="/reset-password" className="text-[0.8125rem] font-medium text-forest-900 underline underline-offset-4">Forgot password?</Link></div>
         <input id={`${id}-pw`} name="password" type="password" autoComplete="current-password" required aria-invalid={state.status === 'error'} aria-describedby={state.status === 'error' ? `${id}-err` : undefined} className={field} />
         {state.status === 'error' && <p id={`${id}-err`} className="mt-1.5 text-[0.8125rem] text-error">{state.message}</p>}
       </div>
