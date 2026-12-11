@@ -7,12 +7,17 @@ Everything below needs the owner. Code-side launch work (Stage 6) is done; see `
 - [ ] **Email sending:** Supabase's built-in email is limited to a few messages an hour. Set up custom SMTP (for example Resend) under Authentication > Emails > SMTP, using a sending domain you own.
 - [ ] **Team alerts and confirmation emails:** once your domain is verified in Resend, add three environment variables in Vercel and redeploy: `RESEND_API_KEY` (a Resend API key), `EMAIL_FROM` (e.g. `East Africa Discover <hello@yourdomain>`), `TEAM_EMAIL` (who gets alerts; comma-separate several). Until then every record is still saved and visible in `/admin/inbox`, but no email is sent.
 - [ ] **Branded sign-in email:** paste `docs/email-templates/magic-link.html` into Authentication > Email Templates > Magic Link (and Confirm signup). Set Site URL to the real domain and add it to the redirect allow list.
-- [ ] **First admin:** sign in once on the live site, then in Supabase SQL editor run
-      `update profiles set role = 'admin' where id = (select id from auth.users where email = '<your email>');`
+- [x] **First admin:** the owner's account was created and made admin on 11 Dec 2026. Sign in at `/sign-in`, then set a password under Account > Password (at least 12 characters). Sign-in by email link also works once custom SMTP is set up (Supabase's built-in email only delivers to Supabase team members).
 - [ ] **Domain:** add `{{DOMAIN}}` in Vercel, then set `NEXT_PUBLIC_SITE_URL`. Turn off Vercel Authentication only when ready to go public.
 - [ ] **Fill the placeholders** listed in `STATUS.md` (company name, contact email, WhatsApp, social handles, terms URLs, Moments rules).
 - [ ] **Partner terms and traveller terms:** have a lawyer write them. The site currently shows `draft-2026-12` as the terms version.
 - [ ] **Commission tax treatment** (`{{COMMISSION_TAX_RULES}}`): VAT/withholding on commission differs per country. Get accounting advice before the first invoice.
+
+## Search engines (after the domain is live and public)
+- [ ] Add the domain to Google Search Console and Bing Webmaster Tools. Put the verification codes in Vercel as `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`, redeploy, then submit `/sitemap.xml` in both.
+- [ ] Create a Google Business Profile for the company once it has a registered address.
+- [ ] Fill the social profile links in `config/site.ts`; they are added to the site's organisation data automatically.
+- [ ] Keep publishing: each real partner trip, story and guide update adds indexable pages. Rankings take months and cannot be guaranteed.
 
 ## Payments (before taking real money)
 - [ ] Choose a provider from `docs/payments-comparison.md` and open a merchant account (KYC takes weeks).

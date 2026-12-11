@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — Admin access, SEO and video ads (Dec 2026)
+
+- **Admin:** the owner's account exists and has the admin role. Sign-in now also accepts an email and password; anyone signed in can set a password (12+ characters) under Account > Password. Supabase now requires at least 12 characters. Password attempts are rate-limited.
+- **SEO:** breadcrumb structured data on every guide, destination, experience and story page; Article data on stories; TouristTrip with Offer on live partner trips (demo and unverified trips are noindex); ItemList on experience pages; Organization/TravelAgency and WebSite on the homepage. Share images and canonical URLs on every indexable page. Sitemap now includes live trips, image entries and experience pages. robots.txt keeps private areas out and lets AI search engines read public guides; `/llms.txt` summarises the site for them. Place page titles now lead with "when to go & what to do". Search Console and Bing verification read from `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`.
+- **Video ads:** seven 9:16 ads (four for travellers, three for partners) in `docs/ads/`, set in the site's fonts and colours with licensed photos only.
+
 ## 0.12.0 — Every footer page built (Dec 2026)
 
 - **Policies (`/legal/*`):** Terms of use, Privacy policy, Cookie policy, Cancellation & refunds, Partner terms and a new House rules page. Each describes how the site actually works today (enquiries, 30-minute instant holds, 48-hour request bookings, partner cancellation policies, park fees without commission, test-mode payments, data kept and for how long, the only cookies and storage used). Company legal name, address and governing law say they will be published once registered; they are not invented. Needs a lawyer's review before launch.
