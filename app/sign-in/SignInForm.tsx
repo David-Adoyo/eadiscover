@@ -1,12 +1,18 @@
 'use client';
-import { useActionState, useEffect, useId, useRef } from 'react';
-import { sendSignInLink, type SignInState } from '@/app/auth/actions';
+import { useActionState, useEffect, useId, useRef, useState } from 'react';
+import { sendSignInLink, signInWithPassword, type PasswordState, type SignInState } from '@/app/auth/actions';
 import { Button } from '@/components/ui/Button';
 import { announce } from '@/components/ui/Announcer';
 
 const field = 'mt-2 block min-h-12 w-full rounded-[10px] border border-forest-900/20 bg-white px-4 text-base text-charcoal-900 outline-none focus:border-forest-900 focus:shadow-[0_0_0_1px_var(--color-forest-900)]';
 
 export function SignInForm({ next }: { next: string }) {
+  const [mode, setMode] = useState<'link' | 'password'>('link');
+  if (mode === 'password') return <PasswordForm next={next} onLink={() => setMode('link')} />;
+  return <LinkForm next={next} onPassword={() => setMode('password')} />;
+}
+
+function LinkForm({ next, onPassword }: { next: string; onPassword: () => void }) {
   const [state, action, pending] = useActionState<SignInState, FormData>(sendSignInLink, { status: 'idle' });
   const id = useId();
   const done = useRef<HTMLDivElement>(null);
@@ -30,6 +36,30 @@ export function SignInForm({ next }: { next: string }) {
       </div>
       <Button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Email me a sign-in link'}</Button>
       <p className="text-[0.8125rem] text-stone-600">No password needed. If you’re new, this creates your account.</p>
+      <button type="button" onClick={onPassword} className="justify-self-start text-[0.875rem] font-medium text-forest-900 underline underline-offset-4">Sign in with a password instead</button>
+    </form>
+  );
+}
+
+function PasswordForm({ next, onLink }: { next: string; onLink: () => void }) {
+  const [state, action, pending] = useActionState<PasswordState, FormData>(signInWithPassword, { status: 'idle' });
+  const id = useId();
+  useEffect(() => { if (state.message) announce(state.message); }, [state]);
+  return (
+    <form action={action} noValidate className="grid gap-4">
+      <input type="hidden" name="next" value={next} />
+      <div>
+        <label htmlFor={`${id}-email`} className="text-[0.8125rem] font-medium text-forest-900">Email address</label>
+        <input id={`${id}-email`} name="email" type="email" inputMode="email" autoComplete="username" required defaultValue={state.email} className={field} placeholder="name@example.com" />
+      </div>
+      <div>
+        <label htmlFor={`${id}-pw`} className="text-[0.8125rem] font-medium text-forest-900">Password</label>
+        <input id={`${id}-pw`} name="password" type="password" autoComplete="current-password" required aria-invalid={state.status === 'error'} aria-describedby={state.status === 'error' ? `${id}-err` : undefined} className={field} />
+        {state.status === 'error' && <p id={`${id}-err`} className="mt-1.5 text-[0.8125rem] text-error">{state.message}</p>}
+      </div>
+      <Button type="submit" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</Button>
+      <p className="text-[0.8125rem] text-stone-600">Passwords are for people who have set one in their account. Everyone can use a sign-in link.</p>
+      <button type="button" onClick={onLink} className="justify-self-start text-[0.875rem] font-medium text-forest-900 underline underline-offset-4">Email me a sign-in link instead</button>
     </form>
   );
 }

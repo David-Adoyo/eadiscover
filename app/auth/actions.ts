@@ -30,3 +30,33 @@ export async function signOut() {
   await sb.auth.signOut();
   redirect('/');
 }
+
+export type PasswordState = { status: 'idle' | 'error' | 'ok'; message?: string; email?: string };
+
+/** Email and password sign-in, for people who have set a password on their account. */
+export async function signInWithPassword(_prev: PasswordState, fd: FormData): Promise<PasswordState> {
+  const email = String(fd.get('email') ?? '').trim().toLowerCase().slice(0, 200);
+  const password = String(fd.get('password') ?? '').slice(0, 200);
+  const next = safeNext(fd.get('next'));
+  if (!EMAIL.test(email) || !password) return { status: 'error', email, message: 'Enter your email address and password.' };
+  if (!(await rateLimit('pw-ip', 20, 3600)) || !(await rateLimit('pw-email', 6, 900, email))) return { status: 'error', email, message: 'Too many attempts. Please wait 15 minutes, or use a sign-in link instead.' };
+  const sb = await supabaseServer();
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) return { status: 'error', email, message: 'That email and password don’t match. Try again, or use a sign-in link.' };
+  redirect(next);
+}
+
+/** Set or change the signed-in person's password. */
+export async function setPassword(_prev: PasswordState, fd: FormData): Promise<PasswordState> {
+  const pw = String(fd.get('password') ?? '');
+  const again = String(fd.get('confirm') ?? '');
+  if (pw.length < 12 || pw.length > 128) return { status: 'error', message: 'Use at least 12 characters.' };
+  if (pw !== again) return { status: 'error', message: 'The two passwords don’t match.' };
+  const sb = await supabaseServer();
+  const { data } = await sb.auth.getUser();
+  if (!data.user) return { status: 'error', message: 'Please sign in again.' };
+  if (!(await rateLimit('pw-set', 5, 3600, data.user.id))) return { status: 'error', message: 'Too many changes. Please try again later.' };
+  const { error } = await sb.auth.updateUser({ password: pw });
+  if (error) return { status: 'error', message: /weak|pwned|leak/i.test(error.message) ? 'That password is too easy to guess or has appeared in a data breach. Choose another.' : 'We couldn’t save your password. Please try again.' };
+  return { status: 'ok', message: 'Password saved. You can now sign in with your email and password.' };
+}

@@ -39,13 +39,7 @@ export function PlacePage({ g, p, d, trips = [] }: { g: Guide; p: Place; d: Plac
   const sources = placeSources(g, d);
   const url = `${site.url}/destinations/${g.slug}/${p.slug}`;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-      { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${site.url}/destinations` },
-      { '@type': 'ListItem', position: 3, name: g.name, item: `${site.url}/destinations/${g.slug}` },
-      { '@type': 'ListItem', position: 4, name: p.name, item: url },
-    ] },
-    { '@context': 'https://schema.org', '@type': 'TouristDestination', name: p.name, description: p.line, url, image: `${site.url}${img[p.image].src}`, containedInPlace: { '@type': 'Country', name: g.slug === 'zanzibar' ? 'Tanzania' : g.name } },
+    { '@context': 'https://schema.org', '@type': 'TouristDestination', name: p.name, description: p.line, url, image: `${site.url}${img[p.image].src}`, containedInPlace: { '@type': 'Country', name: g.slug === 'zanzibar' ? 'Tanzania' : g.name }, isPartOf: { '@type': 'TouristDestination', name: g.name, url: `${site.url}/destinations/${g.slug}` } },
   ];
   const glance = [
     { label: 'Country', value: g.slug === 'zanzibar' ? 'Zanzibar, Tanzania' : g.name },

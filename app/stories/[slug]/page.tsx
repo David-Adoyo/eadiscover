@@ -1,3 +1,6 @@
+import { JsonLd, abs, pageMeta } from '@/lib/seo';
+import { img } from '@/lib/images.generated';
+import { site } from '@/config/site';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -12,7 +15,7 @@ export function generateStaticParams() { return stories.filter((s) => s.status =
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = stories.find((x) => x.slug === slug);
-  return s ? { title: s.title, description: s.dek, alternates: { canonical: `/stories/${s.slug}` } } : {};
+  return s ? pageMeta({ title: s.title, description: s.dek, path: `/stories/${s.slug}`, image: s.image, type: 'article' }) : {};
 }
 
 export default async function Story({ params }: { params: Promise<{ slug: string }> }) {
@@ -21,8 +24,16 @@ export default async function Story({ params }: { params: Promise<{ slug: string
   const b = storyBodyBySlug(slug);
   if (!s || !b) notFound();
   const others = stories.filter((x) => x.slug !== slug && x.status === 'published');
+  const iso = new Date(b.published + ' UTC').toISOString().slice(0, 10);
+  const article = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.dek, image: [abs(img[s.image].src)],
+    datePublished: iso, dateModified: iso, author: { '@type': 'Organization', name: b.byline, url: site.url },
+    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: abs('/icons/icon-512.png') } },
+    mainEntityOfPage: abs(`/stories/${s.slug}`), inLanguage: 'en-GB',
+  };
   return (
     <>
+      <JsonLd data={article} />
       <CinemaHero id="story-title" title={s.title} lede={s.dek} image={s.image} eyebrow={`${s.kicker} · ${b.minutes} min read`} crumbs={[{ label: 'Home', href: '/' }, { label: 'Stories', href: '/stories' }, { label: s.kicker }]} />
       <article className="wrap py-[clamp(3.5rem,9vw,7rem)]">
         <div className="mx-auto max-w-[44rem]">

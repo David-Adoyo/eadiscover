@@ -8,6 +8,7 @@ import { openSupportCase, updateProfile } from './actions';
 import { ActionForm } from '@/components/account/ActionForm';
 import { fieldCls, labelCls } from '@/components/account/fields';
 import { SavesSync } from '@/components/account/SavesSync';
+import { PasswordForm } from '@/components/account/PasswordForm';
 
 export const metadata: Metadata = { title: 'Your account', robots: { index: false } };
 
@@ -54,6 +55,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </nav>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
+          <div className="lg:col-span-2"><Card title="Password" id="acc-pw"><PasswordForm /></Card></div>
           <Card title="Trips and bookings" id="acc-trips">
             {(bookings.data?.length ?? 0) > 0 ? (
               <ul className="divide-y divide-forest-900/10">

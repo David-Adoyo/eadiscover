@@ -37,14 +37,6 @@ function jsonLd(g: Guide) {
   const url = `${base}/destinations/${g.slug}`;
   return [
     {
-      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: base },
-        { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${base}/destinations` },
-        { '@type': 'ListItem', position: 3, name: g.name, item: url },
-      ],
-    },
-    {
       '@context': 'https://schema.org', '@type': 'TouristDestination', name: g.name, description: g.seoDesc, url,
       image: `${base}${img[g.hero.image].src}`,
       includesAttraction: g.places.map((p) => ({ '@type': 'TouristAttraction', name: p.name, description: p.line })),

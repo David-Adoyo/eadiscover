@@ -18,19 +18,28 @@ import { PriceHint } from '@/components/listing/PriceHint';
 import Image from 'next/image';
 import { asPhotos, photoUrl } from '@/lib/listingPhotos';
 import { getRates } from '@/lib/fx';
+import { JsonLd, abs, breadcrumbLd } from '@/lib/seo';
 import { Converted, CurrencyPicker, FxNote, FxRates } from '@/components/fx/Fx';
 
 const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`);
 
 async function load(slug: string) {
   const sb = await supabaseServer();
-  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
+  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, is_demo, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
   return data;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const l = await load((await params).slug);
-  return l ? { title: l.title, description: l.summary ?? undefined } : { title: 'Listing' };
+  if (!l) return { title: 'Listing' };
+  const live = !l.is_demo && (l.partners as unknown as { status: string }).status === 'verified';
+  const cover = asPhotos(l.photos)[0];
+  const desc = (l.summary ?? '').slice(0, 300);
+  return {
+    title: l.title, description: desc || undefined, alternates: { canonical: `/listings/${l.slug}` },
+    ...(live ? {} : { robots: { index: false, follow: true } }),
+    openGraph: { title: l.title, description: desc || undefined, url: `/listings/${l.slug}`, ...(cover ? { images: [{ url: photoUrl(cover.path), alt: cover.alt || l.title }] } : {}) },
+  };
 }
 
 export default async function ListingPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -54,8 +63,18 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const cell = (se: { label: string; months: number[] }, g: { min: number; max: number | null }) => tiers.find((t) => t.label === se.label && t.months.join(',') === se.months.join(',') && t.min === g.min && t.max === g.max);
   const dateMap = Object.fromEntries((dates ?? []).map((d) => [d.id, d.start_date]));
   const signIn = `/sign-in?next=${encodeURIComponent(`/listings/${slug}`)}`;
+  const live = !l.is_demo && (l.partners as unknown as { status: string }).status === 'verified';
+  const trip = live ? {
+    '@context': 'https://schema.org', '@type': 'TouristTrip', name: l.title, description: l.summary ?? undefined, url: abs(`/listings/${l.slug}`),
+    ...(cover ? { image: [photoUrl(cover.path)] } : {}),
+    provider: { '@type': 'Organization', name: p.name },
+    itinerary: { '@type': 'ItemList', itemListElement: route.map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristDestination', name: placeByKey(r.place)?.name ?? r.name } })) },
+    ...(l.from_price_minor ? { offers: { '@type': 'Offer', price: (l.from_price_minor / 100).toFixed(2), priceCurrency: l.currency, availability: 'https://schema.org/InStock', url: abs(`/listings/${l.slug}`), offeredBy: { '@type': 'Organization', name: p.name } } } : {}),
+  } : null;
   return (
     <div className="pt-[var(--header-h)]">
+      {trip && <JsonLd data={trip} />}
+      <JsonLd data={breadcrumbLd([{ label: 'Home', href: '/' }, { label: 'Experiences', href: '/experiences' }, { label: l.title }])} />
       <FxRates rates={rates} />
       <div className="wrap pb-20 pt-6">
         {/* Cover, with up to two more photos beside it on wide screens; the rest scroll below. */}

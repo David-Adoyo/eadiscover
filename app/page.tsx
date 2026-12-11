@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { organizationLd } from '@/lib/seo';
 import { connection } from 'next/server';
 import { HeroStage } from '@/components/home/HeroStage';
 import { Chapters } from '@/components/home/Chapters';
@@ -5,6 +7,12 @@ import { Journeys } from '@/components/home/Journeys';
 import { Begin } from '@/components/home/Begin';
 import { HomePager } from '@/components/home/HomePager';
 import { site } from '@/config/site';
+
+export const metadata: Metadata = {
+  title: { absolute: 'East Africa safari & travel guide · East Africa Discover' },
+  description: 'Plan a trip to East Africa with independent guides to Kenya, Tanzania, Zanzibar, Uganda and Rwanda: when to go, where to stay and trips from verified local partners.',
+  alternates: { canonical: '/' },
+};
 
 /**
  * The homepage is four full-screen pages; everything else is one link away.
@@ -18,8 +26,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', name: site.name, url: site.url, logo: `${site.url}/icons/icon-512.png` },
-      { '@type': 'WebSite', name: site.name, url: site.url, potentialAction: { '@type': 'SearchAction', target: `${site.url}/search?where={search_term_string}`, 'query-input': 'required name=search_term_string' } },
+      organizationLd(),
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, inLanguage: 'en-GB', publisher: { '@id': `${site.url}/#org` }, potentialAction: { '@type': 'SearchAction', target: `${site.url}/search?where={search_term_string}`, 'query-input': 'required name=search_term_string' } },
     ],
   };
   return (

@@ -1,3 +1,4 @@
+import { ogImage } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/help/Accordion';
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Stories',
   description: 'Field guides, essays and journeys from East Africa: reading the Great Migration, the case for the slow safari, and Tanzania’s northern highlands.',
   alternates: { canonical: '/stories' },
+  openGraph: { url: '/stories', images: [ogImage('storyMigration')] },
 };
 
 export default function Stories() {

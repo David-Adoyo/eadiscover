@@ -5,7 +5,7 @@ import { InterestForm } from '@/components/forms/InterestForm';
 import { Photo } from '@/components/ui/Photo';
 import { verificationChecks } from '@/lib/help';
 
-export const metadata: Metadata = { title: 'Travel with confidence', description: 'How East Africa Discover verifies partners, sets prices, handles payments and labels what is real. In plain language, with what isn’t live yet.' };
+export const metadata: Metadata = { title: 'Travel with confidence', description: 'How East Africa Discover verifies partners, sets prices, handles payments and labels what is real. In plain language, with what isn’t live yet.', alternates: { canonical: '/trust' } };
 
 const pricing: [string, string][] = [
   ['The price you see is the price you pay', 'Our commission comes out of the partner’s share. It is never added on top.'],

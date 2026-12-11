@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { img } from '@/lib/images.generated';
-export const metadata: Metadata = { title: 'Photo credits' };
+export const metadata: Metadata = { title: 'Photo credits', description: 'Who took each photograph on East Africa Discover, where it was taken and the licence it is used under.', alternates: { canonical: '/credits' } };
 export default function Credits() {
   const rows = Object.entries(img);
   return (

@@ -4,7 +4,7 @@ import { ArtDirected } from '@/components/ui/Photo';
 import { WordReveal } from '@/components/ui/WordReveal';
 import type { ImageId } from '@/lib/images.generated';
 
-type Crumb = { label: string; href?: string };
+import { JsonLd, breadcrumbLd, type Crumb } from '@/lib/seo';
 
 /**
  * Full-screen opening for guide and destination pages, matching the homepage: the photograph
@@ -14,6 +14,8 @@ export function CinemaHero({ id, title, lede, image, position, crumbs, eyebrow, 
   id: string; title: string; lede: string; image: ImageId; position?: string; crumbs: Crumb[]; eyebrow?: string; action?: ReactNode; children?: ReactNode;
 }) {
   return (
+    <>
+    <JsonLd data={breadcrumbLd(crumbs)} />
     <section aria-labelledby={id} data-dark-hero style={{ ['--bar' as string]: 'clamp(2.25rem, 5svh, 3.5rem)' }} className="letterbox on-dark relative isolate flex h-[92svh] min-h-[36rem] flex-col overflow-hidden bg-forest-950 text-ivory-50 md:h-[100svh] md:min-h-[40rem]">
       <div className="absolute inset-0 -z-10 animate-hero-drift"><ArtDirected id={image} position={position} positionDesktopOnly /></div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_50%_40%,rgba(11,15,14,0)_40%,rgba(11,15,14,0.45)_100%),linear-gradient(to_bottom,rgba(11,15,14,0.5)_0%,rgba(11,15,14,0)_26%,rgba(11,15,14,0)_44%,rgba(11,15,14,0.6)_72%,rgba(11,15,14,0.92)_100%)]" />
@@ -38,5 +40,6 @@ export function CinemaHero({ id, title, lede, image, position, crumbs, eyebrow, 
         {children}
       </div>
     </section>
+    </>
   );
 }

@@ -13,6 +13,7 @@ import { experienceBySlug, experienceGuides } from '@/lib/experienceContent';
 import { placeByKey } from '@/lib/guides/placeIndex';
 import { findTrips } from '@/lib/trips';
 import { getRates } from '@/lib/fx';
+import { JsonLd, abs, pageMeta } from '@/lib/seo';
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -23,7 +24,8 @@ const plain = (s: string) => s.replace(/\*/g, '');
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const { category } = await params;
   const g = experienceBySlug(category);
-  return g ? { title: plain(g.title), description: g.lede.slice(0, 155), alternates: { canonical: `/experiences/${g.slug}` } } : {};
+  const c = categoryBySlug(category);
+  return g && c ? pageMeta({ title: `${c.name} in East Africa: trips, places and tips`, description: g.lede, path: `/experiences/${g.slug}`, image: c.image }) : {};
 }
 
 function Title({ t }: { t: string }) {
@@ -41,8 +43,13 @@ export default async function Page({ params }: { params: Promise<{ category: str
   const places = g.places.map(([k, why]) => ({ p: placeByKey(k), why })).filter((x) => x.p);
   const others = experienceGuides.filter((x) => x.slug !== g.slug);
 
+  const list = {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: `${cat.name} in East Africa`,
+    itemListElement: places.map(({ p }, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/destinations/${p!.key}`), name: p!.name })),
+  };
   return (
     <>
+      <JsonLd data={list} />
       <CinemaHero id="xp-title" title={plain(g.title)} lede={g.lede} image={cat.image} eyebrow="Experiences" crumbs={[{ label: 'Home', href: '/' }, { label: 'Experiences', href: '/experiences' }, { label: cat.name }]} />
 
       <Split id="about" title={<>What to <em>expect</em></>}>

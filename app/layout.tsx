@@ -40,6 +40,9 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: site.name, locale: 'en_GB', images: [{ url: '/images/hero/golden/elephants-golden-grass-silhouettes.jpg', width: 2000, height: 1125 }] },
   twitter: { card: 'summary_large_image' },
   manifest: '/manifest.webmanifest',
+  formatDetection: { telephone: false },
+  category: 'travel',
+  ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION, other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined } } : {}),
 };
 export const viewport: Viewport = { themeColor: '#0B0F0E', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 

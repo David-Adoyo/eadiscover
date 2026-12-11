@@ -3,7 +3,7 @@ import { Accordion, PageIntro } from '@/components/help/Accordion';
 import { InterestForm } from '@/components/forms/InterestForm';
 import { faqGroups } from '@/lib/help';
 
-export const metadata: Metadata = { title: 'Questions, answered', description: 'How planning, booking, payments, partner verification and your data work on East Africa Discover, in plain language.' };
+export const metadata: Metadata = { title: 'Questions, answered', description: 'How planning, booking, payments, partner verification and your data work on East Africa Discover, in plain language.', alternates: { canonical: '/faqs' } };
 
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage',

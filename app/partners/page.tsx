@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Photo } from '@/components/ui/Photo';
 import { ButtonLink } from '@/components/ui/Button';
 
-export const metadata: Metadata = { title: 'Become a partner', description: 'Independent guides, lodges and operators across Kenya, Tanzania, Zanzibar, Uganda and Rwanda: apply to list with East Africa Discover.' };
+export const metadata: Metadata = { title: 'Become a partner', description: 'Independent guides, lodges and operators across Kenya, Tanzania, Zanzibar, Uganda and Rwanda: apply to list with East Africa Discover.', alternates: { canonical: '/partners' } };
 
 const steps = [
   ['Apply', 'Tell us who you are and what you offer. It takes about ten minutes.'],
