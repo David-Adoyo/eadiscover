@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.3 — Fix: homepage photos turning black (Dec 2026)
+
+- After the homepage slideshow went round once, some slides (Tanzania, Zanzibar and others) came back as a black screen with only the text showing, also after scrolling away and back. Cause: slides not on show were hidden with `visibility: hidden`, and Chromium sometimes left the photo inside a returning slide hidden. Inactive slides are now hidden with `opacity: 0` and `pointer-events: none` (`components/home/HeroSwitcher.tsx`), which avoids it. They stay `aria-hidden`.
+- Checked by letting the slideshow run three full cycles on phone and desktop and scrolling away and back: no dark frames. axe clean.
+
 ## 0.11.2 — Warmer Rwanda and celebration photos (Dec 2026)
 
 - **Rwanda:** sunrise glowing orange through mist behind silhouetted trees outside Kigali (maxime niyomwungeri, Unsplash; location confirmed on the photo page). Replaces the aerial green-fields photo on the homepage Rwanda slide, menus, destination grids and the Rwanda guide hero, with a tall crop for phones.

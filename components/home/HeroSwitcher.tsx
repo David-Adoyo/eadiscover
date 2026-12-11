@@ -133,7 +133,7 @@ export function HeroSwitcher({ slides, frozen }: { slides: HeroSlide[]; frozen?:
             key={sl.key}
             ref={(el) => { layers.current[i] = el; }}
             aria-hidden={i !== active}
-            className={`absolute inset-0 overflow-hidden ${i === active ? 'z-20' : i === prev ? 'z-10' : 'invisible z-0'}`}
+            className={`absolute inset-0 overflow-hidden ${i === active ? 'z-20' : i === prev ? 'z-10' : 'pointer-events-none z-0 opacity-0'}`}
           >
             <div className={`absolute inset-0 ${i === 0 ? 'animate-hero-drift' : ''}`}>{sl.image}</div>
           </div>
