@@ -14,7 +14,7 @@ Nine vertical (9:16, 1080×1920, 30 fps, H.264) ads in the site's fonts (Archivo
 | 08-celebrations-every-party-begins-with-a-plan | Groups planning a celebration | Plan your celebration |
 | 09-celebrations-honeymoons-and-milestones | Couples and families marking an occasion | Start planning |
 
-Every ad shows **eastafrica.com** in the bottom bar throughout and large on the end card. That domain is not yet connected to the site (the Vercel project only has eadiscover.vercel.app): connect it before running the ads, or they will send people elsewhere. Claims are limited to what the site actually does (verification checks, price tables by season and group size, park fees without commission, commission from the partner's share).
+Every ad shows **eastafricadiscover.com** in the bottom bar throughout and large on the end card. That domain is not yet connected to the site (the Vercel project only has eadiscover.vercel.app): connect it before running the ads, or they will send people elsewhere. Claims are limited to what the site actually does (verification checks, price tables by season and group size, park fees without commission, commission from the partner's share).
 
 
 ## Celebration ads (08, 09)
