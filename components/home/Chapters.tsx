@@ -25,7 +25,7 @@ export function Chapters() {
           style={{ zIndex: i + 1 }}
         >
           <div className="absolute inset-0"><ArtDirected id={c.image} priority={false} position={c.position} positionDesktopOnly /></div>
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,15,14,0.95)_0%,rgba(11,15,14,0.72)_34%,rgba(11,15,14,0.25)_62%,rgba(11,15,14,0.05)_78%,rgba(11,15,14,0.35)_100%)]" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(32,27,22,0.95)_0%,rgba(32,27,22,0.72)_34%,rgba(32,27,22,0.25)_62%,rgba(32,27,22,0.05)_78%,rgba(32,27,22,0.35)_100%)]" />
           <div className="wrap relative flex h-full flex-col justify-end pb-[max(5rem,11svh)]">
             <p data-reveal className="caps text-[0.625rem] tracking-[0.3em] text-ochre-200 md:text-[0.75rem]">Chapter {c.n} · {c.place}</p>
             <h2 id={`ch-${c.n}`} data-reveal style={{ ['--i' as string]: 1 }} className="display title-cine mt-4 text-[clamp(2.6rem,0.6rem+8.4vw,9rem)] leading-[0.86]">{c.title}</h2>

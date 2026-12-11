@@ -146,12 +146,12 @@
   .title-cine { font-weight: 800; font-stretch: 125%; letter-spacing: -0.012em; }
   .caps { font-family: var(--font-display); text-transform: uppercase; font-stretch: 125%; font-weight: 600; letter-spacing: 0.16em; }
   /* Letterbox bars, as on a cinema screen */
-  .letterbox::before, .letterbox::after { content: ''; position: absolute; inset-inline: 0; height: var(--bar, 5.5svh); background: #0b0f0e; z-index: 35; pointer-events: none; }
+  .letterbox::before, .letterbox::after { content: ''; position: absolute; inset-inline: 0; height: var(--bar, 5.5svh); background: #201b16; z-index: 35; pointer-events: none; }
   .letterbox::before { top: 0; }
   .letterbox::after { bottom: 0; }
   .panel { border-radius: var(--radius-panel); overflow: hidden; isolation: isolate; }
   .eyebrow { font-family: var(--font-display); font-stretch: 125%; font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; }
-  .glass { background: rgba(11, 15, 14, 0.5); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+  .glass { background: rgba(32, 27, 22, 0.5); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
 
   /* Homepage: four full-screen pages that settle into place */
   html:has(.home-pages) { scroll-snap-type: y proximity; }
@@ -198,46 +198,46 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --color-paper: #0b0f0e;
-    --color-white: #121816;
-    --color-ivory-50: #0b0f0e;
-    --color-sand-50: #0f1412;
-    --color-sand-100: #131917;
-    --color-sand-200: #19201e;
-    --color-sand-300: #252e2b;
-    --color-sand-400: #36403c;
-    --color-sand-500: #59615c;
-    --color-sand-600: #8a8f87;
-    --color-sand-700: #b4b6ad;
-    --color-sand-800: #d6d3ca;
-    --color-sand-900: #ece7dd;
-    --color-forest-50: #141b19;
-    --color-forest-100: #1c2523;
-    --color-forest-200: #2b3633;
-    --color-forest-300: #4a5753;
-    --color-forest-400: #6f7c77;
-    --color-forest-500: #939d97;
-    --color-forest-600: #b3bab3;
-    --color-forest-700: #cdd0c8;
-    --color-forest-800: #e0ddd4;
-    --color-forest-900: #efe9df;
-    --color-forest-950: #f7f3ec;
-    --color-ochre-50: #1a1610;
-    --color-ochre-100: #251e14;
+    --color-paper: #201b16;
+    --color-white: #29231d;
+    --color-ivory-50: #201b16;
+    --color-sand-50: #241e18;
+    --color-sand-100: #2a231c;
+    --color-sand-200: #312920;
+    --color-sand-300: #3f352a;
+    --color-sand-400: #54483a;
+    --color-sand-500: #7a6d5b;
+    --color-sand-600: #a39784;
+    --color-sand-700: #c4baa8;
+    --color-sand-800: #ddd5c7;
+    --color-sand-900: #efe8dc;
+    --color-forest-50: #2a231c;
+    --color-forest-100: #322a21;
+    --color-forest-200: #43392d;
+    --color-forest-300: #605446;
+    --color-forest-400: #8f8372;
+    --color-forest-500: #ab9f8c;
+    --color-forest-600: #c5bba9;
+    --color-forest-700: #d8d0c1;
+    --color-forest-800: #e6e0d5;
+    --color-forest-900: #f1ebe1;
+    --color-forest-950: #f8f4ed;
+    --color-ochre-50: #2e2419;
+    --color-ochre-100: #3a2d1e;
     --color-ochre-200: #6b4c26;
     --color-ochre-300: #7a5629;
     --color-ochre-600: #d6a462;
     --color-ochre-700: #e2b77a;
     --color-ochre-800: #ecca9b;
     --color-ochre-900: #f4dfc0;
-    --color-charcoal-900: #e6e2da;
-    --color-stone-600: #a7aaa2;
-    --color-stone-400: #747971;
+    --color-charcoal-900: #ebe5db;
+    --color-stone-600: #b8ae9e;
+    --color-stone-400: #8f8372;
     --color-success: #7cc29d;
     --color-warning: #e2b55a;
     --color-error: #f08f7d;
     --color-info: #8dbad3;
-    --ink: #0b0f0e;
+    --ink: #201b16;
   }
   .on-dark, [data-theme='light'] {
     --color-paper: #fdfcf9;
@@ -253,10 +253,10 @@
   }
   [data-theme='light'] { color-scheme: light; }
   /* Over a photograph the ink theme's dark surfaces stay dark */
-  .on-dark { --color-forest-950: #0b0f0e; }
+  .on-dark { --color-forest-950: #201b16; }
   select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23efe9df' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
   [data-theme='light'] select, .on-dark [data-theme='light'] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23172d29' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-  ::selection { background: #e2b77a; color: #0b0f0e; }
+  ::selection { background: #e2b77a; color: #201b16; }
 }
 
 /* Page transitions (React <ViewTransition>, see components/ui/PageTransition.tsx) */

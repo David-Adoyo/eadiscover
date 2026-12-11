@@ -4,7 +4,7 @@
  * in Gmail, Outlook and Apple Mail. Kept in step with scripts/email-templates.py.
  */
 export const EMAIL_LOGO = 'https://mvlmdblcpsatgznixnac.supabase.co/storage/v1/object/public/public-media/brand/email-logo.jpg';
-const INK = '#0b0f0e', CARD = '#131c19', LINE = '#26332e', IVORY = '#f7f3ec', MUTED = '#c9c3b8', GOLD = '#e9cca8', OCHRE = '#c18b51';
+const INK = '#201b16', CARD = '#2a231c', LINE = '#3f352a', IVORY = '#f7f3ec', MUTED = '#c9c3b8', GOLD = '#e9cca8', OCHRE = '#c18b51';
 const SANS = 'Helvetica Neue,Helvetica,Arial,sans-serif';
 const SERIF = "Georgia,'Times New Roman',serif";
 

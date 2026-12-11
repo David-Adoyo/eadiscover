@@ -140,7 +140,7 @@ export function HeroSwitcher({ slides, frozen }: { slides: HeroSlide[]; frozen?:
         ) : null,
       )}
       {/* A projector's falloff: the frame darkens towards its edges and under the title */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(11,15,14,0.42)_0%,rgba(11,15,14,0.5)_55%,rgba(11,15,14,0.88)_100%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(32,27,22,0.42)_0%,rgba(32,27,22,0.5)_55%,rgba(32,27,22,0.88)_100%)]" />
 
       <div className="hero-copy relative z-40 flex flex-1 flex-col items-center justify-center px-5 pb-[var(--bar)] pt-[calc(var(--bar)+1.5rem)] text-center">
         <p key={`e-${s.key}`} className="caps animate-rise text-[0.625rem] tracking-[0.36em] text-ivory-50/85 md:text-[0.75rem] md:tracking-[0.42em]" suppressHydrationWarning>{active === 0 ? 'Kenya · Tanzania · Zanzibar · Uganda · Rwanda' : s.eyebrow}</p>

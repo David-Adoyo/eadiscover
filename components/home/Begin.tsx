@@ -9,7 +9,7 @@ export function Begin() {
     <section id="begin" aria-labelledby="begin-title" className="home-page letterbox relative z-10 flex h-[100svh] min-h-[40rem] flex-col" style={{ ['--bar' as string]: 'clamp(2.5rem, 6svh, 4rem)' }}>
       <div className="on-dark relative isolate flex flex-1 flex-col overflow-hidden bg-forest-900 text-ivory-50">
         <div className="absolute inset-0 -z-10"><Photo id="serengetiGold" sizes="100vw" position="50% 8%" /></div>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_62%_at_50%_42%,rgba(11,15,14,0.78),rgba(11,15,14,0.3)_70%,transparent_90%),linear-gradient(to_bottom,rgba(11,15,14,0.7)_0%,rgba(11,15,14,0.35)_50%,rgba(11,15,14,0.2)_72%,rgba(11,15,14,0.6)_100%)]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_62%_at_50%_42%,rgba(32,27,22,0.78),rgba(32,27,22,0.3)_70%,transparent_90%),linear-gradient(to_bottom,rgba(32,27,22,0.7)_0%,rgba(32,27,22,0.35)_50%,rgba(32,27,22,0.2)_72%,rgba(32,27,22,0.6)_100%)]" />
         <div className="mx-auto flex max-w-[64rem] flex-col items-center px-6 pt-[calc(var(--header-h)+clamp(2rem,8svh,5.5rem))] text-center">
           <span data-reveal className="block"><Symbol tone="dark" className="h-16 w-16 md:h-20 md:w-20" /></span>
           <p data-reveal style={{ ['--i' as string]: 1 }} className="caps mt-6 text-[0.625rem] tracking-[0.36em] text-ivory-50/85 md:text-[0.75rem]">Kenya · Tanzania · Zanzibar · Uganda · Rwanda</p>

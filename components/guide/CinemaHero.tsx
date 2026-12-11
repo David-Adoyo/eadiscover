@@ -18,7 +18,7 @@ export function CinemaHero({ id, title, lede, image, position, crumbs, eyebrow, 
     <JsonLd data={breadcrumbLd(crumbs)} />
     <section aria-labelledby={id} data-dark-hero style={{ ['--bar' as string]: 'clamp(2.25rem, 5svh, 3.5rem)' }} className="letterbox on-dark relative isolate flex h-[92svh] min-h-[36rem] flex-col overflow-hidden bg-forest-950 text-ivory-50 md:h-[100svh] md:min-h-[40rem]">
       <div className="absolute inset-0 -z-10 animate-hero-drift"><ArtDirected id={image} position={position} positionDesktopOnly /></div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_50%_40%,rgba(11,15,14,0)_40%,rgba(11,15,14,0.45)_100%),linear-gradient(to_bottom,rgba(11,15,14,0.5)_0%,rgba(11,15,14,0)_26%,rgba(11,15,14,0)_44%,rgba(11,15,14,0.6)_72%,rgba(11,15,14,0.92)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_50%_40%,rgba(32,27,22,0)_40%,rgba(32,27,22,0.45)_100%),linear-gradient(to_bottom,rgba(32,27,22,0.5)_0%,rgba(32,27,22,0)_26%,rgba(32,27,22,0)_44%,rgba(32,27,22,0.6)_72%,rgba(32,27,22,0.92)_100%)]" />
 
       <div className="wrap hero-copy mt-auto pb-[calc(var(--bar)+clamp(1.25rem,3.5svh,2.75rem))]">
         <nav aria-label="Breadcrumb" className="caps text-[0.625rem] tracking-[0.2em] text-ivory-50/80">
