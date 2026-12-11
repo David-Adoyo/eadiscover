@@ -1,0 +1,76 @@
+[
+  {
+    "id": "01-tourists-east-africa-wide-open", "audience": "Travellers", "cta": "Plan your journey", "sub": "Guides you can trust. Trips from verified local partners.",
+    "endTitle": "Go further <em>east.</em>",
+    "scenes": [
+      { "img": "keTsavo", "fx": 0.6, "kicker": "Kenya", "title": "Red-dusted <em>elephants</em>" },
+      { "img": "tzSerengetiLion", "fx": 0.5, "kicker": "Tanzania", "title": "Lions on the <em>kopjes</em>" },
+      { "img": "xpDhow", "fx": 0.45, "kicker": "Zanzibar", "title": "Dhows at <em>sunset</em>" },
+      { "img": "uganda", "fx": 0.5, "kicker": "Uganda", "title": "Gorillas in the <em>ferns</em>" },
+      { "img": "rwanda", "fx": 0.62, "kicker": "Rwanda", "title": "Mist over the <em>hills</em>" }
+    ]
+  },
+  {
+    "id": "02-tourists-great-migration", "audience": "Travellers", "cta": "Read the migration guide", "sub": "Month by month: where the herds tend to be.",
+    "endTitle": "Plan by the <em>season.</em>",
+    "scenes": [
+      { "img": "storyMigration", "fx": 0.5, "kicker": "The Great Migration", "title": "More than a million <em>wildebeest</em>" },
+      { "img": "tanzania", "fx": 0.55, "kicker": "July to October", "title": "The Mara River <em>crossings</em>", "note": "Timing varies with the rains each year" },
+      { "img": "keMaraDawn", "fx": 0.45, "kicker": "Kenya · Tanzania", "title": "Mara and <em>Serengeti</em>" },
+      { "img": "safari", "fx": 0.5, "kicker": "Go with locals", "title": "Safaris from verified <em>partners</em>" }
+    ]
+  },
+  {
+    "id": "03-tourists-gorillas", "audience": "Travellers", "cta": "Plan your gorilla trek", "sub": "Uganda and Rwanda, with licensed local guides.",
+    "endTitle": "An hour you <em>keep.</em>",
+    "scenes": [
+      { "img": "ugBwindi", "fx": 0.5, "kicker": "One hour", "title": "With a mountain <em>gorilla family</em>" },
+      { "img": "rwNyungwe", "fx": 0.5, "kicker": "Bwindi · Volcanoes", "title": "Into the <em>rainforest</em>" },
+      { "img": "rwVolcanoes", "fx": 0.5, "kicker": "Permits are limited", "title": "Plan <em>early</em>" },
+      { "img": "uganda", "fx": 0.5, "kicker": "Every partner checked", "title": "Licence, insurance, <em>references</em>" }
+    ]
+  },
+  {
+    "id": "04-tourists-swahili-coast", "audience": "Travellers", "cta": "Plan your coast days", "sub": "Kenya’s coast and Zanzibar, after the safari.",
+    "endTitle": "End by the <em>sea.</em>",
+    "scenes": [
+      { "img": "heroDay", "fx": 0.62, "kicker": "The Swahili coast", "title": "Warm water, <em>white sand</em>" },
+      { "img": "keLamuDhow", "fx": 0.55, "kicker": "Lamu", "title": "A town without <em>cars</em>" },
+      { "img": "xpStoneTown", "fx": 0.5, "kicker": "Stone Town", "title": "A thousand years of <em>trade</em>" },
+      { "img": "keDiani", "fx": 0.5, "kicker": "Diani", "title": "Reef, beach and <em>quiet</em>" },
+      { "img": "xpDhow", "fx": 0.45, "kicker": "Zanzibar", "title": "Sail home at <em>dusk</em>" }
+    ]
+  },
+  {
+    "id": "05-partners-safari-companies", "audience": "Safari companies", "cta": "Apply as a partner", "sub": "For licensed safari and tour operators in Kenya, Tanzania, Zanzibar, Uganda and Rwanda.",
+    "endTitle": "Your trips, <em>seen.</em>",
+    "scenes": [
+      { "img": "safari", "fx": 0.5, "kicker": "For safari companies", "title": "Show the whole <em>route</em>" },
+      { "img": "tzNgorongoro", "fx": 0.5, "kicker": "Day by day", "title": "Every stop linked to our <em>guides</em>" },
+      { "img": "keMaraLion", "fx": 0.5, "kicker": "Season and group size", "title": "The right price, <em>up front</em>" },
+      { "img": "tanzania", "fx": 0.55, "kicker": "Park fees on their own line", "title": "No commission on <em>fees and permits</em>" },
+      { "img": "tzTarangire", "fx": 0.22, "kicker": "Verified partners only", "title": "Trust travellers can <em>see</em>" }
+    ]
+  },
+  {
+    "id": "06-partners-lodges-hotels", "audience": "Lodges, camps and hotels", "cta": "Apply as a partner", "sub": "For licensed lodges, camps and hotels near East Africa’s parks and coast.",
+    "endTitle": "Be where they <em>plan.</em>",
+    "scenes": [
+      { "img": "xpKiliCamp", "fx": 0.5, "kicker": "For lodges, camps and hotels", "title": "Near the parks people <em>dream of</em>" },
+      { "img": "keSamburu", "fx": 0.6, "kicker": "Mara · Serengeti · Bwindi · Amboseli", "title": "List your <em>stay</em>" },
+      { "img": "tzTarangire", "fx": 0.22, "kicker": "Photos, rates, what’s included", "title": "All on <em>one page</em>" },
+      { "img": "serengetiGold", "fx": 0.5, "kicker": "On the destination guides", "title": "Found by travellers <em>planning now</em>" },
+      { "img": "keMaraDawn", "fx": 0.45, "kicker": "Commission from your share", "title": "Never added to <em>the price</em>" }
+    ]
+  },
+  {
+    "id": "07-partners-holiday-homes-hosts", "audience": "Holiday homes, guesthouses and hosts", "cta": "Apply as a host", "sub": "For registered holiday homes, guesthouses and homestays near the places travellers visit.",
+    "endTitle": "Host the <em>journey.</em>",
+    "scenes": [
+      { "img": "beaches", "fx": 0.5, "kicker": "For holiday homes and guesthouses", "title": "Near the places people <em>come to see</em>" },
+      { "img": "keLamuTown", "fx": 0.5, "kicker": "Lamu · Diani · Stone Town · Lake Kivu", "title": "Hosts and homestays <em>welcome</em>" },
+      { "img": "rwKivu", "fx": 0.5, "kicker": "Get verified", "title": "Registration and licences <em>checked</em>" },
+      { "img": "keDiani", "fx": 0.5, "kicker": "Travellers deal with you", "title": "No chain of <em>agents</em>" }
+    ]
+  }
+]

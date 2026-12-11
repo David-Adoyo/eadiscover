@@ -40,8 +40,9 @@ canvas { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
 .bar.top { top: 0; display: flex; align-items: center; justify-content: center; gap: 18px; }
 .bar.top img { height: 52px; }
 .bar.top b { font-family: Archivo; font-stretch: 125%; font-weight: 700; letter-spacing: .22em; font-size: 24px; text-transform: uppercase; }
-.bar.bottom { bottom: 0; }
-.prog { position: absolute; left: 84px; right: 84px; bottom: 58px; height: 3px; background: rgba(247,243,236,.18); z-index: 10; }
+.bar.bottom { bottom: 0; display: flex; justify-content: center; padding-top: 16px; }
+.bar.bottom .url { font-family: Archivo; font-stretch: 125%; font-weight: 700; letter-spacing: .26em; font-size: 24px; text-transform: uppercase; color: var(--gold); }
+.prog { position: absolute; left: 84px; right: 84px; bottom: 30px; height: 3px; background: rgba(247,243,236,.18); z-index: 10; }
 .prog i { position: absolute; inset: 0 auto 0 0; background: var(--ochre); }
 .end { position: absolute; inset: 0; z-index: 5; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 80px; background: radial-gradient(ellipse 80% 60% at 50% 42%, #1c2621 0%, var(--ink) 70%); }
 .end .logo { width: 520px; }
@@ -49,6 +50,8 @@ canvas { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
 .end p { margin-top: 40px; font-size: 34px; line-height: 1.38; color: rgba(247,243,236,.82); max-width: 840px; }
 .end .cta { margin-top: 64px; display: inline-flex; align-items: center; gap: 22px; padding: 34px 60px; border-radius: 999px; background: var(--ochre); color: var(--ink); font-family: Archivo; font-stretch: 125%; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 30px; }
 .end .aud { margin-top: 40px; font-family: Archivo; font-stretch: 125%; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; font-size: 22px; color: var(--gold); }
+.end .web { margin-top: 46px; font-family: Archivo; font-stretch: 125%; font-weight: 800; letter-spacing: .08em; font-size: 54px; color: var(--ivory); }
+.end .web::after { content: ""; display: block; height: 3px; width: 60%; margin: 16px auto 0; background: var(--ochre); }
 </style></head>
 <body><div id="stage"></div>
 <script>
@@ -91,9 +94,9 @@ window.build = (ad) => {
     <div class="scene" id="s${i}"><div class="ph" style="background-image:url(img/${s.img}.jpg);background-position:${s.fx * 100}% ${s.fy ?? 50}%"></div><div class="shade"></div>
       <div class="copy"><div class="kicker">${s.kicker}</div><h1 class="title">${lines(s.title)}</h1>${s.chip ? `<div class="chip"><span class="tick">✓</span>${s.chip}</div>` : ''}</div></div>`).join('') +
     (ad.plan ? `<div class="plan" id="plan"><h3>Your plan</h3><ul>${ad.plan.map((p, i) => `<li id="pl${i}"><span class="bx" id="bx${i}"></span>${p}</li>`).join('')}</ul></div>` : '') + `
-    <div class="end" id="end"><img class="logo" src="logo-stacked-on-dark.svg"><h2>${ad.endTitle.split('|').join('<br>')}</h2><p>${ad.sub}</p><div class="cta">${ad.cta} <span>→</span></div><div class="aud">East Africa Discover · Celebrations</div></div>
+    <div class="end" id="end"><img class="logo" src="logo-stacked-on-dark.svg"><h2>${ad.endTitle.split('|').join('<br>')}</h2><p>${ad.sub}</p><div class="cta">${ad.cta} <span>→</span></div><div class="web">eastafrica.com</div></div>
     <div class="flash" id="flash"></div><canvas id="cv" width="1080" height="1920"></canvas>
-    <div class="bar top"><img src="mark-on-dark.svg"><b>East Africa Discover</b></div><div class="bar bottom"></div><div class="prog"><i id="pg"></i></div>`;
+    <div class="bar top"><img src="mark-on-dark.svg"><b>East Africa Discover</b></div><div class="bar bottom"><span class="url">eastafrica.com</span></div><div class="prog"><i id="pg"></i></div>`;
   BURSTS = (ad.bursts || []).map((b) => ({ ...b, t: b.at === 'end' ? HOOK + ad.scenes.length * SCENE + 0.9 : b.at }));
   makeParts();
   return total;
