@@ -1,0 +1,242 @@
+[
+ {
+  "slug": "tsavo-elephants",
+  "layout": "full",
+  "img": "keTsavo",
+  "pos": "50% 50%",
+  "kicker": "Kenya · Tsavo",
+  "title": "Red dust, <em>real guides.</em>",
+  "sub": "Elephants at the waterhole, with local partners we’ve checked ourselves.",
+  "cta": "Explore Kenya"
+ },
+ {
+  "slug": "bwindi-gorillas",
+  "layout": "full",
+  "img": "ugBwindi",
+  "pos": "50% 40%",
+  "kicker": "Uganda · Bwindi",
+  "title": "One hour <em>with gorillas.</em>",
+  "sub": "A permitted trek gives you an hour with a habituated family. Plan it with a verified local guide.",
+  "cta": "Plan a gorilla trek"
+ },
+ {
+  "slug": "serengeti-slowly",
+  "layout": "split",
+  "img": "tzSerengetiLion",
+  "pos": "50% 45%",
+  "kicker": "Tanzania · Serengeti",
+  "title": "The Serengeti, <em>slowly.</em>",
+  "sub": "Lions on the kopjes, long golden evenings and a guide who knows the plains.",
+  "cta": "Explore Tanzania"
+ },
+ {
+  "slug": "follow-the-herds",
+  "layout": "full",
+  "img": "storyMigration",
+  "pos": "50% 50%",
+  "kicker": "The Great Migration",
+  "title": "Follow <em>the herds.</em>",
+  "sub": "Where the wildebeest are, month by month, so you arrive at the right time.",
+  "cta": "See when to go"
+ },
+ {
+  "slug": "kilimanjaro",
+  "layout": "frame",
+  "img": "xpKiliCamp",
+  "pos": "50% 55%",
+  "kicker": "Tanzania · Kilimanjaro",
+  "title": "5,895 m above <em>the plains.</em>",
+  "sub": "Africa’s highest summit, climbed with licensed mountain crews.",
+  "cta": "Plan the climb"
+ },
+ {
+  "slug": "forodhani-supper",
+  "layout": "split",
+  "img": "food",
+  "pos": "50% 55%",
+  "kicker": "Zanzibar · Stone Town",
+  "title": "Supper at <em>Forodhani.</em>",
+  "sub": "Lamplit grills by the sea at the night market. Come hungry.",
+  "cta": "Taste Zanzibar"
+ },
+ {
+  "slug": "culture",
+  "layout": "full",
+  "img": "xpCulture",
+  "pos": "45% 35%",
+  "kicker": "Uganda · Culture",
+  "title": "Culture, with <em>the people who live it.</em>",
+  "sub": "Music, makers and celebrations, hosted by local people.",
+  "cta": "Discover culture"
+ },
+ {
+  "slug": "safari-then-sand",
+  "layout": "frame",
+  "img": "keDiani",
+  "pos": "50% 50%",
+  "kicker": "Kenya · Diani",
+  "title": "Safari, <em>then sand.</em>",
+  "sub": "End a week in the bush on the white beaches south of Mombasa.",
+  "cta": "Plan a coast stay"
+ },
+ {
+  "slug": "rwanda-kivu",
+  "layout": "full",
+  "img": "rwKivu",
+  "pos": "50% 50%",
+  "kicker": "Rwanda · Lake Kivu",
+  "title": "Rwanda, <em>at an easy pace.</em>",
+  "sub": "Misty islands and quiet shores, a few hours from the gorilla mountains.",
+  "cta": "Explore Rwanda"
+ },
+ {
+  "slug": "five-places",
+  "layout": "grid",
+  "kicker": "East Africa",
+  "title": "Five places. <em>One plan.</em>",
+  "sub": "Kenya, Tanzania, Zanzibar, Uganda and Rwanda, planned together with verified local partners.",
+  "cta": "Start planning",
+  "tiles": [
+   [
+    "kenya",
+    "Kenya",
+    "50% 50%"
+   ],
+   [
+    "tanzania",
+    "Tanzania",
+    "50% 50%"
+   ],
+   [
+    "xpDhow",
+    "Zanzibar",
+    "50% 50%"
+   ],
+   [
+    "uganda",
+    "Uganda",
+    "50% 40%"
+   ],
+   [
+    "rwanda",
+    "Rwanda",
+    "50% 50%"
+   ]
+  ]
+ },
+ {
+  "slug": "how-it-works",
+  "layout": "list",
+  "img": "xpBalloon",
+  "pos": "70% 50%",
+  "kicker": "How it works",
+  "title": "Plan it <em>in one place.</em>",
+  "items": [
+   "Tell us where and when you’d like to go",
+   "Compare trips from verified local partners",
+   "See one clear price, with park fees shown separately",
+   "Book, pay and message safely on East Africa Discover"
+  ],
+  "cta": "Plan your journey"
+ },
+ {
+  "slug": "ngorongoro",
+  "layout": "full",
+  "img": "tzNgorongoro",
+  "pos": "50% 50%",
+  "kicker": "Tanzania · Ngorongoro",
+  "title": "Inside <em>the crater.</em>",
+  "sub": "A whole world of wildlife in one ancient caldera.",
+  "cta": "Explore Tanzania"
+ },
+ {
+  "slug": "every-party",
+  "layout": "full",
+  "img": "celebrations",
+  "pos": "50% 50%",
+  "kicker": "Celebrations",
+  "title": "Every party begins <em>with a plan.</em>",
+  "sub": "Birthdays, reunions and milestones under East African skies.",
+  "cta": "Plan a celebration"
+ },
+ {
+  "slug": "dhow-proposal",
+  "layout": "split",
+  "img": "xpDhow",
+  "pos": "50% 50%",
+  "kicker": "Proposals · Zanzibar",
+  "title": "Ask the question <em>on a dhow.</em>",
+  "sub": "Golden hour on the water, planned quietly so it stays a surprise.",
+  "cta": "Plan a proposal"
+ },
+ {
+  "slug": "honeymoon",
+  "layout": "full",
+  "img": "keMaraDawn",
+  "pos": "50% 50%",
+  "kicker": "Honeymoons · Maasai Mara",
+  "title": "Honeymoon <em>at first light.</em>",
+  "sub": "Mist on the grass, coffee in the tent and nowhere else to be.",
+  "cta": "Plan a honeymoon"
+ },
+ {
+  "slug": "booked-with-confidence",
+  "layout": "list",
+  "img": "keLewa",
+  "pos": "65% 50%",
+  "kicker": "Why East Africa Discover",
+  "title": "Booked <em>with confidence.</em>",
+  "items": [
+   "Every partner checked by a person on our team",
+   "Licences, insurance and references verified",
+   "The price you see is the price you pay",
+   "Messages and payments kept safely in one place"
+  ],
+  "cta": "How we verify"
+ },
+ {
+  "slug": "partners-operators",
+  "layout": "full",
+  "img": "safari",
+  "pos": "50% 50%",
+  "kicker": "For safari operators",
+  "title": "Your safaris, <em>seen by the world.</em>",
+  "sub": "List your trips with prices by season and group size, and reach travellers planning East Africa.",
+  "cta": "Become a partner"
+ },
+ {
+  "slug": "partners-lodges",
+  "layout": "split",
+  "img": "keLamuTown",
+  "pos": "50% 50%",
+  "kicker": "For lodges, camps & stays",
+  "title": "Your rooms, <em>discovered.</em>",
+  "sub": "Show your lodge, camp or guesthouse beside the trips that bring travellers your way.",
+  "cta": "List your stay"
+ },
+ {
+  "slug": "partners-hosts",
+  "layout": "frame",
+  "img": "zebras",
+  "pos": "50% 50%",
+  "kicker": "For hosts near the parks",
+  "title": "Open your door <em>to the world.</em>",
+  "sub": "Registered guesthouses and holiday homes near East Africa’s parks and coast can join as verified partners.",
+  "cta": "Apply to join"
+ },
+ {
+  "slug": "partners-verified",
+  "layout": "list",
+  "img": "ugMurchison",
+  "pos": "65% 50%",
+  "kicker": "For partners",
+  "title": "Verified, <em>visibly.</em>",
+  "items": [
+   "A person checks your licence, insurance and references",
+   "Your verified badge shows on every listing",
+   "Set prices by season and group size",
+   "Bookings and messages in one partner portal"
+  ],
+  "cta": "Become a partner"
+ }
+]
