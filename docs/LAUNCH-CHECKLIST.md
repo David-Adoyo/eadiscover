@@ -1,5 +1,9 @@
 # Launch checklist
 
+## Messaging and contact rules (added 28 Dec 2026)
+- [ ] **Run the database change** `supabase/migrations/20261228000100_messages_contact_guard.sql` in Supabase (SQL editor → paste → Run). Until then, conversation pages say "Messaging is being switched on" and the email/phone columns are still readable through the public API.
+- [ ] After running it, send one test message each way between a test traveller and a test partner.
+
 Everything below needs the owner. Code-side launch work (Stage 6) is done; see `STATUS.md`.
 
 ## Must do before going public

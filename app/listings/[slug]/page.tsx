@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { redactContacts } from '@/lib/contactGuard';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { supabaseServer } from '@/lib/supabase/server';
@@ -26,7 +27,14 @@ const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`)
 async function load(slug: string) {
   const sb = await supabaseServer();
   const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, is_demo, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
-  return data;
+  if (!data) return data;
+  // Defence in depth: anything saved before the contact filter existed is shown without contact details.
+  const clean = { ...data } as typeof data & Record<string, unknown>;
+  for (const k of ['title', 'summary', 'body', 'price_includes', 'price_excludes', 'cancellation_policy', 'departure_point', 'pass_through_note', 'duration_label'] as const)
+    if (typeof clean[k] === 'string') (clean as Record<string, unknown>)[k] = redactContacts(clean[k] as string);
+  const p = clean.partners as unknown as { bio?: string | null } | null;
+  if (p?.bio) (clean as Record<string, unknown>).partners = { ...p, bio: redactContacts(p.bio) };
+  return clean as typeof data;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

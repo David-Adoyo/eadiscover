@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: 'Your booking', robots: { index: fals
 const NOTE: Record<string, string> = {
   requested: 'Waiting for the partner to accept. You won’t pay anything until they do.',
   awaiting_payment: 'Pay to confirm your places.',
-  confirmed: 'Confirmed and paid. The partner will be in touch with joining details.',
+  confirmed: 'Confirmed and paid. The partner will send joining details in your messages.',
   completed: 'We hope it was wonderful. You can now share a moment from your trip.',
   declined: 'The partner couldn’t take this booking. Nothing was charged.',
   cancelled: 'Cancelled. Nothing was charged.', expired: 'The hold expired before payment, so the places were released.',
@@ -27,7 +27,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
   const v = await requireViewer(`/account/bookings/${ref}`);
   await expireHolds();
   const sb = await supabaseServer();
-  const { data: b } = await sb.from('bookings').select('*').eq('reference', ref).eq('traveller_id', v.id).maybeSingle();
+  const { data: b } = await sb.from('bookings').select('id, reference, listing_id, listing_title, status, start_date, travellers, traveller_name, currency, gross_minor, hold_expires_at, is_test, created_at').eq('reference', ref).eq('traveller_id', v.id).maybeSingle();
   if (!b) notFound();
   const [{ data: items }, { data: refunds }, { data: l }] = await Promise.all([
     sb.from('booking_items').select('label, amount_minor, commissionable').eq('booking_id', b.id),
@@ -46,6 +46,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
               <div key={k}><dt className="text-[0.8125rem] font-semibold text-stone-600">{k}</dt><dd className="mt-1 text-charcoal-900">{val}</dd></div>
             ))}
           </dl>
+          <Link href={`/messages/booking/${b.id}`} className="link-underline mt-6 mr-6 inline-block font-semibold text-forest-900">Message the partner</Link>
           {l?.slug && <Link href={`/listings/${l.slug}`} className="link-underline mt-6 inline-block text-forest-900">View the listing</Link>}
           {b.status === 'completed' && <Link href="/account/moments" className="link-underline ml-6 mt-6 inline-block text-forest-900">Share a moment</Link>}
         </Panel>
@@ -59,7 +60,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
             {b.status === 'awaiting_payment' && <form action={payBooking}><input type="hidden" name="ref" value={b.reference} /><Button type="submit" arrow>Pay {money(b.gross_minor, b.currency)}</Button></form>}
             {['requested', 'awaiting_payment'].includes(b.status) && <form action={cancelBooking}><input type="hidden" name="ref" value={b.reference} /><Button type="submit" variant="sand">Cancel</Button></form>}
           </div>
-          {['confirmed', 'completed'].includes(b.status) && <p className="mt-4 text-[0.875rem] text-stone-600">Need to cancel? Contact us from your account and we’ll apply the cancellation policy.</p>}
+          {['confirmed', 'completed'].includes(b.status) && <p className="mt-4 text-[0.875rem] text-stone-600">Need to cancel? Contact us from your account and we’ll apply the cancellation policy. Please don’t arrange changes or payments with the partner outside East Africa Discover.</p>}
         </Panel>
       </div>
     </PortalShell>

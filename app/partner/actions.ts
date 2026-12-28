@@ -9,6 +9,7 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { audit, rateLimit, str, toMinor } from '@/lib/guard';
 import { CHECK_LABELS, KINDS, MARKETS, PARTNER_TERMS_VERSION, PRODUCT_TYPES, requirePartner, requiredChecks } from '@/lib/partner';
 import type { FormResult } from '@/app/account/actions';
+import { checkFields } from '@/lib/contactGuard';
 import { lowestTier, parseRoute, parseTiers, routeDays, routePlaces } from '@/lib/commerce/pricing';
 import { placeKeys } from '@/lib/guides/placeIndex';
 import { asPhotos, MAX_LISTING_PHOTOS, type ListingPhoto } from '@/lib/listingPhotos';
@@ -28,6 +29,7 @@ export async function applyAsPartner(_p: FormResult, fd: FormData): Promise<Form
   if (!has(KINDS, kind) || !has(MARKETS, market)) return err('Choose what you offer and where you’re based.');
   if (website === undefined) return err('Website should start with https://');
   if (bio.length < 40) return err('Tell travellers a little more about you (at least a couple of sentences).');
+  { const c = checkFields({ name, bio, base_place }, 'Your public profile'); if (c) return err(`${c} Your phone and website go in their own fields, which only our verification team sees.`); }
   if (fd.get('terms') !== 'on') return err('Please confirm the partner declaration.');
   const sb = await supabaseServer();
   const { data: existing } = await sb.from('partners').select('id').eq('owner_id', v.id).is('deleted_at', null).limit(1);
@@ -48,6 +50,7 @@ export async function updatePartnerProfile(_p: FormResult, fd: FormData): Promis
   if (website === undefined) return err('Website should start with https://');
   const bio = str(fd, 'bio', 4000);
   if (bio.length < 40) return err('Your introduction should be at least a couple of sentences.');
+  { const c = checkFields({ bio, base_place: str(fd, 'base_place', 120) }, 'Your public profile'); if (c) return err(`${c} Your phone and website go in their own fields, which only our verification team sees.`); }
   const sb = await supabaseServer();
   const { error } = await sb.from('partners').update({ bio, website, phone: str(fd, 'phone', 40) || null, base_place: str(fd, 'base_place', 120) || null, licence_number: str(fd, 'licence_number', 80) || null }).eq('id', partner.id);
   if (error) return err('We couldn’t save those changes.');
@@ -102,6 +105,13 @@ export async function saveListing(_p: FormResult, fd: FormData): Promise<FormRes
   const currency = str(fd, 'currency', 3);
   const price = toMinor(str(fd, 'price', 20)), pass = toMinor(str(fd, 'pass_through', 20) || '0');
   if (title.length < 4) return err('Give the listing a title of at least four characters.');
+  {
+    const c = checkFields({
+      title, summary, body, itinerary: JSON.stringify(json(fd, 'itinerary') ?? ''),
+      ...Object.fromEntries(['pass_through_note', 'price_excludes', 'price_includes', 'departure_point', 'cancellation_policy', 'duration_label'].map((k) => [k, str(fd, k, 2000)])),
+    }, 'Listings');
+    if (c) return err(c);
+  }
   if (!has(PRODUCT_TYPES, product_type) || !has(MARKETS, market) || !category_slug) return err('Choose a type, a country and a category.');
   if (!['enquire', 'request', 'instant'].includes(booking_mode)) return err('Choose how travellers book.');
   if (!['USD', 'EUR', 'GBP', 'KES', 'TZS', 'UGX', 'RWF'].includes(currency)) return err('Choose a currency.');

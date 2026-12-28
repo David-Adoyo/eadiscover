@@ -41,7 +41,8 @@ const terms: LegalDoc = {
       'Your account lets you keep saved places across devices, see your enquiries and bookings, and share Moments after a trip.',
     ] },
     { id: 'booking', h: 'Enquiries and bookings', body: [
-      '**Enquiries.** Sending an enquiry or a journey plan does not commit you to anything. A person reads it and replies by email.',
+      '**Enquiries.** Sending an enquiry or a journey plan does not commit you to anything. A journey plan is read by our team, who reply by email. An enquiry about a partner’s trip goes to that partner, who replies in your messages on East Africa Discover.',
+      '**All contact stays here.** Every message, booking and payment between you and a partner goes through East Africa Discover. Phone numbers, email addresses, links, social handles and payment details are removed from messages, and partners never see your email address. This keeps a record of what was agreed, so we can help if something goes wrong, and keeps your booking covered by our protection.',
       '**Instant booking.** Some trips can be booked straight away. Your place is held for 30 minutes while you pay. If payment is not completed in that time, the place is released.',
       '**Booking on request.** For other trips, the partner has 48 hours to accept or decline. If they accept, your place is held for 48 hours while you pay.',
       '**Confirmation.** A booking is confirmed only when payment is received within the hold and we show it as confirmed. If a payment arrives after a hold has expired, we refund it in full rather than confirm a trip without a place.',
@@ -252,8 +253,16 @@ const partnerTerms: LegalDoc = {
     { id: 'bookings', h: 'Bookings', body: [
       '- For trips booked on request, accept or decline within 48 hours.',
       '- Honour every confirmed booking at the price and on the terms shown when it was made.',
-      '- Give travellers a working emergency contact for the whole of their trip.',
+      '- Give our team a working emergency contact for every trip. We hold it privately and use it to reach you if a traveller needs urgent help; it is not shown to travellers.',
       '- If you must cancel or make a major change, tell us and the traveller straight away. Travellers are then entitled to a full refund if they do not accept the change.',
+    ] },
+    { id: 'contact', h: 'Contact with travellers', body: [
+      'All contact with travellers you meet through East Africa Discover happens on East Africa Discover, from the first enquiry until the trip is over.',
+      '- Reply to enquiries and booking questions in your messages. Travellers’ email addresses and phone numbers are not shared with you, and yours are not shared with them.',
+      '- Do not put phone numbers, email addresses, website links, social media handles, messaging apps or payment details (including M-Pesa till or paybill numbers) in messages, listings or your public profile. Our filter refuses them, and attempts are recorded.',
+      '- Do not ask or encourage a traveller to book, pay or talk outside East Africa Discover. Taking a booking off the platform breaks these terms and removes the traveller’s protection.',
+      '- Meeting points, joining instructions and everything a traveller needs for the trip go in your listing or in messages, written without contact details. Our team can pass on anything urgent.',
+      'Repeated attempts to share contact details or move bookings elsewhere may lead us to pause your listings or end your partnership. Commission remains due on any booking that started on East Africa Discover and was completed elsewhere.',
     ] },
     { id: 'commission', h: 'Commission', body: [
       'We earn a commission on each booking made through the site. It is a percentage of the commissionable amount: your own services, such as accommodation, transport, guiding, activities and meals.',
@@ -290,6 +299,13 @@ const houseRules: LegalDoc = {
   lede: 'The standards everyone on East Africa Discover agrees to: how we treat wildlife, communities and each other, and what we will and will not publish.',
   updated: LEGAL_UPDATED,
   sections: [
+    { id: 'keep-it-here', h: 'Keep it on East Africa Discover', body: [
+      'Every conversation, booking and payment between travellers and partners happens on East Africa Discover. It means there is always a record of what was agreed, travellers stay covered by our protection, and partners are paid safely.',
+      '- Messages, enquiries, booking notes, listings and profiles cannot include phone numbers, email addresses, links or web addresses, social media handles, messaging apps or payment details. Our filter checks as you type and refuses them, including numbers written out in words.',
+      '- Travellers and partners never see each other’s email address or phone number. Partners see a traveller’s first name; the lead traveller’s full name is shared only on a confirmed booking, where permits need it.',
+      '- Asking someone to talk, book or pay somewhere else is not allowed.',
+      '- If you are asked for contact details or to pay outside East Africa Discover, please tell us. We review blocked attempts and may suspend accounts that keep trying.',
+    ] },
     { id: 'honest', h: 'Everything real, everything labelled', body: [
       '- No invented reviews, ratings, traveller numbers, stories or quotes.',
       '- Examples are labelled "Sample". A photo that is not from the trip’s partner is labelled "Illustrative photo".',

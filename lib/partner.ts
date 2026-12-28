@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { requireViewer } from '@/lib/auth';
 import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseAdmin } from '@/lib/supabase/admin';
 
 export const MARKETS = [['kenya', 'Kenya'], ['tanzania', 'Tanzania'], ['zanzibar', 'Zanzibar, Tanzania'], ['uganda', 'Uganda'], ['rwanda', 'Rwanda']] as const;
 export const KINDS = [['guide', 'Independent guide'], ['operator', 'Tour or safari operator'], ['lodge', 'Lodge, camp or hotel'], ['host', 'Host or homestay'], ['skipper', 'Skipper or boat operator'], ['other', 'Other']] as const;
@@ -21,7 +22,8 @@ export type Partner = { id: string; name: string; kind: string; market: string; 
 /** The signed-in user's partner record (first one), or null. */
 export const getMyPartner = cache(async (next = '/partner') => {
   const v = await requireViewer(next);
-  const sb = await supabaseServer();
+  // Read with the server key: phone and website are hidden from the public API, and this is the owner's own record.
+  const sb = supabaseAdmin();
   const { data } = await sb.from('partners').select('id, name, kind, market, base_place, bio, website, phone, licence_number, status, review_note, founding_partner_until, verified_at, created_at').eq('owner_id', v.id).is('deleted_at', null).order('created_at').limit(1).maybeSingle();
   return { viewer: v, partner: data as Partner | null };
 });

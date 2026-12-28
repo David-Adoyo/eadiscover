@@ -64,6 +64,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 ))}
               </ul>
             ) : <p className="text-charcoal-900">No bookings yet. When you book with a verified partner, your trip appears here.</p>}
+            <p className="mt-4"><Link href="/messages" className="link-underline font-semibold text-forest-900">Messages with partners</Link><span className="block text-[0.8125rem] text-stone-600">Your enquiries and booking conversations. All contact with partners happens here.</span></p>
             <h3 className="mt-6 text-[0.9375rem] font-semibold text-forest-900">Trip requests</h3>
             {(requests?.length ?? 0) > 0 ? (
               <ul className="mt-2 divide-y divide-forest-900/10">

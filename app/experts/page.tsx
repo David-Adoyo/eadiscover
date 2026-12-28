@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { redactContacts } from '@/lib/contactGuard';
 import Link from 'next/link';
 import { PageIntro } from '@/components/help/Accordion';
 import { Points, Split } from '@/components/pages/Editorial';
@@ -14,19 +15,18 @@ export const metadata: Metadata = {
 };
 export const revalidate = 300;
 
-type Expert = { name: string; kind: string; market: string; base_place: string | null; bio: string | null; website: string | null; verified_at: string | null };
+type Expert = { name: string; kind: string; market: string; base_place: string | null; bio: string | null; verified_at: string | null };
 
 async function experts(): Promise<Expert[]> {
   const db = supabasePublic();
   if (!db) return [];
-  const { data } = await db.from('partners').select('name, kind, market, base_place, bio, website, verified_at')
+  const { data } = await db.from('partners').select('name, kind, market, base_place, bio, verified_at')
     .eq('status', 'verified').eq('is_demo', false).is('deleted_at', null).order('verified_at', { ascending: true }).limit(200);
   return (data ?? []) as Expert[];
 }
 
 const label = (list: readonly (readonly [string, string])[], k: string) => list.find(([v]) => v === k)?.[1] ?? k;
 const date = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
-const safeUrl = (u: string | null) => (u && /^https?:\/\//.test(u) ? u : null);
 
 const kinds: [string, string][] = [
   ['Guides', 'Licensed safari, mountain and walking guides who lead trips themselves.'],
@@ -51,10 +51,9 @@ export default async function Experts() {
                   <p className="caps text-[0.625rem] tracking-[0.16em] text-ochre-700">{label(KINDS, e.kind)}</p>
                   <h3 className="mt-2 text-[1.25rem] font-semibold text-forest-900">{e.name}</h3>
                   <p className="mt-1 text-[0.9375rem] text-stone-600">{[e.base_place, label(MARKETS, e.market)].filter(Boolean).join(', ')}</p>
-                  {e.bio && <p className="mt-4 line-clamp-4 text-charcoal-900">{e.bio}</p>}
+                  {e.bio && <p className="mt-4 line-clamp-4 text-charcoal-900">{redactContacts(e.bio)}</p>}
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 text-[0.875rem]">
                     {e.verified_at && <span className="inline-flex items-center gap-1.5 text-forest-900"><svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 text-ochre-700" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>Verified {date(e.verified_at)}</span>}
-                    {safeUrl(e.website) && <a href={safeUrl(e.website)!} rel="noopener nofollow" target="_blank" className="link-underline font-medium text-forest-900">Website<span className="sr-only"> of {e.name} (opens in a new tab)</span></a>}
                   </div>
                 </li>
               ))}

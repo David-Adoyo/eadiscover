@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.15.0 — 28 Dec 2026: all contact stays on East Africa Discover
+- New message threads for every booking and enquiry (`/messages`), with email alerts that never carry the message text.
+- Contact filter (`lib/contactGuard.ts`) refuses phone numbers (spaced, dotted, spelled-out, Swahili, "double seven"), email addresses (including "at … dot com"), links, social handles, messaging apps, mobile-money accounts and requests to talk or pay elsewhere. Checks live as you type; applied to messages, enquiries, booking notes, listings and partner profiles; anything older is redacted on display.
+- Partners no longer see traveller emails; travellers no longer see partner websites or phones. Database change hides those columns from the public API and adds a last-line check on messages, enquiries and booking notes.
+- House rules, Terms and Partner terms updated.
+
 ## 0.14.0 — Journeys, Celebrations and branded emails (Dec 2026)
 
 - **Journeys (`/journeys`, `/journeys/[slug]`):** six researched routes (Great Migration, Rwanda gorillas, Uganda primates and savannah, Kilimanjaro, Northern Tanzania, Kenya safari and coast), each with an estimated length, best months, a stop-by-stop route linked to the guides, things to know, an enquiry form and a "Start planning" link that pre-fills `/plan`.
