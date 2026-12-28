@@ -73,6 +73,31 @@ h1 em { font-family: Instrument; font-style: italic; font-weight: 400; font-stre
 /* months */
 .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 34px; }
 .months div { height: 74px; border-radius: 4px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-family: Archivo; font-stretch: 125%; font-weight: 700; font-size: 17px; letter-spacing: .06em; color: var(--ink); }
+
+/* ── Story 9:16 (1080×1920). Keeps text out of the top ~220px and bottom ~300px that Stories UI covers. ── */
+html.story, html.story body, html.story #ad { height: 1920px; }
+html.story .brand { top: 230px !important; }
+html.story .cap { top: 244px !important; }
+html.story .foot { bottom: 310px; }
+html.story h1 { font-size: 104px; }
+html.story .sub { font-size: 33px; }
+html.story .k { font-size: 26px; }
+html.story .full .copy { bottom: 440px; }
+html.story .full .shade { background: linear-gradient(to bottom, rgba(32,27,22,.6) 0%, rgba(32,27,22,0) 18%, rgba(32,27,22,0) 34%, rgba(32,27,22,.82) 56%, rgba(32,27,22,.97) 74%, rgba(32,27,22,1) 100%); }
+html.story .split .ph { height: 1060px; }
+html.story .split .phfade { top: 800px; height: 260px; }
+html.story .split .copy { top: 990px; }
+html.story .split h1 { font-size: 96px; }
+html.story .frame .ph { top: 320px; height: 820px; }
+html.story .frame .copy { top: 1190px; }
+html.story .frame h1 { font-size: 90px; }
+html.story .grid .tiles { height: 1100px; }
+html.story .grid .brand { top: 230px !important; }
+html.story .grid .copy { top: 1150px; }
+html.story .grid h1 { font-size: 88px; }
+html.story .list .copy { top: 360px; width: 780px; }
+html.story .list h1 { font-size: 92px; }
+html.story .list li { font-size: 32px; padding: 24px 0; }
 </style></head>
 <body><div id="ad"></div>
 <script>

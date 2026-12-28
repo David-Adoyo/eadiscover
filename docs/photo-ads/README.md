@@ -1,6 +1,6 @@
 # Photo ads (20)
 
-1080×1350 (4:5) for Instagram, Facebook and LinkedIn feeds. Brand fonts and warm palette; every ad ends with eastafricadiscover.com.
+1080×1350 (4:5) for Instagram, Facebook and LinkedIn feeds, plus Story versions at 1080×1920 (9:16) in `story/` (same numbers, `-story` suffix) for Instagram and Facebook Stories, WhatsApp Status and TikTok. Story text stays clear of the top and bottom areas that app buttons cover. Brand fonts and warm palette; every ad ends with eastafricadiscover.com.
 
 | # | File | Audience | Caption | Photo |
 |---|---|---|---|---|
