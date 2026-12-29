@@ -9,6 +9,9 @@ import { ActionForm } from '@/components/account/ActionForm';
 import { fieldCls, labelCls } from '@/components/account/fields';
 import { SavesSync } from '@/components/account/SavesSync';
 import { PasswordForm } from '@/components/account/PasswordForm';
+import { submissionRef } from '@/lib/store';
+
+const REQ_STATUS: Record<string, string> = { new: 'Received', under_review: 'Being reviewed', awaiting_customer: 'Waiting for you', preparing_proposal: 'Proposal in progress', proposal_sent: 'Proposal sent', converted: 'Booked', closed: 'Closed' };
 
 export const metadata: Metadata = { title: 'Your account', robots: { index: false } };
 
@@ -32,7 +35,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     sb.from('bookings').select('id, reference, status, listing_title, start_date').eq('traveller_id', v.id).order('created_at', { ascending: false }).limit(10),
   ]);
   // Trip requests sent before or after signing in, matched on the verified sign-in email. Read with the service key, scoped to this email only.
-  const { data: requests } = await supabaseAdmin().from('submissions').select('id, topic, kind, created_at, handled_at').eq('email', v.email).in('kind', ['enquiry']).order('created_at', { ascending: false }).limit(10);
+  const { data: requests } = await supabaseAdmin().from('submissions').select('id, topic, kind, created_at, handled_at, status').eq('email', v.email).in('kind', ['enquiry']).order('created_at', { ascending: false }).limit(10);
   return (
     <div className="pt-[var(--header-h)]">
       <SavesSync />
@@ -51,7 +54,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <Link href="/saved" className="press inline-flex min-h-11 items-center rounded-full bg-forest-900 px-5 font-medium text-ivory-50">Saved · {saves.count ?? 0}</Link>
           <Link href="/account/moments" className="press inline-flex min-h-11 items-center rounded-full bg-sand-200 px-5 font-medium text-forest-900">My moments</Link>
           {(partners.data?.length ?? 0) > 0 ? <Link href="/partner" className="press inline-flex min-h-11 items-center rounded-full bg-sand-200 px-5 font-medium text-forest-900">Partner portal</Link> : <Link href="/partners/apply" className="press inline-flex min-h-11 items-center rounded-full bg-sand-200 px-5 font-medium text-forest-900">Apply as a partner</Link>}
-          {isStaff(v) && <Link href="/admin" className="press inline-flex min-h-11 items-center rounded-full bg-ochre-500 px-5 font-medium text-forest-950">Admin</Link>}
+          {isStaff(v) && <Link href="/admin" className="press inline-flex min-h-11 items-center rounded-full bg-ochre-500 px-5 font-medium text-[#0b0f0e] hover:bg-ochre-400">Admin</Link>}
         </nav>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
@@ -68,7 +71,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <h3 className="mt-6 text-[0.9375rem] font-semibold text-forest-900">Trip requests</h3>
             {(requests?.length ?? 0) > 0 ? (
               <ul className="mt-2 divide-y divide-forest-900/10">
-                {requests!.map((r) => <li key={r.id} className="flex justify-between gap-4 py-2.5 text-[0.9375rem]"><span>{r.topic.replace(/^plan:/, 'Journey: ').replace(/\+/g, ', ')}</span><span className="text-stone-600">{fmt(r.created_at)} · {r.handled_at ? 'Replied' : 'With our team'}</span></li>)}
+                {requests!.map((r) => <li key={r.id} className="flex justify-between gap-4 py-2.5 text-[0.9375rem]"><span>{r.topic.replace(/^plan:/, 'Journey: ').replace(/\+/g, ', ')}</span><span className="text-right text-stone-600">{submissionRef(r.id)} · {fmt(r.created_at)} · {REQ_STATUS[(r as { status?: string }).status ?? ''] ?? (r.handled_at ? 'Closed' : 'With our team')}</span></li>)}
               </ul>
             ) : <p className="mt-2 text-charcoal-900">None yet. <Link href="/plan" className="link-underline text-forest-900">Plan a journey</Link></p>}
           </Card>

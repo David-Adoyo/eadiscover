@@ -16,7 +16,7 @@ export default async function ApplyPage() {
       intro="Tell us who you are. After you apply, you’ll upload your licences and insurance in the partner portal. Nothing is shown to travellers until our team has verified you.">
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
         <Panel>
-          <ActionForm action={applyAsPartner} submit="Send application">
+          <ActionForm action={applyAsPartner} submit="Send application" event="partner_application_sent">
             <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             <div><label htmlFor="pn" className={labelCls}>Business or trading name</label><input id="pn" name="name" required minLength={2} maxLength={120} autoComplete="organization" className={fieldCls} /></div>
             <div className="grid gap-4 sm:grid-cols-2">

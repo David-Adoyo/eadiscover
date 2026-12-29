@@ -1,4 +1,21 @@
 # Changelog
+## v0.16.0 — 29 Dec 2026: masterplan v2 phases 2 and 3
+
+**Security fix.** Two database guards (staff roles and reviews) decided "privileged caller" with `current_user`, which is always the owner inside `security definer` functions, so any signed-in user could have made themselves admin through the API. Fixed in `20261229000500_fix_guard_regression.sql` and proven with a rolled-back test as a throwaway user (self-promotion, self-assigned staff role, fake review and self-publishing all blocked; own profile edits still work).
+
+**Phase 2**
+- Two new listing types: transport (transfers, drivers, vehicle hire) and local guides or hosts, with planning commission defaults to confirm before launch.
+- "Good to know" details per listing (languages, private or group, minimum age, schedule, meeting point, accessibility, safety, plus type-specific fields), shown on trip pages. New "Private or group" filter and "Book by kind" menu links.
+- Staff roles (super, operations, verification, content, finance, support), enforced on every admin page and action, and in the database for role changes.
+- Email alerts for partner, listing, booking and enquiry notifications; optional email to the traveller when staff change a trip request's status.
+- Finance report (`/admin/finance`): gross, park fees, commission, processing fees, partner payable and refunds per currency, filters, CSV download (logged, spreadsheet-formula safe).
+
+**Phase 3**
+- Reviews: only the traveller on a completed booking can review (checked in the database); staff publish or reject; partners reply once, publicly; contact details refused. Published reviews show on trip pages, with an average only from three reviews.
+- Traveller accounts show each trip request's reference and status.
+- Analytics events for search, filters, trip requests, partner applications, reviews and sign-in links. No personal data is sent.
+- Contrast fix for ochre buttons in the menu, account and journey pages.
+
 ## Budget matching
 
 - `lib/match.ts`: ranks live trips from verified partners against a trip-planner request. A trip must be in a chosen country (or visit the chosen place) and be priced for the group size. It uses the partner's own price for the traveller's month and group, converted to US dollars, and keeps trips within the budget band or up to 15% over ("a little over"). Then it scores place, month, length and interests. Tests: `tests/match.test.ts`.

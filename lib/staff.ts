@@ -10,15 +10,15 @@ export const STAFF_ROLES = [
 ] as const;
 export type StaffRole = (typeof STAFF_ROLES)[number][0];
 
-export type Perm = 'overview' | 'partners' | 'evidence' | 'listings' | 'bookings' | 'refunds' | 'inbox' | 'moments' | 'commission' | 'finance' | 'users' | 'audit' | 'settings';
+export type Perm = 'overview' | 'partners' | 'evidence' | 'listings' | 'bookings' | 'refunds' | 'inbox' | 'moments' | 'commission' | 'finance' | 'users' | 'audit' | 'settings' | 'reviews';
 
 const GRANTS: Record<StaffRole, Perm[] | '*'> = {
   super: '*',
-  operations: ['overview', 'partners', 'listings', 'bookings', 'inbox', 'moments', 'audit'],
+  operations: ['overview', 'partners', 'listings', 'bookings', 'inbox', 'moments', 'reviews', 'audit'],
   verification: ['overview', 'partners', 'evidence', 'listings'],
-  content: ['overview', 'listings', 'moments'],
+  content: ['overview', 'listings', 'moments', 'reviews'],
   finance: ['overview', 'bookings', 'refunds', 'commission', 'finance', 'audit'],
-  support: ['overview', 'bookings', 'inbox', 'moments'],
+  support: ['overview', 'bookings', 'inbox', 'moments', 'reviews'],
 };
 
 export function effectiveStaffRole(role: string, staffRole: string | null | undefined): StaffRole | null {
@@ -38,7 +38,7 @@ export function can(role: string, staffRole: string | null | undefined, perm: Pe
 export const ADMIN_PAGES: { href: string; label: string; perm: Perm }[] = [
   { href: '/admin', label: 'Overview', perm: 'overview' }, { href: '/admin/partners', label: 'Partners', perm: 'partners' },
   { href: '/admin/listings', label: 'Listings', perm: 'listings' }, { href: '/admin/bookings', label: 'Bookings', perm: 'bookings' },
-  { href: '/admin/inbox', label: 'Inbox', perm: 'inbox' }, { href: '/admin/moments', label: 'Moments', perm: 'moments' },
+  { href: '/admin/inbox', label: 'Inbox', perm: 'inbox' }, { href: '/admin/moments', label: 'Moments', perm: 'moments' }, { href: '/admin/reviews', label: 'Reviews', perm: 'reviews' },
   { href: '/admin/commission', label: 'Commission', perm: 'commission' }, { href: '/admin/finance', label: 'Finance', perm: 'finance' },
   { href: '/admin/users', label: 'Users', perm: 'users' }, { href: '/admin/audit', label: 'Audit log', perm: 'audit' },
 ];

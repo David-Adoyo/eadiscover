@@ -1,5 +1,6 @@
 'use client';
 import { useActionState, useEffect, useId, useRef } from 'react';
+import { track } from '@/lib/track';
 import { submitPlan, type PlanState } from '@/app/actions';
 import { Button } from '@/components/ui/Button';
 import { announce } from '@/components/ui/Announcer';
@@ -20,7 +21,7 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace, init
   const id = useId();
   const ok = useRef<HTMLDivElement>(null);
   const year = new Date().getFullYear();
-  useEffect(() => { if (state.message) announce(state.message); if (state.status === 'ok') ok.current?.focus(); }, [state]);
+  useEffect(() => { if (state.message) announce(state.message); if (state.status === 'ok') { ok.current?.focus(); track('trip_request_sent', { matches: state.matches?.length ?? 0 }); } }, [state]);
   const fe = state.fieldErrors ?? {};
 
   if (state.status === 'ok')

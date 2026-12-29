@@ -63,6 +63,10 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const p = l.partners as unknown as { name: string; kind: string; base_place: string | null; bio: string | null; verified_at: string | null };
   const v = await getViewer();
   const sb = await supabaseServer();
+  // Published reviews only; each comes from a completed booking (checked in the database).
+  const { data: reviews } = await sb.from('reviews').select('id, rating, title, body, display_name, published_at, partner_reply').eq('listing_id', l.id).eq('status', 'published').order('published_at', { ascending: false }).limit(20);
+  const rv = reviews ?? [];
+  const avg = rv.length >= 3 ? rv.reduce((a, r) => a + r.rating, 0) / rv.length : null;
   const { data: dates } = await sb.from('availability').select('id, start_date, seats, price_minor').eq('listing_id', l.id).gte('start_date', new Date().toISOString().slice(0, 10)).gt('seats', 0).order('start_date').limit(30);
   const cat = categories.find((c) => c.slug === l.category_slug) ?? categories[0]!;
   const market = MARKETS.find(([k]) => k === l.market)?.[1];
@@ -211,6 +215,20 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             {l.price_includes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">What’s included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_includes}</p></>}
             {l.price_excludes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Not included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_excludes}</p></>}
             {l.cancellation_policy && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Cancellation</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.cancellation_policy}</p></>}
+            {rv.length > 0 && (
+              <section aria-labelledby="rev" className="mt-10">
+                <h2 id="rev" className="text-[1.375rem] font-semibold text-forest-900">Reviews from travellers{avg != null && <span className="ml-3 text-[1rem] font-normal text-stone-600">{avg.toFixed(1)} out of 5 from {rv.length}</span>}</h2>
+                <p className="mt-1 text-[0.8125rem] text-stone-600">Only travellers with a completed booking can review. We check each review before it appears and don’t edit what travellers say.</p>
+                <ul className="mt-4 grid max-w-2xl gap-4">{rv.map((r) => (
+                  <li key={r.id} className="rounded-[var(--radius-card)] bg-sand-100 p-5">
+                    <p className="text-[0.875rem] font-semibold text-forest-900"><span className="sr-only">Rated {r.rating} out of 5. </span><span aria-hidden>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span>{r.title ? ` · ${r.title}` : ''}</p>
+                    <p className="mt-2 whitespace-pre-line text-[0.9375rem] text-charcoal-900">{redactContacts(r.body)}</p>
+                    <p className="mt-2 text-[0.8125rem] text-stone-600">{r.display_name}{r.published_at ? ` · ${fmtDate(r.published_at)}` : ''}</p>
+                    {r.partner_reply && <p className="mt-3 border-l-2 border-ochre-700/40 pl-3 text-[0.875rem] text-charcoal-900"><span className="font-semibold">Reply from {p.name}:</span> {redactContacts(r.partner_reply)}</p>}
+                  </li>
+                ))}</ul>
+              </section>
+            )}
             <section className="mt-10 rounded-[var(--radius-panel)] bg-sand-100 p-6">
               <p className="flex items-center gap-3 text-[0.8125rem] font-semibold text-stone-600">Your host <Pill s="verified" /></p>
               <h2 className="mt-2 text-[1.375rem] font-semibold text-forest-900">{p.name}</h2>

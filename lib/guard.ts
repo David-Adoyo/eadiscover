@@ -19,7 +19,7 @@ export async function audit(actorId: string, action: string, entity: string, ent
   await supabaseAdmin().from('audit_log').insert({ actor_id: actorId, action, entity, entity_id: entityId, detail });
 }
 
-const EMAIL_KINDS: Record<string, string> = { partner: 'Partner account', listing: 'Your listing', booking: 'Booking update', enquiry: 'Your trip request' };
+const EMAIL_KINDS: Record<string, string> = { partner: 'Partner account', listing: 'Your listing', booking: 'Booking update', enquiry: 'Your trip request', review: 'Your review' };
 
 /**
  * In-app notice, plus an email for partner, listing, booking and enquiry events (masterplan v2, section 21).

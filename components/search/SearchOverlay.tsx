@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import { track } from '@/lib/track';
 import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { search, type SearchItem } from '@/lib/fuzzy';
@@ -46,7 +47,7 @@ export function SearchOverlay({ open, initial, onClose }: { open: boolean; initi
   useEffect(() => { setSel(0); }, [q]);
   useEffect(() => { list.current?.querySelector(`[data-i="${sel}"]`)?.scrollIntoView({ block: 'nearest' }); }, [sel]);
 
-  const go = (href: string) => { onClose(); router.push(href); };
+  const go = (href: string) => { track('search_result_opened', { query_length: q.trim().length, section: href.split('/')[1] ?? '' }); onClose(); router.push(href); };
   const all = () => go(`/search?where=${encodeURIComponent(q.trim())}`);
 
   const onKey = (e: React.KeyboardEvent) => {

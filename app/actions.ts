@@ -4,6 +4,7 @@ import { storeSubmission, type Submission } from '@/lib/store';
 import { alertTeam, link, sendLater } from '@/lib/email';
 import { matchTrips } from '@/lib/trips';
 import { categories } from '@/lib/data';
+import { getViewer } from '@/lib/auth';
 
 export type FormState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name', string>>; values?: { email?: string; name?: string } };
 
@@ -90,6 +91,7 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
   const { stored, ref, duplicate } = await storeSubmission({
     kind: 'enquiry', topic: `plan:${where.join('+') || 'unsure'}`, email, name, message: lines.join('\n').trim(), consent,
     consentText: one(fd, 'consent_text', 300) || 'Email me about my trip.', at: new Date().toISOString(),
+    userId: (await getViewer().catch(() => null))?.id ?? null,
   });
   if (!stored) return { status: 'error', message: 'We couldn’t send that just now. Please try again in a moment.' };
   const refLine = ref ? ` Your reference is ${ref}.` : '';

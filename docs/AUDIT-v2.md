@@ -59,6 +59,13 @@ database, and browser tests at 1440px and 390px with axe accessibility checks.
 
 **Phase 3: after your decisions:** payment provider integration and live test, reviews, launch checklist sign-off (`docs/LAUNCH-CHECKLIST.md`).
 
+## 4a. Progress (29 Dec 2026)
+- Phase 1 (P0 and quick P1): done.
+- Phase 2: done. Transport and guide listings, listing details, staff roles, status and partner emails, finance report with CSV.
+- Phase 3: done, except live payments. Reviews from completed bookings with moderation and partner replies, request status in accounts, analytics events.
+- All database changes are applied. A security regression in two guards was found and fixed the same day.
+- Not possible without you: live payments (choose a provider), email sending (domain), business details, reply-time promise.
+
 ## 5. Decisions needed from you
 
 1. Legal entity, registered address, contact email, WhatsApp, support hours.

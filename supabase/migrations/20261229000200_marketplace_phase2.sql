@@ -44,7 +44,7 @@ create or replace function public.guard_profile_role() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if (new.role <> old.role or new.staff_role is distinct from old.staff_role)
-     and not private.has_role('admin') and current_user not in ('postgres', 'service_role') then
+     and not private.has_role('admin') and not private.is_privileged() then
     raise exception 'role can only be changed by an admin';
   end if;
   return new;

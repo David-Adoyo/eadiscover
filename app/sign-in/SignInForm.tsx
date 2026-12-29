@@ -1,5 +1,6 @@
 'use client';
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
+import { track } from '@/lib/track';
 import { sendSignInLink, signInWithPassword, type PasswordState, type SignInState } from '@/app/auth/actions';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
@@ -17,7 +18,7 @@ function LinkForm({ next, onPassword }: { next: string; onPassword: () => void }
   const [state, action, pending] = useActionState<SignInState, FormData>(sendSignInLink, { status: 'idle' });
   const id = useId();
   const done = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (state.status === 'sent') { announce('Check your email for a sign-in link'); done.current?.focus(); } else if (state.message) announce(state.message); }, [state]);
+  useEffect(() => { if (state.status === 'sent') { track('sign_in_link_sent'); announce('Check your email for a sign-in link'); done.current?.focus(); } else if (state.message) announce(state.message); }, [state]);
   if (state.status === 'sent')
     return (
       <div ref={done} tabIndex={-1} className="on-dark rounded-[var(--radius-panel)] bg-forest-900 p-7 text-ivory-50 outline-none">

@@ -1,9 +1,11 @@
 # Launch checklist
 
+- [x] **Database changes applied (29 Dec 2026)**: contact guard, enquiry workflow, marketplace phase 2, reviews, security fixes and the guard regression fix (`supabase/migrations/20261228000100` to `20261229000500`). Backups of the affected tables were taken first.
+- [ ] **Supabase Pro** turns on leaked-password protection (the only remaining Supabase security warning), daily backups and no auto-pause.
+- [ ] **Vercel custom events** (search, filters, trip requests, partner applications, reviews, sign-in) need Vercel Pro to appear in Analytics. Page views work on the free plan.
+
 ## Messaging and contact rules (added 28 Dec 2026)
-- [ ] **Run the database change** `supabase/migrations/20261228000100_messages_contact_guard.sql` in Supabase (SQL editor → paste → Run). Until then, conversation pages say "Messaging is being switched on" and the email/phone columns are still readable through the public API.
-- [ ] **Run the second database change** `supabase/migrations/20261229000100_enquiry_workflow.sql` the same way. It turns on statuses, assignment and private notes for trip requests in Admin → Inbox. Safe to run more than once.
-- [ ] After running it, send one test message each way between a test traveller and a test partner.
+- [ ] Send one test message each way between a test traveller and a test partner.
 
 Everything below needs the owner. Code-side launch work (Stage 6) is done; see `STATUS.md`.
 

@@ -8,7 +8,7 @@ import path from 'node:path';
  * server-only secret key (the table has no anonymous insert policy). Without it
  * (local review) they append to ./data/*.ndjson, which is git-ignored.
  */
-export type Submission = { kind: 'interest' | 'newsletter' | 'enquiry'; topic: string; email: string; name?: string; message?: string; consent: boolean; consentText: string; at: string };
+export type Submission = { kind: 'interest' | 'newsletter' | 'enquiry'; topic: string; email: string; name?: string; message?: string; consent: boolean; consentText: string; at: string; userId?: string | null };
 
 /** Human reference for a stored submission, e.g. EAD-00042. */
 export const submissionRef = (id: number) => `EAD-${String(id).padStart(5, '0')}`;
@@ -29,7 +29,7 @@ export async function storeSubmission(s: Submission): Promise<{ stored: boolean;
       const res = await fetch(`${url}/rest/v1/submissions?select=id`, {
         method: 'POST',
         headers: { apikey: key, 'content-type': 'application/json', prefer: 'return=representation' },
-        body: JSON.stringify({ kind: s.kind, topic: s.topic, email: s.email, name: s.name ?? null, message: s.message ?? null, consent: s.consent, consent_text: s.consentText }),
+        body: JSON.stringify({ kind: s.kind, topic: s.topic, email: s.email, name: s.name ?? null, message: s.message ?? null, consent: s.consent, consent_text: s.consentText, user_id: s.userId ?? null }),
         cache: 'no-store',
       });
       if (!res.ok) { console.error('submission insert failed', res.status, (await res.text()).slice(0, 200)); return { stored: false }; }

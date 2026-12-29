@@ -109,7 +109,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
             <Link href="/search" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openSearch(); }} onPointerEnter={() => { void import('@/components/search/SearchOverlay').then((m) => m.loadIndex()); }} className={`press grid h-11 w-11 place-items-center rounded-full ${hov}`} aria-label="Search" aria-keyshortcuts="Control+K /"><Svg k="search" /></Link>
             <Link href="/saved" className={`press relative hidden h-11 w-11 sm:grid place-items-center rounded-full ${hov}`} aria-label={`Saved${list.length ? ` (${list.length})` : ''}`}>
               <Svg k="heart" />
-              {list.length > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-ochre-500 px-1 text-[0.625rem] font-semibold text-forest-950">{list.length}</span>}
+              {list.length > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-ochre-500 px-1 text-[0.625rem] font-semibold text-[#0b0f0e]">{list.length}</span>}
             </Link>
             <Link href="/account" className={`press hidden h-11 w-11 sm:grid place-items-center rounded-full ${hov}`} aria-label="Your account"><Svg k="user" /></Link>
             <TalkButton className={`caps press ml-1 hidden min-h-11 items-center whitespace-nowrap rounded-full px-4 text-[0.6875rem] transition-colors lg:flex xl:hidden min-[1680px]:flex ${hov}`}>Talk to us</TalkButton>
@@ -204,7 +204,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
             ))}
           </ul>
           <div className="mt-10 grid gap-3">
-            <Link href="/plan" onClick={closeMenu} className="press flex min-h-12 items-center justify-center rounded-[10px] bg-ochre-500 font-medium text-forest-950">Plan Your Journey</Link>
+            <Link href="/plan" onClick={closeMenu} className="press flex min-h-12 items-center justify-center rounded-[10px] bg-ochre-500 font-medium text-[#0b0f0e]">Plan Your Journey</Link>
             <button type="button" onClick={() => { closeMenu(); setTimeout(() => openTalk(), 320); }} className="press flex min-h-12 items-center justify-center rounded-[10px] bg-ivory-50/10">Talk to us</button>
           </div>
         </nav>

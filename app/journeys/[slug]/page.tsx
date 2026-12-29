@@ -53,7 +53,7 @@ export default async function JourneyPage({ params }: { params: Promise<{ slug: 
             if (!p) return null;
             return (
               <li key={s.place} className="relative">
-                <span aria-hidden className="absolute -left-[2.6rem] top-1 grid h-5 w-5 place-items-center rounded-full bg-ochre-500 text-[0.625rem] font-bold text-forest-950">{i + 1}</span>
+                <span aria-hidden className="absolute -left-[2.6rem] top-1 grid h-5 w-5 place-items-center rounded-full bg-ochre-500 text-[0.625rem] font-bold text-[#0b0f0e]">{i + 1}</span>
                 <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
                   <div>
                     <p className="caps text-[0.6875rem] text-ochre-700">{s.stay} · {p.country}</p>

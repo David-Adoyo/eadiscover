@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { track } from '@/lib/track';
 import dynamic from 'next/dynamic';
 import { useRef, useState, type ReactNode } from 'react';
 
@@ -15,7 +16,7 @@ function Fields({ fields, prefix }: { fields: FilterField[]; prefix: string }) {
       {fields.map((f) => (
         <div key={f.id}>
           <label htmlFor={`${prefix}${f.id}`} className="pl-5 text-[0.8125rem] font-medium text-forest-900">{f.label}</label>
-          <select id={`${prefix}${f.id}`} name={f.name} defaultValue={f.value} className={fieldCls} onChange={(e) => prefix === 'd-' && e.currentTarget.form?.requestSubmit()}>
+          <select id={`${prefix}${f.id}`} name={f.name} defaultValue={f.value} className={fieldCls} onChange={(e) => { track('filter_used', { filter: f.name }); if (prefix === 'd-') e.currentTarget.form?.requestSubmit(); }}>
             <option value="">{f.any}</option>
             {f.groups.map((g, gi) =>
               g.label ? (
