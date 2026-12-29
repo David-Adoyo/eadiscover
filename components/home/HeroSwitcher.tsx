@@ -139,19 +139,26 @@ export function HeroSwitcher({ slides, frozen }: { slides: HeroSlide[]; frozen?:
           </div>
         ) : null,
       )}
-      {/* A projector's falloff: the frame darkens towards its edges and under the title */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(32,27,22,0.42)_0%,rgba(32,27,22,0.5)_55%,rgba(32,27,22,0.88)_100%)]" />
+      {/* Darker towards the lower left, where the words sit */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(to_top,rgba(32,27,22,0.9)_0%,rgba(32,27,22,0.55)_32%,rgba(32,27,22,0.12)_62%,rgba(32,27,22,0.35)_100%),linear-gradient(to_right,rgba(32,27,22,0.55)_0%,rgba(32,27,22,0)_60%)]" />
 
-      <div className="hero-copy relative z-40 flex flex-1 flex-col items-center justify-center px-5 pb-[var(--bar)] pt-[calc(var(--bar)+1.5rem)] text-center">
+      <div className="hero-copy wrap relative z-40 flex w-full flex-1 flex-col items-start justify-end pb-[calc(var(--bar)+2.75rem)] pt-[calc(var(--bar)+5rem)] text-left md:pb-[calc(var(--bar)+4rem)]">
         <p key={`e-${s.key}`} className="caps animate-rise text-[0.625rem] tracking-[0.36em] text-ivory-50/85 md:text-[0.75rem] md:tracking-[0.42em]" suppressHydrationWarning>{active === 0 ? 'Kenya · Tanzania · Zanzibar · Uganda · Rwanda' : s.eyebrow}</p>
-        <h1 id="hero-title" className="display title-cine mt-5 text-[clamp(2.9rem,0.4rem+10.4vw,11.5rem)] leading-[0.84]">
-          <span className="sr-only">Discover </span>
-          {s.word.split(' ').map((w, wi) => (
-            <span key={`${s.key}-${wi}`} className="mask-word block"><span style={{ ['--w' as string]: wi }}>{w}</span></span>
-          ))}
-        </h1>
-        <p key={s.key} className="mt-6 max-w-[38ch] animate-rise text-[1rem] leading-[1.6] text-ivory-50 [text-shadow:0_1px_14px_rgba(0,0,0,0.55)] md:text-[1.125rem]">{s.line}</p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 md:mt-10">
+        {active === 0 ? (
+          <h1 id="hero-title" className="display title-cine mt-4 max-w-[16ch] text-[clamp(2.5rem,0.9rem+5.6vw,7.25rem)] leading-[0.9]">
+            <span key="h0" className="mask-word block"><span style={{ ['--w' as string]: 0 }}>East Africa, <em className="text-ochre-200">booked</em></span></span>
+            <span key="h1" className="mask-word block"><span style={{ ['--w' as string]: 1 }}>with confidence</span></span>
+          </h1>
+        ) : (
+          <h1 id="hero-title" className="display title-cine mt-4 text-[clamp(2.9rem,0.4rem+8.4vw,9.5rem)] leading-[0.86]">
+            <span className="sr-only">Discover </span>
+            {s.word.split(' ').map((w, wi) => (
+              <span key={`${s.key}-${wi}`} className="mask-word block"><span style={{ ['--w' as string]: wi }}>{w}</span></span>
+            ))}
+          </h1>
+        )}
+        <p key={s.key} className="mt-5 max-w-[44ch] animate-rise text-[1rem] leading-[1.6] text-ivory-50 [text-shadow:0_1px_14px_rgba(0,0,0,0.55)] md:text-[1.125rem]">{s.line}</p>
+        <div className="mt-7 flex flex-wrap items-center justify-start gap-x-7 gap-y-4 md:mt-9">
           <Link href="/plan" className="caps press inline-flex min-h-12 items-center rounded-full bg-ivory-50 px-7 text-[0.75rem] font-bold text-forest-950 transition-colors duration-[var(--duration-base)] hover:bg-ochre-200">Begin your journey</Link>
           <Link href={s.href} className="caps group/btn inline-flex min-h-12 items-center gap-2 text-[0.75rem] text-ivory-50">
             <span className="link-underline pb-1">{s.cta}</span>
