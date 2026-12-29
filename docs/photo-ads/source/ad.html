@@ -111,6 +111,36 @@ html.story .list li { font-size: 32px; padding: 24px 0; }
 .end .web { margin-top: 40px; font-family: Archivo; font-stretch: 125%; font-weight: 800; font-size: 46px; letter-spacing: .03em; }
 .end .web::after { content: ''; display: block; height: 3px; width: 60%; margin: 14px auto 0; background: var(--ochre); }
 .anim-clip { display: block; }
+
+/* ── Wide 16:9 (1920×1080) for YouTube: photo on the right or full-bleed, copy in a left column, button beside the address. ── */
+html.wide, html.wide body, html.wide #ad { width: 1920px; height: 1080px; }
+html.wide .brand { top: 64px !important; left: 96px !important; }
+html.wide .cap { top: 78px !important; right: 96px !important; left: auto !important; bottom: auto !important; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+html.wide .foot { left: 96px; right: auto; bottom: 84px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 22px; }
+html.wide .full .copy { bottom: 270px !important; }
+html.wide h1 { font-size: 96px; }
+html.wide .sub { font-size: 30px; max-width: 760px; }
+html.wide .full .shade { background: linear-gradient(to right, rgba(32,27,22,.92) 0%, rgba(32,27,22,.72) 34%, rgba(32,27,22,0) 62%), linear-gradient(to bottom, rgba(32,27,22,.5) 0%, rgba(32,27,22,0) 22%, rgba(32,27,22,0) 70%, rgba(32,27,22,.7) 100%); }
+html.wide .full .copy { left: 96px; right: auto; width: 860px; bottom: 230px; }
+html.wide .split .ph, html.wide .grid .tiles { left: 720px; right: 0; top: 0; bottom: 0; height: auto; }
+html.wide .split .phfade { left: 720px; width: 340px; top: 0; bottom: 0; height: auto; background: linear-gradient(to right, var(--ink), rgba(32,27,22,0)); }
+html.wide .split .copy, html.wide .grid .copy { left: 96px; right: auto; width: 680px; top: 50%; transform: translateY(-58%); }
+html.wide .split h1, html.wide .grid h1 { font-size: 82px; }
+html.wide .grid .copy { width: 580px; }
+html.wide .frame .ph { left: 860px; right: 80px; top: 150px; bottom: 150px; height: auto; }
+html.wide .frame .copy { left: 96px; right: auto; width: 700px; top: 50%; transform: translateY(-58%); }
+html.wide .frame h1 { font-size: 80px; }
+html.wide .frame .cap { color: rgba(32,27,22,.6); text-shadow: none; }
+html.wide .list .shade { background: linear-gradient(to right, rgba(32,27,22,.95) 0%, rgba(32,27,22,.85) 44%, rgba(32,27,22,.1) 80%); }
+html.wide .list .copy { left: 96px; width: 860px; top: 150px; }
+html.wide .list h1 { font-size: 76px; }
+html.wide .list ol { margin-top: 30px; }
+html.wide .list li { font-size: 27px; padding: 14px 0; }
+html.wide .end .logo { width: 380px; }
+html.wide .end h1 { margin-top: 44px; font-size: 96px; }
+html.wide .end .sub { margin-top: 24px; }
+html.wide .end .ecta { margin-top: 40px; }
+html.wide .end .web { margin-top: 28px; }
 </style></head>
 <body><div id="ad"></div>
 <script>

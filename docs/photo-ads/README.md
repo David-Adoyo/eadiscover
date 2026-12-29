@@ -28,12 +28,15 @@
 ## Video versions (`video/`)
 Vertical 1080×1920, 30 fps, with original music (ours to use, no licensing) mixed to −14 LUFS for Reels, TikTok, Stories and Shorts.
 - **20 single ads** (`NN-slug-video.mp4`, 7 s each): slow camera push on the photo, headline and text revealed in turn, and the button landing on the music’s final chord at 3 s. The last frame is the finished ad, so it also works as a loop.
-- **3 reels** that run the ads together with smooth transitions (slides, zoom-through, circle and radial wipes), ending on a brand card:
+- **3 reels** that run the ads together with smooth transitions (slides, circle and radial wipes, cross-fades), ending on a brand card:
   - `reel-travellers.mp4` (43 s): Tsavo, Bwindi, Serengeti, Migration, Kilimanjaro, Forodhani, Culture, Lake Kivu, Ngorongoro, Booked with confidence.
   - `reel-celebrations.mp4` (15 s): party, dhow proposal, honeymoon.
   - `reel-partners.mp4` (19 s): operators, lodges, hosts, verified.
 
-Rebuild with `source/video.mjs video` then `python3 source/assemble.py ads reels`.
+## YouTube versions (`youtube/`)
+The same 20 ads and 3 reels at 1920×1080 (16:9), with the photo on the right or full-frame and the words in a left column. Files end in `-youtube`. Use them for YouTube in-stream ads and channel uploads; use the vertical ones for Shorts.
+
+Rebuild with `source/video.mjs video` (add `WIDE=1` for YouTube) then `python3 source/assemble.py ads reels` (again with `WIDE=1`).
 
 **Before paid promotion:** ads 7 (drummer) and 13 (friends on a Land Rover) show recognisable people. Their Unsplash licence allows commercial use but includes no model release, which paid ads with people can need. Replace those photos or get a release before boosting them.
 
