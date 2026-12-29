@@ -42,3 +42,26 @@ export async function findTrips(f: TripFilter = {}): Promise<Trip[]> {
     };
   });
 }
+
+/** A trip card plus why it was suggested and what it would cost this group. */
+export type MatchedTrip = Trip & { match: import('@/lib/match').Match };
+
+/** Live trips ranked against a trip-planner request (see lib/match.ts). */
+export async function matchTrips(req: import('@/lib/match').MatchRequest, limit = 4): Promise<MatchedTrip[]> {
+  const db = supabasePublic();
+  if (!db) return [];
+  const [{ rankTrips }, { getRates }] = await Promise.all([import('@/lib/match'), import('@/lib/fx')]);
+  let q = db.from('listings')
+    .select('slug, market, places, duration_days, price_tiers, currency, category_slug, partners!inner(status)')
+    .eq('status', 'published').eq('is_demo', false).is('deleted_at', null).eq('partners.status', 'verified').limit(200);
+  if (req.markets.length) q = q.in('market', req.markets);
+  const [{ data, error }, rates] = await Promise.all([q, getRates()]);
+  if (error || !data?.length) return [];
+  const ranked = rankTrips(data.map((l) => ({
+    slug: l.slug, market: l.market, places: (l.places ?? []) as string[], days: l.duration_days,
+    tiers: (l.price_tiers ?? []) as import('@/lib/commerce/pricing').PriceTier[], currency: l.currency, category: l.category_slug,
+  })), req, rates, limit);
+  if (!ranked.length) return [];
+  const cards = new Map((await findTrips({ limit: 200 })).map((t) => [t.slug, t]));
+  return ranked.flatMap((m) => { const t = cards.get(m.slug); return t ? [{ ...t, match: m }] : []; });
+}

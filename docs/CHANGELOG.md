@@ -1,4 +1,10 @@
 # Changelog
+## Budget matching
+
+- `lib/match.ts`: ranks live trips from verified partners against a trip-planner request. A trip must be in a chosen country (or visit the chosen place) and be priced for the group size. It uses the partner's own price for the traveller's month and group, converted to US dollars, and keeps trips within the budget band or up to 15% over ("a little over"). Then it scores place, month, length and interests. Tests: `tests/match.test.ts`.
+- `/plan`: after sending, travellers see up to four matching trips with per-person and group price and the reasons each fits. The team's copy of the request lists the suggested trips.
+- `/experiences`: new "Budget per person" filter (same bands as the planner, compared with each trip's from-price in dollars) and price sort.
+
 
 ## v0.15.0 — 28 Dec 2026: all contact stays on East Africa Discover
 - New message threads for every booking and enquiry (`/messages`), with email alerts that never carry the message text.

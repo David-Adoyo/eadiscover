@@ -3,6 +3,9 @@ import { useActionState, useEffect, useId, useRef } from 'react';
 import { submitPlan, type PlanState } from '@/app/actions';
 import { Button } from '@/components/ui/Button';
 import { announce } from '@/components/ui/Announcer';
+import Link from 'next/link';
+import { money } from '@/lib/commerce/commission';
+import { Converted } from '@/components/fx/Fx';
 
 const CONSENT = 'Email me about my trip. I can unsubscribe at any time.';
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -26,6 +29,30 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace, init
         <svg viewBox="0 0 24 24" className="h-8 w-8 text-ochre-300" aria-hidden><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <p className="display mt-4 text-display-md">Request sent.</p>
         <p className="mt-3 max-w-[52ch] text-lead text-ivory-50/90">{state.message}</p>
+        {state.matches && state.matches.length > 0 ? (
+          <section aria-labelledby={`${id}-fit`} className="mt-10 border-t border-ivory-50/15 pt-8">
+            <h2 id={`${id}-fit`} className="display text-[1.5rem]">Trips that <em className="text-ochre-200">fit</em> your plan</h2>
+            <p className="mt-2 max-w-[60ch] text-[0.9375rem] text-ivory-50/80">From verified local partners, ranked by your budget, places, month, group size and trip length. Prices are the partner’s own for your group.</p>
+            <ul className="mt-6 grid gap-3 md:grid-cols-2">
+              {state.matches.map((m) => (
+                <li key={m.slug}>
+                  <Link href={`/listings/${m.slug}`} className="press group block h-full rounded-[var(--radius-card)] border border-ivory-50/15 bg-ivory-50/[0.04] p-5 transition-colors duration-[var(--duration-base)] hover:border-ochre-200/60">
+                    <p className={`caps text-[0.6875rem] tracking-[0.14em] ${m.fit === 'within' ? 'text-ochre-200' : 'text-ivory-50/70'}`}>{m.fit === 'within' ? 'Within your budget' : m.fit === 'near' ? 'A little over your budget' : 'Matches your plan'}</p>
+                    <p className="mt-2 text-[1.0625rem] font-semibold leading-snug text-ivory-50 group-hover:underline">{m.title}</p>
+                    <p className="mt-1 text-[0.875rem] text-ivory-50/75">{m.partner}{m.days ? ` · ${m.days} days` : ''}{m.route.length ? ` · ${m.route.slice(0, 3).join(', ')}` : ''}</p>
+                    <p className="mt-3 text-[0.9375rem] text-ivory-50">
+                      <strong>{money(m.perPerson, m.currency)}</strong> per person · {money(m.total, m.currency)} for {m.pax} <Converted minor={m.perPerson} currency={m.currency} className="text-ivory-50/70" prefix=" (≈ " suffix=" pp)" />
+                    </p>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">{m.reasons.slice(0, 3).map((r) => <li key={r} className="rounded-full bg-ivory-50/10 px-2.5 py-1 text-[0.75rem] text-ivory-50/85">{r}</li>)}</ul>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[0.8125rem] text-ivory-50/65">Includes park fees where the partner lists them. Final price is confirmed when you book.</p>
+          </section>
+        ) : (
+          <p className="mt-8 max-w-[60ch] border-t border-ivory-50/15 pt-6 text-[0.9375rem] text-ivory-50/80">No live trip matches your plan yet, so our team will suggest verified partners by email. <Link href="/experiences" className="link-underline text-ivory-50">Browse all trips</Link></p>
+        )}
       </div>
     );
 

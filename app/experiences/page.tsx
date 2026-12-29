@@ -8,6 +8,8 @@ import { MARKETS, PRODUCT_TYPES } from '@/lib/partner';
 import { placeIndex, placeByKey } from '@/lib/guides/placeIndex';
 import { getRates } from '@/lib/fx';
 import { CurrencyPicker, FxNote, FxRates } from '@/components/fx/Fx';
+import { BUDGETS, fromPriceInBand, type BudgetKey } from '@/lib/match';
+import { convert } from '@/lib/fxMath';
 
 export const metadata: Metadata = {
   title: 'Safaris, journeys and experiences',
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 const LENGTHS = [['short', '1–3 days'], ['week', '4–7 days'], ['long', '8 days or more']] as const;
+const SORTS = [['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low']] as const;
 const pick = <T extends string>(v: string | undefined, ok: readonly T[]) => (v && (ok as readonly string[]).includes(v) ? (v as T) : undefined);
 
 export default async function Experiences({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -27,8 +30,16 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
     length: pick(sp.length, LENGTHS.map(([k]) => k)),
   };
   if (f.place && !f.market) f.market = placeByKey(f.place)!.market;
-  const [trips, rates] = await Promise.all([findTrips(f), getRates()]);
-  const filtered = Object.values(f).some(Boolean);
+  const budget = pick(sp.budget, BUDGETS.map(([k]) => k)) as BudgetKey | undefined;
+  const sort = pick(sp.sort, SORTS.map(([k]) => k));
+  const [found, rates] = await Promise.all([findTrips(f), getRates()]);
+  // Budget is per person in US dollars, compared with each trip's "from" price at today's rates.
+  let trips = budget ? found.filter((t) => fromPriceInBand(t.fromMinor, t.currency, budget, rates)) : found;
+  if (sort) {
+    const usd = (t: (typeof trips)[number]) => (t.fromMinor == null ? null : convert(t.fromMinor, t.currency, 'USD', rates));
+    trips = [...trips].sort((a, b) => { const x = usd(a), y = usd(b); if (x == null) return 1; if (y == null) return -1; return sort === 'price-asc' ? x - y : y - x; });
+  }
+  const filtered = Object.values(f).some(Boolean) || !!budget;
   const countries = [...new Set(placeIndex.map((p) => p.country))];
   return (
     <div className="pt-[var(--header-h)]">
@@ -37,11 +48,13 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
         <h1 className="display mt-2 text-display-lg text-forest-900">Trips by people who <em className="text-ochre-700">live here</em></h1>
         <p className="mt-4 max-w-[60ch] text-[1.125rem] leading-relaxed text-stone-600">Safaris, journeys and days out run by verified local partners. Each shows its route, where you stay and what it costs.</p>
 
-        <TripFilters active={Object.values(f).filter(Boolean).length} fields={[
+        <TripFilters active={Object.values(f).filter(Boolean).length + (budget ? 1 : 0)} fields={[
           { id: 'fc', name: 'country', label: 'Country', value: f.market ?? '', any: 'Anywhere', groups: [{ options: MARKETS.map(([k, n]) => [k, n] as [string, string]) }] },
           { id: 'fp', name: 'place', label: 'Visiting', value: f.place ?? '', any: 'Any destination', groups: countries.map((c) => ({ label: c, options: placeIndex.filter((p) => p.country === c).map((p) => [p.key, p.name] as [string, string]) })) },
           { id: 'ft', name: 'type', label: 'Type', value: f.type ?? '', any: 'Any type', groups: [{ options: PRODUCT_TYPES.map(([k, n]) => [k, n] as [string, string]) }] },
           { id: 'fl', name: 'length', label: 'Length', value: f.length ?? '', any: 'Any length', groups: [{ options: LENGTHS.map(([k, n]) => [k, n] as [string, string]) }] },
+          { id: 'fb', name: 'budget', label: 'Budget per person', value: budget ?? '', any: 'Any budget', groups: [{ options: BUDGETS.map(([k, n]) => [k, n] as [string, string]) }] },
+          { id: 'fs', name: 'sort', label: 'Sort', value: sort ?? '', any: 'Newest first', groups: [{ options: SORTS.map(([k, n]) => [k, n] as [string, string]) }] },
         ]} />
 
         <section aria-labelledby="res" className="mt-10">
@@ -56,7 +69,7 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
           ) : (
             <div className="mt-2 rounded-[var(--radius-panel)] bg-sand-100 p-8 md:p-12">
               <h3 className="display text-display-sm text-forest-900">{filtered ? 'No trips match yet' : 'The first trips are on their way'}</h3>
-              <p className="mt-2 max-w-[56ch] text-charcoal-900">We list trips only from local partners we have verified, so this fills up one partner at a time. Tell us what you’re after and we’ll plan it with you meanwhile.</p>
+              <p className="mt-2 max-w-[56ch] text-charcoal-900">{budget ? 'Nothing in that budget yet. Try a wider range, or tell us your budget and we’ll find a partner who fits. ' : ''}We list trips only from local partners we have verified, so this fills up one partner at a time. Tell us what you’re after and we’ll plan it with you meanwhile.</p>
               <div className="mt-5 flex flex-wrap gap-3"><ButtonLink href="/plan" arrow>Plan a journey</ButtonLink><ButtonLink href="/partners" variant="secondary">Run safaris? Partner with us</ButtonLink></div>
             </div>
           )}

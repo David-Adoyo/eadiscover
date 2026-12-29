@@ -41,7 +41,7 @@ export function TripFilters({ fields, active, children }: { fields: FilterField[
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <div className="mt-10">
-      <form method="get" className="hidden items-end gap-3 md:grid md:grid-cols-[repeat(4,1fr)_auto]">
+      <form method="get" className="hidden items-end gap-3 md:grid md:grid-cols-3 xl:grid-cols-[repeat(6,minmax(0,1fr))_auto]">
         <Fields fields={fields} prefix="d-" />
         <div className="flex gap-2">
           <noscript><button className="press min-h-12 rounded-full bg-forest-900 px-6 font-medium text-ivory-50">Show trips</button></noscript>

@@ -2,6 +2,7 @@
 import { rateLimit } from '@/lib/guard';
 import { storeSubmission, type Submission } from '@/lib/store';
 import { alertTeam, link, sendLater } from '@/lib/email';
+import { matchTrips } from '@/lib/trips';
 
 export type FormState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name', string>>; values?: { email?: string; name?: string } };
 
@@ -37,7 +38,8 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
   };
 }
 
-export type PlanState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name' | 'where', string>> };
+export type PlanMatch = { slug: string; title: string; partner: string; route: string[]; days: number | null; currency: string; perPerson: number; total: number; pax: number; fit: 'within' | 'near' | 'unknown'; reasons: string[]; priceFor: string };
+export type PlanState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name' | 'where', string>>; matches?: PlanMatch[] };
 const MARKETS = ['kenya', 'tanzania', 'zanzibar', 'uganda', 'rwanda'];
 const one = (fd: FormData, k: string, max = 80) => String(fd.get(k) ?? '').trim().slice(0, max);
 
@@ -67,6 +69,16 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
     '',
     one(fd, 'message', 2000),
   ];
+  // Suggest live trips that fit their budget, places, month, group and length.
+  const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const mi = MONTHS_FULL.indexOf(one(fd, 'month'));
+  const place = one(fd, 'place', 120);
+  const matched = await matchTrips({
+    markets: where, place: place || null, month: mi >= 0 ? mi + 1 : null, length: one(fd, 'length') || null,
+    adults: Number(one(fd, 'adults')) || 2, children: Number(one(fd, 'children')) || 0, budget: one(fd, 'budget') || null, interests,
+  }).catch(() => []);
+  const matches: PlanMatch[] = matched.map((t) => ({ slug: t.slug, title: t.title, partner: t.partner, route: t.route, days: t.days, currency: t.currency, perPerson: t.match.perPerson, total: t.match.total, pax: t.match.pax, fit: t.match.fit, reasons: t.match.reasons, priceFor: t.match.priceFor }));
+  if (matches.length) lines.push('', `Suggested trips: ${matches.map((m) => `${m.title} (${m.fit === 'within' ? 'within budget' : m.fit === 'near' ? 'a little over' : 'no budget given'}) ${link('/listings/' + m.slug)}`).join('; ')}`);
   const { stored } = await storeSubmission({
     kind: 'enquiry', topic: `plan:${where.join('+') || 'unsure'}`, email, name, message: lines.join('\n').trim(), consent,
     consentText: one(fd, 'consent_text', 300) || 'Email me about my trip.', at: new Date().toISOString(),
@@ -75,5 +87,5 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
   const summary = lines.join('\n').trim();
   alertTeam(`Trip request from ${name}`, `From: ${name} <${email}>\n\n${summary}\n\nAll requests: ${link('/admin/inbox')}`, email);
   sendLater({ to: email, subject: 'Your trip request', heading: { kicker: 'Trip request', title: 'Your journey', accent: 'begins.' }, text: `Hello ${name},\n\nThank you for planning with East Africa Discover. A person on our team will read your request and reply to this address. Nothing is booked until you decide.\n\nWhat you asked for:\n${summary}` });
-  return { status: 'ok', message: `Thank you, ${name}. A person will read your request and reply by email. Nothing is booked until you decide.` };
+  return { status: 'ok', matches, message: `Thank you, ${name}. A person will read your request and reply by email. Nothing is booked until you decide.` };
 }
