@@ -7,7 +7,7 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 
 export const MARKETS = [['kenya', 'Kenya'], ['tanzania', 'Tanzania'], ['zanzibar', 'Zanzibar, Tanzania'], ['uganda', 'Uganda'], ['rwanda', 'Rwanda']] as const;
 export const KINDS = [['guide', 'Independent guide'], ['operator', 'Tour or safari operator'], ['lodge', 'Lodge, camp or hotel'], ['host', 'Host or homestay'], ['skipper', 'Skipper or boat operator'], ['other', 'Other']] as const;
-export const PRODUCT_TYPES = [['safari', 'Multi-day safari or journey'], ['stay', 'Stay (lodge, camp, villa)'], ['day', 'Day experience or activity'], ['celebration', 'Celebration or event']] as const;
+export const PRODUCT_TYPES = [['safari', 'Multi-day safari or journey'], ['stay', 'Stay (lodge, camp, villa)'], ['day', 'Day experience or activity'], ['celebration', 'Celebration or event'], ['transport', 'Transport (transfers, drivers, vehicle hire)'], ['guide', 'Local guide or host']] as const;
 export const CHECK_LABELS: Record<string, string> = {
   identity: 'Identity document', business_registration: 'Business registration', tourism_licence: 'Tourism licence', insurance: 'Liability insurance',
   guide_certification: 'Guide certification', references: 'Two references', site_visit: 'Site visit or video call', bank_details: 'Payout bank details',

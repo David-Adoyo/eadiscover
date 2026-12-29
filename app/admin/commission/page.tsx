@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'Commission · Admin', robots: { inde
 const KINDS = ['accrued', 'invoiced', 'collected', 'reversed', 'disputed', 'offplatform'];
 
 export default async function AdminCommission({ searchParams }: { searchParams: Promise<{ partner?: string; market?: string; from?: string; to?: string }> }) {
-  const v = await requireStaff();
+  const v = await requireStaff('commission');
   const sp = await searchParams;
   const db = supabaseAdmin();
   const { raw, settings: s } = await loadCommission();

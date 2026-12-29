@@ -283,3 +283,10 @@
 
 /* Design previews (/preview/*) bring their own header and footer. */
 html:has([data-preview]) [data-chrome] { display: none; }
+
+/* Partner listing form: show type-specific detail fields only for the selected type (no JS needed). */
+.detail-for { display: none; }
+form:has(select[name='product_type'] option[value='stay']:checked) .detail-for[data-for='stay'],
+form:has(select[name='product_type'] option[value='transport']:checked) .detail-for[data-for='transport'],
+form:has(select[name='product_type'] option[value='guide']:checked) .detail-for[data-for='guide'],
+form:has(select[name='product_type'] option[value='day']:checked) .detail-for[data-for='day'] { display: block; }

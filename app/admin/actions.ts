@@ -4,6 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import sharp from 'sharp';
 import { requireStaff } from '@/lib/auth';
+import { STAFF_ROLES } from '@/lib/staff';
+import { submissionRef } from '@/lib/store';
+import { sendLater } from '@/lib/email';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { audit, notify, str, toMinor } from '@/lib/guard';
 import { markCompleted, refundBooking } from '@/lib/commerce/bookings';
@@ -17,7 +20,7 @@ const db = () => supabaseAdmin();
 
 // ── Partners ────────────────────────────────────────────────────────────
 export async function decideCheck(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('evidence');
   const id = str(fd, 'id', 40), status = str(fd, 'status', 10), partner = str(fd, 'partner_id', 40);
   if (!['passed', 'failed', 'waived', 'pending'].includes(status)) return;
   await db().from('partner_checks').update({ status, note: str(fd, 'note', 600) || null, reviewer_id: v.id, decided_at: status === 'pending' ? null : new Date().toISOString(), expires_on: str(fd, 'expires_on', 10) || null }).eq('id', id);
@@ -26,7 +29,7 @@ export async function decideCheck(fd: FormData) {
 }
 
 export async function setPartnerStatus(_p: FormResult, fd: FormData): Promise<FormResult> {
-  const v = await requireStaff();
+  const v = await requireStaff('partners');
   const id = str(fd, 'id', 40), status = str(fd, 'status', 20), note = str(fd, 'note', 2000) || null;
   if (!['in_review', 'changes_requested', 'verified', 'rejected', 'suspended'].includes(status)) return bad('Choose a status.');
   const { data: p } = await db().from('partners').select('id, owner_id, name, founding_partner_until').eq('id', id).maybeSingle();
@@ -54,7 +57,7 @@ export async function setPartnerStatus(_p: FormResult, fd: FormData): Promise<Fo
 
 // ── Listings ────────────────────────────────────────────────────────────
 export async function reviewListing(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('listings');
   const id = str(fd, 'id', 40), to = str(fd, 'to', 20), note = str(fd, 'note', 2000) || null;
   if (!['published', 'draft', 'paused', 'archived'].includes(to)) return;
   const { data: l } = await db().from('listings').select('id, title, slug, places, partner_id, partners!inner(status, owner_id)').eq('id', id).maybeSingle();
@@ -72,7 +75,7 @@ export async function reviewListing(fd: FormData) {
 
 // ── Inbox ───────────────────────────────────────────────────────────────
 export async function markHandled(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('inbox');
   const id = Number(str(fd, 'id', 20));
   const at = new Date().toISOString();
   const { error } = await db().from('submissions').update({ handled_at: at, status: 'closed' }).eq('id', id);
@@ -81,7 +84,7 @@ export async function markHandled(fd: FormData) {
   revalidatePath('/admin/inbox');
 }
 export async function setCaseStatus(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('inbox');
   const id = str(fd, 'id', 40), status = str(fd, 'status', 10);
   if (!['open', 'waiting', 'resolved'].includes(status)) return;
   await db().from('support_cases').update({ status, assignee_id: v.id }).eq('id', id);
@@ -91,7 +94,7 @@ export async function setCaseStatus(fd: FormData) {
 
 // ── Bookings ────────────────────────────────────────────────────────────
 export async function adminRefund(_p: FormResult, fd: FormData): Promise<FormResult> {
-  const v = await requireStaff();
+  const v = await requireStaff('refunds');
   const retained = toMinor(str(fd, 'retained', 20) || '0');
   const reason = str(fd, 'reason', 400);
   if (retained == null) return bad('Enter the amount the partner keeps (0 for a full refund).');
@@ -101,14 +104,14 @@ export async function adminRefund(_p: FormResult, fd: FormData): Promise<FormRes
   return 'error' in r ? bad(r.error!) : ok('Refund issued (test mode).');
 }
 export async function adminComplete(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('bookings');
   await markCompleted(v.id, str(fd, 'id', 40), true);
   revalidatePath('/admin/bookings');
 }
 
 // ── Commission ──────────────────────────────────────────────────────────
 export async function updateSettings(_p: FormResult, fd: FormData): Promise<FormResult> {
-  const v = await requireStaff();
+  const v = await requireStaff('settings');
   if (v.role !== 'admin') return bad('Only admins can change commission settings.');
   const n = (k: string) => (str(fd, k, 8) === '' ? null : Number(str(fd, k, 8)));
   const policy = str(fd, 'processing_fee_policy', 20);
@@ -126,8 +129,8 @@ export async function updateSettings(_p: FormResult, fd: FormData): Promise<Form
 }
 
 export async function addRule(_p: FormResult, fd: FormData): Promise<FormResult> {
-  const v = await requireStaff();
-  if (v.role !== 'admin') return bad('Only admins can change commission rates.');
+  const v = await requireStaff('commission');
+  // Finance staff and super administrators (checked by requireStaff('commission')) may add rules.
   const scope = str(fd, 'scope', 10), rate = Number(str(fd, 'rate_pct', 6)), from = str(fd, 'effective_from', 10), to = str(fd, 'effective_to', 10) || null, reason = str(fd, 'reason', 400);
   if (!['default', 'partner', 'listing'].includes(scope)) return bad('Choose what the rate applies to.');
   if (!Number.isFinite(rate) || rate < 0 || rate > 50) return bad('Rates must be between 0% and 50%.');
@@ -145,7 +148,7 @@ export async function addRule(_p: FormResult, fd: FormData): Promise<FormResult>
 }
 
 export async function setReportStatus(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('finance');
   const id = str(fd, 'id', 40), status = str(fd, 'status', 12);
   if (!['invoiced', 'disputed', 'flagged'].includes(status)) return;
   const { data: r } = await db().from('offplatform_reports').select('*, partners!inner(founding_partner_until)').eq('id', id).maybeSingle();
@@ -162,7 +165,7 @@ export async function setReportStatus(fd: FormData) {
 
 // ── Moments ─────────────────────────────────────────────────────────────
 export async function moderateMoment(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('moments');
   const id = str(fd, 'id', 40), status = str(fd, 'status', 20), note = str(fd, 'note', 1000) || null;
   if (!['approved', 'changes_requested', 'rejected', 'removed'].includes(status)) return;
   const admin = db();
@@ -193,7 +196,7 @@ export async function moderateMoment(fd: FormData) {
 }
 
 export async function issueInvitation(_p: FormResult & { link?: string }, fd: FormData): Promise<FormResult & { link?: string }> {
-  const v = await requireStaff();
+  const v = await requireStaff('moments');
   const days = Math.min(Math.max(Number(str(fd, 'days', 3)) || 30, 1), 90);
   const email = str(fd, 'email', 200).toLowerCase() || null;
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad('That email doesn’t look right.');
@@ -206,7 +209,7 @@ export async function issueInvitation(_p: FormResult & { link?: string }, fd: Fo
 }
 
 export async function revokeInvitation(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('moments');
   const id = str(fd, 'id', 40);
   await db().from('moment_invitations').update({ revoked_at: new Date().toISOString() }).eq('id', id).is('used_at', null);
   await audit(v.id, 'revoke', 'moment_invitations', id);
@@ -215,7 +218,7 @@ export async function revokeInvitation(fd: FormData) {
 
 // ── Users ───────────────────────────────────────────────────────────────
 export async function setRole(_p: FormResult, fd: FormData): Promise<FormResult> {
-  const v = await requireStaff();
+  const v = await requireStaff('users');
   if (v.role !== 'admin') return bad('Only admins can change roles.');
   const email = str(fd, 'email', 200).toLowerCase(), role = str(fd, 'role', 12);
   if (!['traveller', 'partner', 'editor', 'admin'].includes(role)) return bad('Choose a role.');
@@ -223,26 +226,48 @@ export async function setRole(_p: FormResult, fd: FormData): Promise<FormResult>
   const u = list?.users.find((x) => x.email?.toLowerCase() === email);
   if (!u) return bad('No account with that email. They need to sign in once first.');
   if (u.id === v.id && role !== 'admin') return bad('You can’t remove your own admin role.');
+  const staffRole = str(fd, 'staff_role', 20) || null;
+  if (staffRole && !STAFF_ROLES.some(([k]) => k === staffRole)) return bad('Choose a staff role.');
+  if (u.id === v.id && staffRole && staffRole !== 'super') return bad('You can’t narrow your own role. Ask another super administrator.');
   await db().from('profiles').update({ role }).eq('id', u.id);
-  await audit(v.id, 'role_change', 'profiles', u.id, { role });
+  let note = '';
+  if (role === 'admin' || role === 'editor') {
+    const { error } = await db().from('profiles').update({ staff_role: staffRole }).eq('id', u.id);
+    if (error) note = ' Staff roles switch on once database change 20261229000200 is run.';
+  }
+  await audit(v.id, 'role_change', 'profiles', u.id, { role, staff_role: staffRole });
   revalidatePath('/admin/users');
-  return ok(`Role updated to ${role}.`);
+  return ok(`Role updated to ${role}${staffRole ? ` (${STAFF_ROLES.find(([k]) => k === staffRole)![1]})` : ''}.${note}`);
 }
+
+const STATUS_MAIL: Record<string, { subject: string; body: string }> = {
+  under_review: { subject: 'We’re looking at your trip request', body: 'A member of our team is reading your request and checking which partners and seasons fit.' },
+  awaiting_customer: { subject: 'We need a little more from you', body: 'We need a few more details before we can plan your trip. Look out for our questions, or reply to this email with anything you’d like us to know.' },
+  preparing_proposal: { subject: 'We’re preparing your proposal', body: 'We’re putting together a route and prices with verified local partners.' },
+  proposal_sent: { subject: 'Your proposal has been sent', body: 'We’ve sent your trip proposal. Nothing is booked until you decide.' },
+};
 
 const SUB_STATUSES = ['new', 'under_review', 'awaiting_customer', 'preparing_proposal', 'proposal_sent', 'converted', 'closed'] as const;
 
 /** Enquiry workflow: status, assignee and private notes (needs migration 20261229000100). */
 export async function setSubmissionStatus(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('inbox');
   const id = Number(str(fd, 'id', 20));
   const status = str(fd, 'status', 30) as (typeof SUB_STATUSES)[number];
   if (!Number.isInteger(id) || !SUB_STATUSES.includes(status)) return;
-  const { error } = await db().from('submissions').update({ status, handled_at: status === 'closed' ? new Date().toISOString() : null }).eq('id', id);
+  const { data: row, error } = await db().from('submissions').update({ status, handled_at: status === 'closed' ? new Date().toISOString() : null }).eq('id', id).select('email, name, kind').maybeSingle();
   if (!error) await audit(v.id, `status:${status}`, 'submissions', String(id));
+  // Tell the traveller, when staff ticked the box and the status means something to them.
+  const msg = STATUS_MAIL[status];
+  if (!error && row && msg && fd.get('notify') === 'on') {
+    const ref = submissionRef(id);
+    sendLater({ to: row.email, subject: `${msg.subject} (${ref})`, heading: { kicker: 'Trip request', title: msg.subject }, text: `Hello${row.name ? ` ${row.name}` : ''},\n\n${msg.body}\n\nYour reference: ${ref}. Reply to this email if you have questions.` });
+    await audit(v.id, 'status_email', 'submissions', String(id), { status });
+  }
   revalidatePath('/admin/inbox');
 }
 export async function assignSubmission(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('inbox');
   const id = Number(str(fd, 'id', 20));
   const me = str(fd, 'to', 10) === 'me';
   if (!Number.isInteger(id)) return;
@@ -251,7 +276,7 @@ export async function assignSubmission(fd: FormData) {
   revalidatePath('/admin/inbox');
 }
 export async function addSubmissionNote(fd: FormData) {
-  const v = await requireStaff();
+  const v = await requireStaff('inbox');
   const id = Number(str(fd, 'id', 20));
   const body = str(fd, 'body', 4000);
   if (!Number.isInteger(id) || !body) return;

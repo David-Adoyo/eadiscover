@@ -15,7 +15,7 @@ import { adminNav } from '../nav';
 export const metadata: Metadata = { title: 'Listings · Admin', robots: { index: false } };
 
 export default async function AdminListings({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
-  await requireStaff();
+  await requireStaff('listings');
   const sp = await searchParams;
   const { data } = await supabaseAdmin().from('listings').select('id, slug, title, summary, body, status, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, itinerary, price_tiers, price_excludes, photos, departure_point, updated_at, is_demo, partners!inner(name, status)').is('deleted_at', null).in('status', ['in_review', 'published', 'paused']).order('updated_at', { ascending: false }).limit(200);
   const queue = (data ?? []).filter((l) => l.status === 'in_review'), live = (data ?? []).filter((l) => l.status !== 'in_review');

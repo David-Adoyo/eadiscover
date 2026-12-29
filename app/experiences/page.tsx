@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 const LENGTHS = [['short', '1–3 days'], ['week', '4–7 days'], ['long', '8 days or more']] as const;
+const GROUPS = [['private', 'Private'], ['group', 'Shared group']] as const;
 const SORTS = [['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low']] as const;
 const pick = <T extends string>(v: string | undefined, ok: readonly T[]) => (v && (ok as readonly string[]).includes(v) ? (v as T) : undefined);
 
@@ -29,6 +30,7 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
     place: placeByKey(sp.place)?.key,
     type: pick(sp.type, PRODUCT_TYPES.map(([k]) => k)),
     length: pick(sp.length, LENGTHS.map(([k]) => k)),
+    group: pick(sp.group, GROUPS.map(([k]) => k)),
   };
   if (f.place && !f.market) f.market = placeByKey(f.place)!.market;
   const budget = pick(sp.budget, BUDGETS.map(([k]) => k)) as BudgetKey | undefined;
@@ -54,16 +56,17 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
           { id: 'fp', name: 'place', label: 'Visiting', value: f.place ?? '', any: 'Any destination', groups: countries.map((c) => ({ label: c, options: placeIndex.filter((p) => p.country === c).map((p) => [p.key, p.name] as [string, string]) })) },
           { id: 'ft', name: 'type', label: 'Type', value: f.type ?? '', any: 'Any type', groups: [{ options: PRODUCT_TYPES.map(([k, n]) => [k, n] as [string, string]) }] },
           { id: 'fl', name: 'length', label: 'Length', value: f.length ?? '', any: 'Any length', groups: [{ options: LENGTHS.map(([k, n]) => [k, n] as [string, string]) }] },
+          { id: 'fg', name: 'group', label: 'Private or group', value: f.group ?? '', any: 'Either', groups: [{ options: GROUPS.map(([k, n]) => [k, n] as [string, string]) }] },
           { id: 'fb', name: 'budget', label: 'Budget per person', value: budget ?? '', any: 'Any budget', groups: [{ options: BUDGETS.map(([k, n]) => [k, n] as [string, string]) }] },
           { id: 'fs', name: 'sort', label: 'Sort', value: sort ?? '', any: 'Newest first', groups: [{ options: SORTS.map(([k, n]) => [k, n] as [string, string]) }] },
         ]} />
 
         {(() => {
           // Removable chips for each active filter; each link keeps the other filters.
-          const cur: Record<string, string | undefined> = { country: f.market, place: f.place, type: f.type, length: f.length, budget, sort };
+          const cur: Record<string, string | undefined> = { country: f.market, place: f.place, type: f.type, length: f.length, group: f.group, budget, sort };
           const name: Record<string, (v: string) => string | undefined> = {
             country: (v) => MARKETS.find(([k]) => k === v)?.[1], place: (v) => placeByKey(v)?.name, type: (v) => PRODUCT_TYPES.find(([k]) => k === v)?.[1],
-            length: (v) => LENGTHS.find(([k]) => k === v)?.[1], budget: (v) => BUDGETS.find(([k]) => k === v)?.[1], sort: (v) => SORTS.find(([k]) => k === v)?.[1],
+            length: (v) => LENGTHS.find(([k]) => k === v)?.[1], group: (v) => GROUPS.find(([k]) => k === v)?.[1], budget: (v) => BUDGETS.find(([k]) => k === v)?.[1], sort: (v) => SORTS.find(([k]) => k === v)?.[1],
           };
           const chips = Object.entries(cur).filter(([, v]) => v).map(([k, v]) => {
             const rest = new URLSearchParams(Object.entries(cur).filter(([k2, v2]) => k2 !== k && v2 && !(k === 'country' && k2 === 'place')) as [string, string][]);

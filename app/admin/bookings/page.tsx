@@ -12,7 +12,7 @@ import { adminNav } from '../nav';
 export const metadata: Metadata = { title: 'Bookings · Admin', robots: { index: false } };
 
 export default async function AdminBookings() {
-  await requireStaff();
+  await requireStaff('bookings');
   await expireHolds();
   const { data } = await supabaseAdmin().from('bookings').select('*, partners(name)').order('created_at', { ascending: false }).limit(200);
   return (

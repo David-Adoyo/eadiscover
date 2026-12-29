@@ -11,7 +11,7 @@ export type Trip = {
   fromMinor: number | null; currency: string; route: string[]; partner: string; image: ImageId; imagePlace: string | null; photo: ListingPhoto | null;
 };
 
-export type TripFilter = { market?: string; place?: string; type?: string; category?: string; length?: 'short' | 'week' | 'long'; limit?: number };
+export type TripFilter = { market?: string; place?: string; type?: string; category?: string; length?: 'short' | 'week' | 'long'; group?: 'private' | 'group'; limit?: number };
 
 /** Published trips from verified partners. Sample/demo rows are never included. */
 export async function findTrips(f: TripFilter = {}): Promise<Trip[]> {
@@ -28,6 +28,7 @@ export async function findTrips(f: TripFilter = {}): Promise<Trip[]> {
   if (f.length === 'short') q = q.lte('duration_days', 3);
   if (f.length === 'week') q = q.gte('duration_days', 4).lte('duration_days', 7);
   if (f.length === 'long') q = q.gte('duration_days', 8);
+  if (f.group) q = q.in('details->>group_style', [f.group, 'both']);
   const { data, error } = await q;
   if (error || !data) return [];
   return data.map((l) => {

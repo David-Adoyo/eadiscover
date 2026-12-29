@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { Thumb, type ThumbData } from '@/components/ui/Thumb';
 import { categories, markets, primaryNav } from '@/lib/data';
+
+const BOOK_KINDS = [['/experiences?type=safari', 'Safaris and tours'], ['/experiences?type=stay', 'Stays: lodges, camps, villas'], ['/experiences?type=day', 'Day experiences'], ['/experiences?type=transport', 'Transfers and drivers'], ['/experiences?type=guide', 'Local guides and hosts']] as const;
 import { useSaved } from '@/lib/saved';
 import { TalkButton } from './TalkButton';
 import { openTalk } from '@/lib/talk';
@@ -152,6 +154,10 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
                     <p className="eyebrow text-ochre-700">Experiences</p>
                     <p className="display mt-4 text-[2rem] leading-tight">Start with <em>what moves you</em>.</p>
                     <Link href="/experiences" className="link-underline mt-6 inline-block text-[0.9375rem] font-medium">All experiences →</Link>
+                    <p className="mt-8 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-stone-600">Book by kind</p>
+                    <ul className="mt-3 grid gap-2 text-[0.9375rem]">
+                      {BOOK_KINDS.map(([href, label]) => <li key={href}><Link href={href} className="link-underline">{label}</Link></li>)}
+                    </ul>
                   </div>
                   <ul className="col-span-9 grid grid-cols-3 gap-x-8 gap-y-3">
                     {categories.map((c) => (
@@ -182,7 +188,7 @@ export function Header({ thumbs }: { thumbs: Record<string, ThumbData> }) {
             </button>
           </div>
           <ul className="mt-8 space-y-1">
-            {[{ label: 'Explore East Africa', href: '/destinations' }, ...primaryNav.slice(1), { label: 'Seasons', href: '/seasons' }, { label: 'Celebrations', href: '/celebrations' }].map((i) => (
+            {[{ label: 'Explore East Africa', href: '/destinations' }, ...primaryNav.slice(1), { label: 'Seasons', href: '/seasons' }, { label: 'Celebrations', href: '/celebrations' }, { label: 'Stays', href: '/experiences?type=stay' }, { label: 'Transfers and guides', href: '/experiences?type=transport' }].map((i) => (
               <li key={i.href}><Link href={i.href} className="display press block py-2 text-[1.875rem] leading-tight" onClick={closeMenu}>{i.label}</Link></li>
             ))}
           </ul>

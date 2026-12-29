@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: 'Partner · Admin', robots: { index: 
 
 export default async function AdminPartner({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  await requireStaff();
+  await requireStaff('partners');
   const db = supabaseAdmin();
   const { data: p } = await db.from('partners').select('*').eq('id', id).maybeSingle();
   if (!p) notFound();

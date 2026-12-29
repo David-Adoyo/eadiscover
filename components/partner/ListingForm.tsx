@@ -4,6 +4,7 @@ import { saveListing } from '@/app/partner/actions';
 import { categories } from '@/lib/data';
 import { placeDetails } from '@/lib/guides/places';
 import { MARKETS, PRODUCT_TYPES } from '@/lib/partner';
+import { COMMON_FIELDS, TYPE_FIELDS, type DetailField } from '@/lib/listingDetails';
 import { placeIndex } from '@/lib/guides/placeIndex';
 import { RouteEditor, type RouteIn } from './RouteEditor';
 import { PriceEditor, type TierIn } from './PriceEditor';
@@ -13,11 +14,25 @@ export type ListingRow = {
   destination_slug?: string | null; duration_label?: string | null; currency?: string; from_price_minor?: number | null; pass_through_minor?: number; pass_through_note?: string | null;
   price_includes?: string | null; cancellation_policy?: string | null; capacity?: number | null;
   itinerary?: RouteIn[]; price_tiers?: TierIn[]; price_excludes?: string | null; departure_point?: string | null;
+  details?: Record<string, string | number | string[]> | null;
 };
 const major = (m?: number | null) => (m == null ? '' : String(m / 100));
 const F = ({ id, label, hint, children }: { id: string; label: string; hint?: string; children: React.ReactNode }) => (
   <div><label htmlFor={id} className={labelCls}>{label}</label>{hint && <p id={`${id}-h`} className="mt-1 text-[0.8125rem] text-stone-600">{hint}</p>}{children}</div>
 );
+
+
+/** One detail input. Type-specific ones carry data-for and are shown by CSS only for that listing type. */
+function DetailInput({ f, value, forType }: { f: DetailField; value: unknown; forType?: string }) {
+  const id = `d-${forType ?? 'c'}-${f.key}`;
+  const v = Array.isArray(value) ? value.join(', ') : value == null ? '' : String(value);
+  const input = f.kind === 'choice'
+    ? <select id={id} name={`d_${f.key}`} defaultValue={v} className={fieldCls}><option value="">Not stated</option>{f.options!.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
+    : f.kind === 'long'
+      ? <textarea id={id} name={`d_${f.key}`} rows={2} maxLength={f.max} defaultValue={v} aria-describedby={f.hint ? `${id}-h` : undefined} className={`${fieldCls} py-3`} />
+      : <input id={id} name={`d_${f.key}`} type={f.kind === 'number' ? 'number' : 'text'} min={f.kind === 'number' ? 0 : undefined} max={f.kind === 'number' ? 99 : undefined} maxLength={f.max} defaultValue={v} aria-describedby={f.hint ? `${id}-h` : undefined} className={fieldCls} />;
+  return <div data-for={forType} className={forType ? 'detail-for' : undefined}><F id={id} label={f.label} hint={f.hint}>{input}</F></div>;
+}
 
 /** Create or edit a listing. The price is split into the partner's own services and pass-through costs. */
 export function ListingForm({ l = {}, defaultMarket }: { l?: ListingRow; defaultMarket: string }) {
@@ -36,6 +51,14 @@ export function ListingForm({ l = {}, defaultMarket }: { l?: ListingRow; default
         <F id="ldp" label="Starts from"><input id="ldp" name="departure_point" maxLength={120} placeholder="e.g. Nairobi (hotel pick-up)" defaultValue={l.departure_point ?? ''} className={fieldCls} /></F>
         <F id="lcap" label="Maximum group size"><input id="lcap" name="capacity" type="number" min={1} max={500} defaultValue={l.capacity ?? ''} className={fieldCls} /></F>
       </div>
+      <fieldset className="listing-details grid gap-4 rounded-[var(--radius-card)] bg-paper p-5">
+        <legend className="px-1 text-[0.9375rem] font-semibold text-forest-900">Good to know</legend>
+        <p className="text-[0.875rem] text-stone-600">Shown on your listing so travellers can check it suits them. Only fill in what applies; extra questions appear for stays, transport, guides and day trips.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {Object.entries(TYPE_FIELDS).flatMap(([t, fs]) => fs.map((f) => <DetailInput key={`${t}-${f.key}`} f={f} forType={t} value={l.product_type === t ? l.details?.[f.key] : undefined} />))}
+          {COMMON_FIELDS.map((f) => <DetailInput key={f.key} f={f} value={l.details?.[f.key]} />)}
+        </div>
+      </fieldset>
       <RouteEditor initial={l.itinerary ?? []} places={placeIndex.map(({ key, name, country }) => ({ key, name, country }))} />
       <fieldset className="grid gap-4 rounded-[var(--radius-card)] bg-paper p-5">
         <legend className="px-1 text-[0.9375rem] font-semibold text-forest-900">Starting price per person</legend>

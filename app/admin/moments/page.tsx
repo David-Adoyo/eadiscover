@@ -11,7 +11,7 @@ import { adminNav } from '../nav';
 export const metadata: Metadata = { title: 'Moments · Admin', robots: { index: false } };
 
 export default async function AdminMoments() {
-  await requireStaff();
+  await requireStaff('moments');
   const db = supabaseAdmin();
   const [{ data: moments }, { data: invites }] = await Promise.all([
     db.from('moments').select('*, moment_images(id, original_path, public_path, alt, position)').in('status', ['submitted', 'approved', 'changes_requested']).order('created_at', { ascending: false }).limit(100),

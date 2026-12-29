@@ -19,8 +19,23 @@ export async function audit(actorId: string, action: string, entity: string, ent
   await supabaseAdmin().from('audit_log').insert({ actor_id: actorId, action, entity, entity_id: entityId, detail });
 }
 
+const EMAIL_KINDS: Record<string, string> = { partner: 'Partner account', listing: 'Your listing', booking: 'Booking update', enquiry: 'Your trip request' };
+
+/**
+ * In-app notice, plus an email for partner, listing, booking and enquiry events (masterplan v2, section 21).
+ * The email carries only the headline and a link, never booking or personal details.
+ */
 export async function notify(userId: string, kind: string, title: string, href?: string) {
   await supabaseAdmin().from('notifications').insert({ user_id: userId, kind, title, href: href ?? null });
+  const kicker = EMAIL_KINDS[kind];
+  if (!kicker) return;
+  try {
+    const { data } = await supabaseAdmin().auth.admin.getUserById(userId);
+    const to = data.user?.email;
+    if (!to) return;
+    const { sendLater, link } = await import('@/lib/email');
+    sendLater({ to, subject: title, heading: { kicker, title }, text: `${title}${href ? `\n\nSee the details: ${link(href)}` : ''}\n\nYou’re getting this because you have an East Africa Discover account.` });
+  } catch { /* the in-app notice is already saved */ }
 }
 
 export const str = (fd: FormData, k: string, max = 400) => String(fd.get(k) ?? '').trim().slice(0, max);

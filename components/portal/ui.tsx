@@ -1,8 +1,13 @@
+import { getViewer, viewerCan } from '@/lib/auth';
+import type { Perm } from '@/lib/staff';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 /** Shared layout for the partner portal, admin and account sub-pages. */
-export function PortalShell({ eyebrow, title, intro, nav, active, children, actions }: { eyebrow: string; title: ReactNode; intro?: ReactNode; nav?: { href: string; label: string }[]; active?: string; children: ReactNode; actions?: ReactNode }) {
+export async function PortalShell({ eyebrow, title, intro, nav: allNav, active, children, actions }: { eyebrow: string; title: ReactNode; intro?: ReactNode; nav?: { href: string; label: string; perm?: Perm }[]; active?: string; children: ReactNode; actions?: ReactNode }) {
+  // Staff see only the admin areas their role grants (the pages and actions check again on the server).
+  const v = allNav?.some((i) => i.perm) ? await getViewer() : null;
+  const nav = allNav?.filter((i) => !i.perm || viewerCan(v, i.perm));
   return (
     <div className="pt-[var(--header-h)]">
       <div className="wrap pb-20 pt-[clamp(1.5rem,5svh,3rem)]">

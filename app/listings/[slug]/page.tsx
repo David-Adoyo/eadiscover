@@ -1,5 +1,6 @@
 import { paymentsLive } from '@/lib/payments';
 import type { Metadata } from 'next';
+import { describeDetails } from '@/lib/listingDetails';
 import { redactContacts } from '@/lib/contactGuard';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -27,15 +28,19 @@ const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`)
 
 async function load(slug: string) {
   const sb = await supabaseServer();
-  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, is_demo, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
+  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, product_type, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, is_demo, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
   if (!data) return data;
+  // details arrives with migration 20261229000200; until then this read fails quietly and nothing is shown.
+  const { data: extra } = await sb.from('listings').select('details').eq('id', data.id).maybeSingle();
+  const details = ((extra as { details?: unknown } | null)?.details ?? null) as Record<string, string | number | string[]> | null;
   // Defence in depth: anything saved before the contact filter existed is shown without contact details.
   const clean = { ...data } as typeof data & Record<string, unknown>;
   for (const k of ['title', 'summary', 'body', 'price_includes', 'price_excludes', 'cancellation_policy', 'departure_point', 'pass_through_note', 'duration_label'] as const)
     if (typeof clean[k] === 'string') (clean as Record<string, unknown>)[k] = redactContacts(clean[k] as string);
   const p = clean.partners as unknown as { bio?: string | null } | null;
   if (p?.bio) (clean as Record<string, unknown>).partners = { ...p, bio: redactContacts(p.bio) };
-  return clean as typeof data;
+  const safeDetails = details ? Object.fromEntries(Object.entries(details).map(([k, v]) => [k, typeof v === 'string' ? redactContacts(v) : Array.isArray(v) ? v.map((x) => redactContacts(String(x))) : v])) : null;
+  return { ...(clean as typeof data), details: safeDetails };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -198,6 +203,11 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                 <FxNote rates={rates} payCurrency={l.currency} className="mt-2" />
               </section>
             )}
+            {(() => { const rows = describeDetails(l.details, l.product_type ?? ''); return rows.length ? (
+              <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Good to know</h2>
+              <dl className="mt-4 grid max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-2">{rows.map((r) => <div key={r.label}><dt className="text-[0.8125rem] font-medium text-stone-600">{r.label}</dt><dd className="mt-1 whitespace-pre-line text-[0.9375rem] text-charcoal-900">{r.value}</dd></div>)}</dl>
+              <p className="mt-3 text-[0.8125rem] text-stone-600">Provided by the partner. Ask them through the enquiry form if anything matters for your trip.</p></>
+            ) : null; })()}
             {l.price_includes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">What’s included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_includes}</p></>}
             {l.price_excludes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Not included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_excludes}</p></>}
             {l.cancellation_policy && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Cancellation</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.cancellation_policy}</p></>}

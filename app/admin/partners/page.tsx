@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Partners · Admin', robots: { index:
 const ORDER = ['in_review', 'changes_requested', 'applied', 'verified', 'suspended', 'rejected'];
 
 export default async function AdminPartners() {
-  await requireStaff();
+  await requireStaff('partners');
   const { data } = await supabaseAdmin().from('partners').select('id, name, kind, market, status, created_at, founding_partner_until, is_demo').is('deleted_at', null).order('created_at', { ascending: false }).limit(500);
   const rows = (data ?? []).sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
   return (

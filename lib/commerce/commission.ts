@@ -4,7 +4,7 @@
  * rates are basis points (1200 = 12%). Rounding is half-up to the minor unit.
  */
 
-export type ProductType = 'safari' | 'stay' | 'day' | 'celebration';
+export type ProductType = 'safari' | 'stay' | 'day' | 'celebration' | 'transport' | 'guide';
 export type FeePolicy = 'absorbed' | 'passed_to_partner';
 
 export type Rule = {

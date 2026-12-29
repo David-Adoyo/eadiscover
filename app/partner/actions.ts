@@ -7,6 +7,8 @@ import { requireViewer } from '@/lib/auth';
 import { supabaseServer } from '@/lib/supabase/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { audit, rateLimit, str, toMinor } from '@/lib/guard';
+import { parseDetails } from '@/lib/listingDetails';
+import { missingColumn, withoutDetails } from '@/lib/dbCompat';
 import { CHECK_LABELS, KINDS, MARKETS, PARTNER_TERMS_VERSION, PRODUCT_TYPES, requirePartner, requiredChecks } from '@/lib/partner';
 import type { FormResult } from '@/app/account/actions';
 import { checkFields } from '@/lib/contactGuard';
@@ -133,6 +135,8 @@ export async function saveListing(_p: FormResult, fd: FormData): Promise<FormRes
     price_excludes: str(fd, 'price_excludes', 1000) || null, departure_point: str(fd, 'departure_point', 120) || null,
     price_includes: str(fd, 'price_includes', 1000) || null, cancellation_policy: str(fd, 'cancellation_policy', 2000) || null,
     capacity: capacity && capacity > 0 && capacity <= 500 ? capacity : null,
+    // Two types share some field names (service_area), so take the first filled value.
+    details: parseDetails((k) => fd.getAll(k).map(String).find((x) => x.trim()) ?? '', product_type),
   };
   const sb = await supabaseServer();
   if (id) {
@@ -140,12 +144,15 @@ export async function saveListing(_p: FormResult, fd: FormData): Promise<FormRes
     if (!cur) return err('Listing not found.');
     // Changes to a live listing go back to our editors before travellers see them.
     const relist = cur.status === 'published';
-    const { error } = await sb.from('listings').update(relist ? { ...row, status: 'in_review' } : row).eq('id', id).eq('partner_id', partner.id);
+    let { error } = await sb.from('listings').update(relist ? { ...row, status: 'in_review' } : row).eq('id', id).eq('partner_id', partner.id);
+    if (error && missingColumn(error)) ({ error } = await sb.from('listings').update(withoutDetails(relist ? { ...row, status: 'in_review' } : row)).eq('id', id).eq('partner_id', partner.id));
     if (error) return err('We couldn’t save the listing.');
     revalidatePath(`/partner/listings/${id}`);
     return okMsg(relist ? 'Saved and sent for review. It will be live again once approved.' : 'Listing saved.');
   }
-  const { data, error } = await sb.from('listings').insert({ ...row, partner_id: partner.id, slug: `${slugify(title)}-${randomUUID().slice(0, 6)}`, status: 'draft' }).select('id').single();
+  const newRow = { ...row, partner_id: partner.id, slug: `${slugify(title)}-${randomUUID().slice(0, 6)}`, status: 'draft' };
+  let { data, error } = await sb.from('listings').insert(newRow).select('id').single();
+  if (error && missingColumn(error)) ({ data, error } = await sb.from('listings').insert(withoutDetails(newRow)).select('id').single());
   if (error || !data) return err('We couldn’t create the listing.');
   await audit(viewer.id, 'create', 'listings', data.id);
   redirect(`/partner/listings/${data.id}?created=1`);

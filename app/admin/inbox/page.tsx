@@ -14,7 +14,7 @@ type Sub = { id: number; kind: string; topic: string; email: string; name: strin
 type Note = { id: number; submission_id: number; author_id: string | null; body: string; created_at: string };
 
 export default async function Inbox({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
-  const me = await requireStaff();
+  const me = await requireStaff('inbox');
   const { show } = await searchParams;
   const db = supabaseAdmin();
   // The workflow columns arrive with migration 20261229000100; until then fall back to "handled".
@@ -53,6 +53,7 @@ export default async function Inbox({ searchParams }: { searchParams: Promise<{ 
                   <form action={setSubmissionStatus} className="flex flex-wrap items-center gap-2"><input type="hidden" name="id" value={s.id} />
                     <label htmlFor={`st-${s.id}`} className="sr-only">Status for {submissionRef(s.id)}</label>
                     <select id={`st-${s.id}`} name="status" defaultValue={s.status ?? 'new'} className="min-h-11 rounded-full border border-forest-900/20 bg-paper px-4 text-[0.875rem]">{STATUSES.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
+                    <label className="inline-flex min-h-11 items-center gap-2 text-[0.875rem]"><input type="checkbox" name="notify" defaultChecked className="h-4 w-4 accent-forest-900" />Email the traveller</label>
                     <Button type="submit" variant="sand" className="min-h-11 px-4">Update status</Button></form>
                   <form action={assignSubmission}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="to" value={s.assigned_to === me.id ? 'none' : 'me'} /><Button type="submit" variant="sand" className="min-h-11 px-4">{s.assigned_to === me.id ? 'Unassign me' : 'Assign to me'}</Button></form>
                 </div>
