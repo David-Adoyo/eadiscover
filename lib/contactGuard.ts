@@ -13,7 +13,7 @@
 export type ContactKind = 'phone' | 'email' | 'link' | 'handle' | 'app' | 'offplatform';
 export type ContactHit = { kind: ContactKind; start: number; end: number; match: string };
 
-const OWN_DOMAINS = /(^|\.)(eastafricadiscover\.com|eadiscover\.vercel\.app)$/i;
+const OWN_DOMAINS = /(^|\.)(eastafricadiscover\.com|eadiscover\.vercel\.app|eadiscover-phi\.vercel\.app)$/i;
 
 const NUMBER_WORDS: Record<string, string> = {
   zero: '0', oh: '0', o: '0', nought: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9',

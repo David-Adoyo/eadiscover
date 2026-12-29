@@ -39,3 +39,11 @@ Everything below needs the owner. Code-side launch work (Stage 6) is done; see `
 - [x] Vercel Web Analytics enabled (10 Dec 2026). Cookieless page views; see Vercel > eadiscover > Analytics.
 - [ ] Optional: readable stack traces in Sentry need source-map upload, which needs a Sentry auth token (`SENTRY_AUTH_TOKEN`) and the Sentry build plugin.
 - [ ] Turn on Supabase Point-in-Time Recovery or daily backups (Pro plan).
+
+## Hosting moved to the aislearena Vercel team (29 December 2026)
+- New project: `eadiscover` in the **aislearena** team, linked to GitHub `David-Adoyo/eadiscover`, production branch `claude/zealous-euler-jcxcmu`. Every push deploys.
+- Address: https://eadiscover-phi.vercel.app (private: Vercel Authentication on all deployments). `eadiscover.vercel.app` stays with the old project until that project is deleted; then it can be added to the new one.
+- Copied: Supabase URL and keys, payments sandbox secret, Sentry DSN.
+- [ ] In Supabase (East Africa Discover project) → Authentication → URL Configuration: add `https://eadiscover-phi.vercel.app/**` to Redirect URLs (and set Site URL to it, or to the final domain).
+- [ ] In the new Vercel project → Analytics: turn on Web Analytics.
+- [ ] When ready: delete the old `eadiscover` project in the previous team, then add `eadiscover.vercel.app` (or eastafricadiscover.com) under the new project's Domains.
