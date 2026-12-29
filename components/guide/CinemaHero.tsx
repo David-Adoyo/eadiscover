@@ -32,7 +32,7 @@ export function CinemaHero({ id, title, lede, image, position, crumbs, eyebrow, 
           </ol>
         </nav>
         {eyebrow && <p className="caps mt-6 text-[0.625rem] tracking-[0.3em] text-ochre-200 md:text-[0.6875rem]">{eyebrow}</p>}
-        <WordReveal id={id} text={title} className={`display title-cine max-w-[14ch] text-[clamp(2.4rem,0.5rem+7.6vw,9.5rem)] leading-[0.86] [&_em]:text-ochre-200 ${eyebrow ? 'mt-4' : 'mt-5'}`} />
+        <WordReveal id={id} text={title} className={`display title-cine max-w-[16ch] text-[clamp(2.25rem,1rem+4.6vw,6.5rem)] leading-[0.9] [&_em]:text-ochre-200 ${eyebrow ? 'mt-4' : 'mt-5'}`} />
         <div className="mt-5 flex flex-col gap-5 md:mt-7 md:flex-row md:items-end md:justify-between">
           <p className="max-w-[44ch] text-[1.0625rem] leading-snug text-ivory-50/90 md:text-[1.25rem]">{lede}</p>
           {action && <div className="shrink-0">{action}</div>}

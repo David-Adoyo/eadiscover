@@ -21,7 +21,7 @@ export default function DestinationsPage() {
       <section aria-labelledby="dest-title" className="pt-[var(--header-h)]">
         <div className="wrap pb-10 pt-[clamp(1.5rem,5svh,3.5rem)] text-center">
           <p className="text-[0.9375rem] font-medium text-ochre-700">Destinations</p>
-          <WordReveal id="dest-title" text="Four countries, *one island world*" className="display mx-auto mt-3 max-w-[16ch] text-display-xl text-forest-900" />
+          <WordReveal id="dest-title" text="Four countries, *one island world*" className="display mx-auto mt-3 max-w-[20ch] text-display-xl text-forest-900" />
           <p className="mx-auto mt-5 max-w-[48ch] text-lead text-stone-600">Start with a country for the seasons and the rules, or go straight to a place.</p>
         </div>
         <ul className="grid gap-3 px-3 md:grid-cols-6 md:px-[var(--gutter)]">

@@ -18,7 +18,7 @@ export default function SeasonsPage() {
       <section aria-labelledby="seasons-title" className="pt-[var(--header-h)]">
         <div className="wrap pb-10 pt-[clamp(1.5rem,5svh,3.5rem)] text-center">
           <p className="text-[0.9375rem] font-medium text-ochre-700">Seasons</p>
-          <WordReveal id="seasons-title" text="Where to be, *when*" className="display mx-auto mt-3 max-w-[14ch] text-display-xl text-forest-900" />
+          <WordReveal id="seasons-title" text="Where to be, *when*" className="display mx-auto mt-3 max-w-[18ch] text-display-xl text-forest-900" />
           <p className="mx-auto mt-5 max-w-[50ch] text-lead text-stone-600">Choose a month to see what every country is like, and what is worth planning around. The coloured bars on each month show the five places at a glance.</p>
           <ul className="mt-6 inline-flex flex-wrap justify-center gap-4 text-[0.875rem] text-forest-900" aria-label="Key">
             <li className="inline-flex items-center gap-2"><span aria-hidden className="h-3 w-3 rounded-full bg-ochre-200" />Dry season</li>

@@ -75,8 +75,8 @@
   --text-display-md--line-height: 0.98;
   --text-display-lg: clamp(2.375rem, 1.4rem + 3.6vw, 5.5rem);
   --text-display-lg--line-height: 0.94;
-  --text-display-xl: clamp(2.75rem, 0.8rem + 7.5vw, 10rem);
-  --text-display-xl--line-height: 0.88;
+  --text-display-xl: clamp(2.125rem, 1.1rem + 4.4vw, 5.5rem);
+  --text-display-xl--line-height: 0.94;
 
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -141,7 +141,7 @@
   /* Display: an editorial serif set large and close. One phrase may turn italic as the accent. */
   .display { font-family: var(--font-display); font-weight: 760; font-stretch: 118%; text-transform: uppercase; letter-spacing: -0.008em; font-synthesis: none; }
   /* One accent may turn to a serif italic, set in lower case beside the capitals */
-  .display em, .display i { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-stretch: normal; text-transform: none; letter-spacing: -0.01em; padding-right: 0.04em; font-size: 1.08em; }
+  .display em, .display i { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-stretch: normal; text-transform: none; letter-spacing: -0.01em; padding-right: 0.04em; font-size: 1em; }
   /* Film titles: the widest, heaviest cut for full-screen openings */
   .title-cine { font-weight: 800; font-stretch: 125%; letter-spacing: -0.012em; }
   .caps { font-family: var(--font-display); text-transform: uppercase; font-stretch: 125%; font-weight: 600; letter-spacing: 0.16em; }

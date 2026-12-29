@@ -146,11 +146,11 @@ export function HeroSwitcher({ slides, frozen }: { slides: HeroSlide[]; frozen?:
         <p key={`e-${s.key}`} className="caps animate-rise text-[0.625rem] tracking-[0.36em] text-ivory-50/85 md:text-[0.75rem] md:tracking-[0.42em]" suppressHydrationWarning>{active === 0 ? 'Kenya · Tanzania · Zanzibar · Uganda · Rwanda' : s.eyebrow}</p>
         {active === 0 ? (
           <h1 id="hero-title" className="display title-cine mt-4 max-w-[18ch] text-[clamp(2.125rem,1rem+3.6vw,5rem)] leading-[0.94]">
-            <span key="h0" className="mask-word block"><span style={{ ['--w' as string]: 0 }}>East Africa, <em className="text-ochre-200 !text-[1em]">booked</em></span></span>
+            <span key="h0" className="mask-word block"><span style={{ ['--w' as string]: 0 }}>East Africa, <em className="text-ochre-200">booked</em></span></span>
             <span key="h1" className="mask-word block"><span style={{ ['--w' as string]: 1 }}>with confidence</span></span>
           </h1>
         ) : (
-          <h1 id="hero-title" className="display title-cine mt-4 text-[clamp(2.9rem,0.4rem+8.4vw,9.5rem)] leading-[0.86]">
+          <h1 id="hero-title" className="display title-cine mt-4 text-[clamp(2.6rem,0.9rem+5vw,6.5rem)] leading-[0.9]">
             <span className="sr-only">Discover </span>
             {s.word.split(' ').map((w, wi) => (
               <span key={`${s.key}-${wi}`} className="mask-word block"><span style={{ ['--w' as string]: wi }}>{w}</span></span>
