@@ -139,8 +139,8 @@ export function HeroSwitcher({ slides, frozen }: { slides: HeroSlide[]; frozen?:
           </div>
         ) : null,
       )}
-      {/* Darker towards the lower left, where the words sit */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(to_top,rgba(32,27,22,0.9)_0%,rgba(32,27,22,0.55)_32%,rgba(32,27,22,0.12)_62%,rgba(32,27,22,0.35)_100%),linear-gradient(to_right,rgba(32,27,22,0.55)_0%,rgba(32,27,22,0)_60%)]" />
+      {/* Dark on the left where the words sit, opening to the bright photograph on the right */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(90deg,rgba(32,27,22,0.94)_0%,rgba(32,27,22,0.7)_50%,rgba(32,27,22,0.15)_100%),linear-gradient(to_top,rgba(32,27,22,0.45)_0%,rgba(32,27,22,0)_22%)]" />
 
       <div className="hero-copy wrap relative z-40 flex w-full flex-1 flex-col items-start justify-end pb-[calc(var(--bar)+2.75rem)] pt-[calc(var(--bar)+5rem)] text-left md:pb-[calc(var(--bar)+4rem)]">
         <p key={`e-${s.key}`} className="caps animate-rise text-[0.625rem] tracking-[0.36em] text-ivory-50/85 md:text-[0.75rem] md:tracking-[0.42em]" suppressHydrationWarning>{active === 0 ? 'Kenya · Tanzania · Zanzibar · Uganda · Rwanda' : s.eyebrow}</p>
