@@ -74,7 +74,9 @@ export async function reviewListing(fd: FormData) {
 export async function markHandled(fd: FormData) {
   const v = await requireStaff();
   const id = Number(str(fd, 'id', 20));
-  await db().from('submissions').update({ handled_at: new Date().toISOString() }).eq('id', id);
+  const at = new Date().toISOString();
+  const { error } = await db().from('submissions').update({ handled_at: at, status: 'closed' }).eq('id', id);
+  if (error) await db().from('submissions').update({ handled_at: at }).eq('id', id); // before the workflow migration
   await audit(v.id, 'handled', 'submissions', String(id));
   revalidatePath('/admin/inbox');
 }
@@ -225,4 +227,35 @@ export async function setRole(_p: FormResult, fd: FormData): Promise<FormResult>
   await audit(v.id, 'role_change', 'profiles', u.id, { role });
   revalidatePath('/admin/users');
   return ok(`Role updated to ${role}.`);
+}
+
+const SUB_STATUSES = ['new', 'under_review', 'awaiting_customer', 'preparing_proposal', 'proposal_sent', 'converted', 'closed'] as const;
+
+/** Enquiry workflow: status, assignee and private notes (needs migration 20261229000100). */
+export async function setSubmissionStatus(fd: FormData) {
+  const v = await requireStaff();
+  const id = Number(str(fd, 'id', 20));
+  const status = str(fd, 'status', 30) as (typeof SUB_STATUSES)[number];
+  if (!Number.isInteger(id) || !SUB_STATUSES.includes(status)) return;
+  const { error } = await db().from('submissions').update({ status, handled_at: status === 'closed' ? new Date().toISOString() : null }).eq('id', id);
+  if (!error) await audit(v.id, `status:${status}`, 'submissions', String(id));
+  revalidatePath('/admin/inbox');
+}
+export async function assignSubmission(fd: FormData) {
+  const v = await requireStaff();
+  const id = Number(str(fd, 'id', 20));
+  const me = str(fd, 'to', 10) === 'me';
+  if (!Number.isInteger(id)) return;
+  const { error } = await db().from('submissions').update({ assigned_to: me ? v.id : null }).eq('id', id);
+  if (!error) await audit(v.id, me ? 'assigned' : 'unassigned', 'submissions', String(id));
+  revalidatePath('/admin/inbox');
+}
+export async function addSubmissionNote(fd: FormData) {
+  const v = await requireStaff();
+  const id = Number(str(fd, 'id', 20));
+  const body = str(fd, 'body', 4000);
+  if (!Number.isInteger(id) || !body) return;
+  const { error } = await db().from('submission_notes').insert({ submission_id: id, author_id: v.id, body });
+  if (!error) await audit(v.id, 'note', 'submissions', String(id));
+  revalidatePath('/admin/inbox');
 }

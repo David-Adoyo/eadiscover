@@ -44,3 +44,10 @@ export const sandbox: PaymentProvider = {
 };
 
 export const provider = (): PaymentProvider => sandbox;
+
+/**
+ * True only when a real payment provider is connected. While false the site is enquiry-led:
+ * listing pages offer an enquiry instead of checkout, and bookListing refuses. Set
+ * PAYMENTS_SANDBOX_PUBLIC=1 in a test environment to exercise the sandbox checkout.
+ */
+export const paymentsLive = () => provider().live || process.env.PAYMENTS_SANDBOX_PUBLIC === '1';

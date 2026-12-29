@@ -28,6 +28,7 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace, init
       <div ref={ok} tabIndex={-1} className="on-dark rounded-[var(--radius-panel)] bg-forest-900 p-8 text-ivory-50 outline-none md:p-12">
         <svg viewBox="0 0 24 24" className="h-8 w-8 text-ochre-300" aria-hidden><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <p className="display mt-4 text-display-md">Request sent.</p>
+        {state.ref && <p className="mt-3 inline-flex rounded-full border border-ochre-200/50 px-4 py-1.5 text-[0.875rem] tabular-nums text-ochre-200">Reference {state.ref}</p>}
         <p className="mt-3 max-w-[52ch] text-lead text-ivory-50/90">{state.message}</p>
         {state.matches && state.matches.length > 0 ? (
           <section aria-labelledby={`${id}-fit`} className="mt-10 border-t border-ivory-50/15 pt-8">
@@ -108,6 +109,14 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace, init
             <label htmlFor={`${id}-bud`} className={label}>Budget per person <span className="font-normal text-stone-600">(optional)</span></label>
             <select id={`${id}-bud`} name="budget" className={field} defaultValue=""><option value="">Rather not say</option><option>Under US$3,000</option><option>US$3,000–6,000</option><option>US$6,000–10,000</option><option>Over US$10,000</option></select>
           </div>
+          <div>
+            <label htmlFor={`${id}-style`} className={label}>Travel style <span className="font-normal text-stone-600">(optional)</span></label>
+            <select id={`${id}-style`} name="style" className={field} defaultValue=""><option value="">No preference</option><option>Simple and comfortable</option><option>Mid-range lodges and camps</option><option>Luxury</option><option>A mix</option></select>
+          </div>
+          <div>
+            <label htmlFor={`${id}-priv`} className={label}>Private or group <span className="font-normal text-stone-600">(optional)</span></label>
+            <select id={`${id}-priv`} name="privacy" className={field} defaultValue=""><option value="">Either</option><option>Private trip</option><option>Small group</option></select>
+          </div>
         </div>
         <p className="mt-6 text-[0.8125rem] font-medium text-forest-900">Interests</p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -127,6 +136,20 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace, init
             <label htmlFor={`${id}-email`} className={label}>Email address</label>
             <input id={`${id}-email`} name="email" type="email" inputMode="email" autoComplete="email" required aria-invalid={!!fe.email} aria-describedby={fe.email ? `${id}-email-err` : undefined} className={field} placeholder="name@example.com" />
             {fe.email && <p id={`${id}-email-err`} className={err}>{fe.email}</p>}
+          </div>
+          <div>
+            <label htmlFor={`${id}-res`} className={label}>Country you live in <span className="font-normal text-stone-600">(optional)</span></label>
+            <input id={`${id}-res`} name="residence" autoComplete="country-name" maxLength={60} className={field} />
+          </div>
+          <div>
+            <label htmlFor={`${id}-cb`} className={label}>Best way to reach you</label>
+            <select id={`${id}-cb`} name="contact_by" className={field} defaultValue="Email"><option>Email</option><option>WhatsApp</option><option>Phone call</option></select>
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor={`${id}-ph`} className={label}>WhatsApp or phone, with country code <span className="font-normal text-stone-600">(needed if you choose WhatsApp or a call)</span></label>
+            <input id={`${id}-ph`} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} placeholder="+44 7700 900123" aria-invalid={!!fe.phone} aria-describedby={`${id}-ph-note${fe.phone ? ` ${id}-ph-err` : ''}`} className={field} />
+            <p id={`${id}-ph-note`} className="mt-1.5 text-[0.8125rem] text-stone-600">Only our team sees this. It is never shared with partners.</p>
+            {fe.phone && <p id={`${id}-ph-err`} className={err}>{fe.phone}</p>}
           </div>
         </div>
         <div className="mt-4">

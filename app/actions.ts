@@ -3,6 +3,7 @@ import { rateLimit } from '@/lib/guard';
 import { storeSubmission, type Submission } from '@/lib/store';
 import { alertTeam, link, sendLater } from '@/lib/email';
 import { matchTrips } from '@/lib/trips';
+import { categories } from '@/lib/data';
 
 export type FormState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name', string>>; values?: { email?: string; name?: string } };
 
@@ -39,7 +40,7 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
 }
 
 export type PlanMatch = { slug: string; title: string; partner: string; route: string[]; days: number | null; currency: string; perPerson: number; total: number; pax: number; fit: 'within' | 'near' | 'unknown'; reasons: string[]; priceFor: string };
-export type PlanState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name' | 'where', string>>; matches?: PlanMatch[] };
+export type PlanState = { status: 'idle' | 'ok' | 'error'; message?: string; ref?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name' | 'where' | 'phone', string>>; matches?: PlanMatch[] };
 const MARKETS = ['kenya', 'tanzania', 'zanzibar', 'uganda', 'rwanda'];
 const one = (fd: FormData, k: string, max = 80) => String(fd.get(k) ?? '').trim().slice(0, max);
 
@@ -57,6 +58,9 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
   if (!EMAIL.test(email)) fieldErrors.email = 'Enter an email address like name@example.com';
   if (!where.length && !fd.get('unsure')) fieldErrors.where = 'Choose at least one place, or tick “Not sure yet”';
   if (!consent) fieldErrors.consent = 'Please confirm we may email you about your trip';
+  const contactBy = ['Email', 'WhatsApp', 'Phone call'].includes(one(fd, 'contact_by')) ? one(fd, 'contact_by') : 'Email';
+  const phone = one(fd, 'phone', 40).replace(/[^\d+ ()-]/g, '');
+  if (contactBy !== 'Email' && phone.replace(/\D/g, '').length < 7) fieldErrors.phone = `Add a number with country code so we can reach you by ${contactBy === 'WhatsApp' ? 'WhatsApp' : 'phone'}`;
   if (Object.keys(fieldErrors).length) return { status: 'error', fieldErrors };
 
   const lines = [
@@ -66,6 +70,9 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
     `Travellers: ${one(fd, 'adults') || '?'} adults, ${one(fd, 'children') || '0'} children`,
     `Interests: ${interests.join(', ') || 'None chosen'}`,
     `Budget per person: ${one(fd, 'budget') || 'Not given'}`,
+    `Style: ${one(fd, 'style') || 'Not given'} · ${one(fd, 'privacy') || 'Private or group: either'}`,
+    `Lives in: ${one(fd, 'residence') || 'Not given'}`,
+    `Contact by: ${contactBy}${phone ? ` (${phone})` : ''}`,
     '',
     one(fd, 'message', 2000),
   ];
@@ -75,17 +82,20 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
   const place = one(fd, 'place', 120);
   const matched = await matchTrips({
     markets: where, place: place || null, month: mi >= 0 ? mi + 1 : null, length: one(fd, 'length') || null,
-    adults: Number(one(fd, 'adults')) || 2, children: Number(one(fd, 'children')) || 0, budget: one(fd, 'budget') || null, interests,
+    adults: Number(one(fd, 'adults')) || 2, children: Number(one(fd, 'children')) || 0, budget: one(fd, 'budget') || null,
+    interests: categories.filter((c) => interests.includes(c.name)).map((c) => c.slug),
   }).catch(() => []);
   const matches: PlanMatch[] = matched.map((t) => ({ slug: t.slug, title: t.title, partner: t.partner, route: t.route, days: t.days, currency: t.currency, perPerson: t.match.perPerson, total: t.match.total, pax: t.match.pax, fit: t.match.fit, reasons: t.match.reasons, priceFor: t.match.priceFor }));
   if (matches.length) lines.push('', `Suggested trips: ${matches.map((m) => `${m.title} (${m.fit === 'within' ? 'within budget' : m.fit === 'near' ? 'a little over' : 'no budget given'}) ${link('/listings/' + m.slug)}`).join('; ')}`);
-  const { stored } = await storeSubmission({
+  const { stored, ref, duplicate } = await storeSubmission({
     kind: 'enquiry', topic: `plan:${where.join('+') || 'unsure'}`, email, name, message: lines.join('\n').trim(), consent,
     consentText: one(fd, 'consent_text', 300) || 'Email me about my trip.', at: new Date().toISOString(),
   });
   if (!stored) return { status: 'error', message: 'We couldn’t send that just now. Please try again in a moment.' };
+  const refLine = ref ? ` Your reference is ${ref}.` : '';
+  if (duplicate) return { status: 'ok', ref, matches, message: `We already have this request, ${name}.${refLine} A person will reply by email.` };
   const summary = lines.join('\n').trim();
-  alertTeam(`Trip request from ${name}`, `From: ${name} <${email}>\n\n${summary}\n\nAll requests: ${link('/admin/inbox')}`, email);
-  sendLater({ to: email, subject: 'Your trip request', heading: { kicker: 'Trip request', title: 'Your journey', accent: 'begins.' }, text: `Hello ${name},\n\nThank you for planning with East Africa Discover. A person on our team will read your request and reply to this address. Nothing is booked until you decide.\n\nWhat you asked for:\n${summary}` });
-  return { status: 'ok', matches, message: `Thank you, ${name}. A person will read your request and reply by email. Nothing is booked until you decide.` };
+  alertTeam(`Trip request ${ref ?? ''} from ${name}`.replace('  ', ' '), `From: ${name} <${email}>\n\n${summary}\n\nAll requests: ${link('/admin/inbox')}`, email);
+  sendLater({ to: email, subject: ref ? `Your trip request ${ref}` : 'Your trip request', heading: { kicker: 'Trip request', title: 'Your journey', accent: 'begins.' }, text: `Hello ${name},\n\nThank you for planning with East Africa Discover. A person on our team will read your request and reply to this address. Nothing is booked until you decide.${ref ? `\n\nYour reference: ${ref}. Quote it if you write to us.` : ''}\n\nWhat you asked for:\n${summary}` });
+  return { status: 'ok', ref, matches, message: `Thank you, ${name}.${refLine} A person will read your request and reply by email. Nothing is booked until you decide.` };
 }

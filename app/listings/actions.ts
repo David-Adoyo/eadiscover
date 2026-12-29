@@ -1,4 +1,5 @@
 'use server';
+import { paymentsLive } from '@/lib/payments';
 import { redirect } from 'next/navigation';
 import { requireViewer } from '@/lib/auth';
 import { supabaseServer } from '@/lib/supabase/server';
@@ -11,6 +12,7 @@ import type { FormResult } from '@/app/account/actions';
 export async function bookListing(_p: FormResult, fd: FormData): Promise<FormResult> {
   const slug = str(fd, 'slug', 120);
   const v = await requireViewer(`/listings/${slug}`);
+  if (!paymentsLive()) return { status: 'error', message: 'Online booking isn’t open yet. Send the partner an enquiry instead, and they’ll confirm dates and price with you.' };
   if (!(await rateLimit('book', 10, 3600, v.id))) return { status: 'error', message: 'Too many booking attempts. Please try again later.' };
   const travellers = Number(str(fd, 'travellers', 3));
   const name = str(fd, 'name', 120);

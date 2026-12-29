@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { TripCard } from '@/components/listing/TripCard';
 import { CategoryGrid } from '@/components/pages/Cards';
 import { ButtonLink } from '@/components/ui/Button';
@@ -56,6 +57,26 @@ export default async function Experiences({ searchParams }: { searchParams: Prom
           { id: 'fb', name: 'budget', label: 'Budget per person', value: budget ?? '', any: 'Any budget', groups: [{ options: BUDGETS.map(([k, n]) => [k, n] as [string, string]) }] },
           { id: 'fs', name: 'sort', label: 'Sort', value: sort ?? '', any: 'Newest first', groups: [{ options: SORTS.map(([k, n]) => [k, n] as [string, string]) }] },
         ]} />
+
+        {(() => {
+          // Removable chips for each active filter; each link keeps the other filters.
+          const cur: Record<string, string | undefined> = { country: f.market, place: f.place, type: f.type, length: f.length, budget, sort };
+          const name: Record<string, (v: string) => string | undefined> = {
+            country: (v) => MARKETS.find(([k]) => k === v)?.[1], place: (v) => placeByKey(v)?.name, type: (v) => PRODUCT_TYPES.find(([k]) => k === v)?.[1],
+            length: (v) => LENGTHS.find(([k]) => k === v)?.[1], budget: (v) => BUDGETS.find(([k]) => k === v)?.[1], sort: (v) => SORTS.find(([k]) => k === v)?.[1],
+          };
+          const chips = Object.entries(cur).filter(([, v]) => v).map(([k, v]) => {
+            const rest = new URLSearchParams(Object.entries(cur).filter(([k2, v2]) => k2 !== k && v2 && !(k === 'country' && k2 === 'place')) as [string, string][]);
+            return { k, label: name[k]!(v!) ?? v!, href: `/experiences${rest.size ? `?${rest}` : ''}` };
+          });
+          return chips.length ? (
+            <ul aria-label="Active filters" className="mt-5 flex flex-wrap gap-2">
+              {chips.map((c) => (
+                <li key={c.k}><Link href={c.href} className="press inline-flex min-h-10 items-center gap-2 rounded-full border border-forest-900/20 bg-paper px-4 text-[0.875rem] text-forest-900 hover:border-forest-900" aria-label={`Remove filter: ${c.label}`}>{c.label}<svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></Link></li>
+              ))}
+            </ul>
+          ) : null;
+        })()}
 
         <section aria-labelledby="res" className="mt-10">
           <h2 id="res" className="sr-only">Trips</h2>

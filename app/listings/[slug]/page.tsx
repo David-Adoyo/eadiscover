@@ -1,3 +1,4 @@
+import { paymentsLive } from '@/lib/payments';
 import type { Metadata } from 'next';
 import { redactContacts } from '@/lib/contactGuard';
 import Link from 'next/link';
@@ -65,6 +66,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const photos = asPhotos(l.photos);
   const cover = photos[0];
   const side = photos.slice(1, 3);
+  // Until a live payment provider is connected, every trip is enquiry-led: no checkout is offered.
+  const mode = paymentsLive() ? l.booking_mode : 'enquire';
   const tiers = (l.price_tiers ?? []) as PriceTier[];
   const groups = [...new Map(tiers.map((t) => [`${t.min}-${t.max}`, { min: t.min, max: t.max }])).values()].sort((a, b) => a.min - b.min);
   const seasons = [...new Map(tiers.map((t) => [`${t.label}|${t.months.join(',')}`, { label: t.label, months: t.months }])).values()];
@@ -217,8 +220,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                 </>
               )}
               {!v ? (
-                <div className="mt-5 grid gap-3"><ButtonLink href={signIn} arrow>{l.booking_mode === 'enquire' ? 'Sign in to enquire' : 'Sign in to book'}</ButtonLink><p className="text-[0.8125rem] text-stone-600">We’ll email you a sign-in link. No password needed.</p></div>
-              ) : l.booking_mode === 'enquire' ? (
+                <div className="mt-5 grid gap-3"><ButtonLink href={signIn} arrow>{mode === 'enquire' ? 'Sign in to enquire' : 'Sign in to book'}</ButtonLink><p className="text-[0.8125rem] text-stone-600">We’ll email you a sign-in link. No password needed.</p></div>
+              ) : mode === 'enquire' ? (
                 <div className="mt-5"><ActionForm action={enquireListing} submit="Send enquiry" resetOnOk>
                   <input type="hidden" name="slug" value={slug} />
                   <div><label htmlFor="en" className={labelCls}>Your name</label><input id="en" name="name" defaultValue={v.displayName ?? ''} className={fieldCls} /></div>
@@ -229,13 +232,13 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                   <div><label htmlFor="emsg" className={labelCls}>Your plans</label><textarea id="emsg" name="message" required minLength={20} rows={4} className={`${fieldCls} py-3`} /></div>
                 </ActionForm></div>
               ) : (
-                <div className="mt-5"><ActionForm action={bookListing} submit={l.booking_mode === 'instant' ? 'Reserve and pay' : 'Send booking request'}>
+                <div className="mt-5"><ActionForm action={bookListing} submit={mode === 'instant' ? 'Reserve and pay' : 'Send booking request'}>
                   <input type="hidden" name="slug" value={slug} /><input type="hidden" name="listing_id" value={l.id} />
                   {dates?.length ? (
-                    <div><label htmlFor="bd" className={labelCls}>Date</label><select id="bd" name="availability_id" required={l.booking_mode === 'instant'} className={fieldCls}>
-                      {l.booking_mode !== 'instant' && <option value="">Another date (add it in your message)</option>}
+                    <div><label htmlFor="bd" className={labelCls}>Date</label><select id="bd" name="availability_id" required={mode === 'instant'} className={fieldCls}>
+                      {mode !== 'instant' && <option value="">Another date (add it in your message)</option>}
                       {dates.map((d) => <option key={d.id} value={d.id}>{fmtDate(d.start_date)} · {d.seats} left{d.price_minor != null ? ` · ${money(d.price_minor, l.currency)}` : ''}</option>)}</select></div>
-                  ) : l.booking_mode === 'instant' ? <p className="text-charcoal-900">No open dates right now.</p> : (
+                  ) : mode === 'instant' ? <p className="text-charcoal-900">No open dates right now.</p> : (
                     <div><label htmlFor="bsd" className={labelCls}>Preferred start date</label><input id="bsd" name="start_date" type="date" required={tiers.length > 0} min={new Date().toISOString().slice(0, 10)} className={fieldCls} /></div>
                   )}
                   <div className="grid grid-cols-2 gap-3">
@@ -244,11 +247,11 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                   </div>
                   <div><label htmlFor="bm" className={labelCls}>Message (optional)</label><textarea id="bm" name="message" rows={3} maxLength={4000} className={`${fieldCls} py-3`} /></div>
                   {tiers.length > 0 && <PriceHint tiers={tiers} currency={l.currency} dates={dateMap} />}
-                  <p className="text-[0.8125rem] text-stone-600">{l.booking_mode === 'instant' ? 'Places are held for 30 minutes while you pay.' : 'The partner replies within 48 hours. You pay only once they accept.'}</p>
+                  <p className="text-[0.8125rem] text-stone-600">{mode === 'instant' ? 'Places are held for 30 minutes while you pay.' : 'The partner replies within 48 hours. You pay only once they accept.'}</p>
                 </ActionForm></div>
               )}
               <FxNote rates={rates} payCurrency={l.currency} className="mt-4" />
-              <div className="mt-4"><TestBadge /></div>
+              {paymentsLive() ? <div className="mt-4"><TestBadge /></div> : <p className="mt-4 text-[0.8125rem] text-stone-600">Online payment isn’t open yet. Enquire and the partner confirms dates, price and how to pay. Nothing is booked until you both agree.</p>}
             </div>
             <p className="mt-3 text-[0.8125rem] text-stone-600">Questions first? <Link href="/contact" className="link-underline text-forest-900">Talk to us</Link></p>
           </aside>
@@ -258,7 +261,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-forest-900/10 bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <p className="min-w-0 text-[0.875rem] text-stone-600">{l.from_price_minor != null ? <>From <strong className="text-[1.0625rem] tabular-nums text-forest-900">{money(l.from_price_minor, l.currency)}</strong> pp <Converted minor={l.from_price_minor} currency={l.currency} className="whitespace-nowrap" prefix="(≈ " suffix=")" /></> : l.title}</p>
-          <a href="#book" className="press inline-flex min-h-11 shrink-0 items-center rounded-full bg-forest-900 px-5 text-[0.9375rem] font-medium text-ivory-50">{l.booking_mode === 'enquire' ? 'Enquire' : 'Book'}</a>
+          <a href="#book" className="press inline-flex min-h-11 shrink-0 items-center rounded-full bg-forest-900 px-5 text-[0.9375rem] font-medium text-ivory-50">{mode === 'enquire' ? 'Enquire' : 'Book'}</a>
         </div>
       </div>
       <div aria-hidden className="h-20 lg:hidden" />

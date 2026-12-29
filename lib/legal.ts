@@ -10,7 +10,7 @@
 export type LegalSection = { id: string; h: string; body: string[] };
 export type LegalDoc = { slug: string; title: string; short: string; lede: string; updated: string; sections: LegalSection[] };
 
-export const LEGAL_UPDATED = '11 December 2026';
+export const LEGAL_UPDATED = '29 December 2026';
 
 const terms: LegalDoc = {
   slug: 'terms', title: 'Terms of use', short: 'Terms',
@@ -101,9 +101,9 @@ const privacy: LegalDoc = {
       'East Africa Discover decides how your data is used on this site. The registered name and address of the operating company will be published here and on the Contact page. Until then, contact us through the contact form for any privacy request.',
     ] },
     { id: 'collect', h: 'What we collect', body: [
-      '**Enquiries and journey plans:** your name, email address, the message you write and your travel preferences (places, dates, group size, budget, interests).',
+      '**Enquiries and journey plans:** your name, email address, the message you write and your travel preferences (places, dates, group size, budget, travel style, interests). If you choose to be contacted by WhatsApp or phone, your number and, if you give it, the country you live in. Only our team sees your number; it is never passed to partners.',
       '**Newsletter and "keep me posted" sign-ups:** your email address and what you asked to hear about.',
-      '**Account:** your email address and display name. Sign-in uses a one-time email link, so we never hold a password.',
+      '**Account:** your email address and display name. You can sign in with a one-time email link or, if you set one, a password. Passwords are stored only as a secure hash by our sign-in provider, never in readable form.',
       '**Bookings:** the trip, dates, number of travellers, price, currency, booking reference and payment status. Card details are handled by our payment provider and never stored by us.',
       '**Saved places:** kept on your device, and in your account if you sign in.',
       '**Moments:** your photos, story, display name and the consents you gave. Location data (GPS) is removed from photos when they are uploaded.',
