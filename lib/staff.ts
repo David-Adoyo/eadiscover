@@ -39,6 +39,6 @@ export const ADMIN_PAGES: { href: string; label: string; perm: Perm }[] = [
   { href: '/admin', label: 'Overview', perm: 'overview' }, { href: '/admin/partners', label: 'Partners', perm: 'partners' },
   { href: '/admin/listings', label: 'Listings', perm: 'listings' }, { href: '/admin/bookings', label: 'Bookings', perm: 'bookings' },
   { href: '/admin/inbox', label: 'Inbox', perm: 'inbox' }, { href: '/admin/moments', label: 'Moments', perm: 'moments' }, { href: '/admin/reviews', label: 'Reviews', perm: 'reviews' },
-  { href: '/admin/commission', label: 'Commission', perm: 'commission' }, { href: '/admin/finance', label: 'Finance', perm: 'finance' },
+  { href: '/admin/commission', label: 'Commission', perm: 'commission' }, { href: '/admin/settlements', label: 'Settlements', perm: 'finance' }, { href: '/admin/finance', label: 'Finance', perm: 'finance' },
   { href: '/admin/users', label: 'Users', perm: 'users' }, { href: '/admin/audit', label: 'Audit log', perm: 'audit' },
 ];

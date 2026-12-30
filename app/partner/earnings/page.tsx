@@ -15,6 +15,7 @@ export const metadata: Metadata = { title: 'Earnings', robots: { index: false } 
 export default async function Earnings() {
   const { partner } = await requirePartner();
   const sb = await supabaseServer();
+  const { data: payouts } = await sb.from('payouts').select('id, period_start, currency, amount_minor, status, is_test').eq('partner_id', partner.id).order('period_start', { ascending: false }).limit(24);
   const [{ data: bookings }, { data: ledger }, { data: reports }, { settings }] = await Promise.all([
     sb.from('bookings').select('id, currency, gross_minor, pass_through_minor, commission_minor, processing_fee_minor, processing_fee_policy, partner_net_minor, status, refunds(amount_minor, status)').eq('partner_id', partner.id).in('status', ['confirmed', 'completed', 'partially_refunded']),
     sb.from('commission_entries').select('kind, amount_minor, currency, note, created_at, bookings(reference)').eq('partner_id', partner.id).order('created_at', { ascending: false }).limit(100),
@@ -45,6 +46,11 @@ export default async function Earnings() {
         )))}
         {!totals.size && <div className="rounded-[var(--radius-panel)] bg-sand-100 p-6 md:col-span-4"><Empty>No paid bookings yet.</Empty></div>}
       </div>
+      <Panel title="Payouts" id="payouts">
+        {payouts?.length ? <ul className="divide-y divide-forest-900/10">{payouts.map((p) => (
+          <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-[0.9375rem]"><span>Trips starting {new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(new Date(p.period_start))}{p.is_test ? ' · test' : ''}</span><span className="flex items-center gap-3"><span className="font-semibold text-forest-900">{money(p.amount_minor, p.currency)}</span><Pill s={p.status} /></span></li>
+        ))}</ul> : <p className="text-[0.9375rem] text-stone-600">No payouts yet. Each payout lists the bookings it covers; timing follows your partner agreement.</p>}
+      </Panel>
       <Panel title="Monthly statements" id="st">
         <div className="flex flex-wrap gap-2">{months.map((m) => <ButtonLink key={m} href={`/partner/earnings/statement?month=${m}`} variant="sand" prefetch={false}>{new Date(`${m}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })} (CSV)</ButtonLink>)}</div>
         <p className="mt-3 text-[0.875rem] text-stone-600">PDF statements will be added alongside the live payment provider.</p>

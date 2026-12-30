@@ -9,6 +9,7 @@ import { submissionRef } from '@/lib/store';
 import { sendLater } from '@/lib/email';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { audit, notify, str, toMinor } from '@/lib/guard';
+import { paymentsLive } from '@/lib/payments';
 import { markCompleted, refundBooking } from '@/lib/commerce/bookings';
 import { pct } from '@/lib/commerce/commission';
 import { rateFor } from '@/lib/commerce/server';
@@ -298,4 +299,30 @@ export async function addSubmissionNote(fd: FormData) {
   const { error } = await db().from('submission_notes').insert({ submission_id: id, author_id: v.id, body });
   if (!error) await audit(v.id, 'note', 'submissions', String(id));
   revalidatePath('/admin/inbox');
+}
+
+/** Record a payout for a partner, currency and month (finance staff). Never moves money by itself. */
+export async function createPayout(fd: FormData) {
+  const v = await requireStaff('finance');
+  const ym = str(fd, 'month', 7), partnerId = str(fd, 'partner', 40), currency = str(fd, 'currency', 3);
+  const { settlementFor } = await import('@/lib/commerce/settlement');
+  const s = await settlementFor(ym);
+  const line = s.lines.find((l) => l.partnerId === partnerId && l.currency === currency);
+  if (!s.range || !line || line.payableMinor <= 0) return;
+  if (s.payouts.some((p) => p.partner_id === partnerId && p.currency === currency && p.status !== 'held')) return; // already recorded
+  const { data } = await db().from('payouts').insert({ partner_id: partnerId, period_start: s.range.start, period_end: s.range.end, currency, amount_minor: line.payableMinor, status: 'scheduled', is_test: line.isTest || !paymentsLive() }).select('id').single();
+  if (data) await audit(v.id, 'payout_created', 'payouts', data.id, { month: ym, currency, amount_minor: line.payableMinor, bookings: line.references });
+  revalidatePath('/admin/settlements');
+}
+
+/** Mark a recorded payout as paid or held (finance staff), after the transfer is made outside the site. */
+export async function setPayoutStatus(fd: FormData) {
+  const v = await requireStaff('finance');
+  const id = str(fd, 'id', 40), status = str(fd, 'status', 10);
+  if (!['paid', 'held', 'scheduled'].includes(status)) return;
+  const { data } = await db().from('payouts').update({ status }).eq('id', id).select('partner_id, amount_minor, currency, period_start, partners(owner_id)').maybeSingle();
+  if (!data) return;
+  await audit(v.id, `payout_${status}`, 'payouts', id);
+  if (status === 'paid') await notify((data.partners as unknown as { owner_id: string }).owner_id, 'partner', `Payout of ${(data.amount_minor / 100).toFixed(2)} ${data.currency} for ${data.period_start.slice(0, 7)} marked as paid`, '/partner/earnings');
+  revalidatePath('/admin/settlements');
 }

@@ -144,7 +144,7 @@ export async function applyPaymentEvent(e: PaymentEvent, providerName: string) {
   if (e.type === 'payment.failed') { await db.from('payments').update({ status: 'failed' }).eq('id', pay.id).eq('status', 'pending'); return { ok: true }; }
   if (e.type !== 'payment.succeeded' || pay.status !== 'pending') return { ok: true };
   await db.from('payments').update({ status: 'succeeded' }).eq('id', pay.id);
-  const { data: b } = await db.from('bookings').update({ status: 'confirmed', hold_expires_at: null }).eq('id', pay.booking_id).eq('status', 'awaiting_payment').select('id, reference, partner_id, commission_minor, commission_rate_bps, currency, traveller_id, listing_title, partners!inner(owner_id)').maybeSingle();
+  const { data: b } = await db.from('bookings').update({ status: 'confirmed', hold_expires_at: null }).eq('id', pay.booking_id).eq('status', 'awaiting_payment').select('id, reference, partner_id, commission_minor, commission_rate_bps, currency, traveller_id, traveller_email, traveller_name, listing_title, start_date, travellers, gross_minor, is_test, partners!inner(owner_id, name), listings(slug, cancellation_policy)').maybeSingle();
   if (!b) {
     // Paid after the hold expired: refund in full rather than confirm a booking without seats.
     await refundBooking(null, pay.booking_id, 0, 'Payment arrived after the booking hold expired', true);
@@ -155,7 +155,8 @@ export async function applyPaymentEvent(e: PaymentEvent, providerName: string) {
     { booking_id: b.id, partner_id: b.partner_id, kind: 'collected', amount_minor: b.commission_minor, currency: b.currency, rate_bps: b.commission_rate_bps, note: 'Collected at source with the traveller payment' },
   ]);
   await notify((b.partners as unknown as { owner_id: string }).owner_id, 'booking', `Booking ${b.reference} is confirmed and paid`, '/partner/bookings');
-  await notify(b.traveller_id, 'booking', `${b.listing_title}: confirmed`, `/account/bookings/${b.reference}`);
+  await db.from('notifications').insert({ user_id: b.traveller_id, kind: 'booking', title: `${b.listing_title}: confirmed`, href: `/account/bookings/${b.reference}` });
+  await sendConfirmation(b as unknown as ConfirmRow).catch(() => {});
   return { ok: true };
 }
 
@@ -208,4 +209,26 @@ export async function markCompleted(actorId: string, bookingId: string, asStaff:
   await db.from('bookings').update({ status: 'completed', completed_at: new Date().toISOString() }).eq('id', b.id).eq('status', 'confirmed');
   await audit(actorId, 'complete', 'bookings', b.id);
   return true;
+}
+
+type ConfirmRow = { reference: string; traveller_email: string; traveller_name: string; listing_title: string; start_date: string | null; travellers: number; gross_minor: number; currency: string; is_test: boolean; partners: { name: string }; listings: { slug: string; cancellation_policy: string | null } | null };
+/** The booking confirmation a traveller keeps: what, when, who runs it, what was paid, how to cancel. */
+async function sendConfirmation(b: ConfirmRow) {
+  const { sendLater, link } = await import('@/lib/email');
+  const when = b.start_date ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(b.start_date)) : 'to be confirmed with your host';
+  const policy = (b.listings?.cancellation_policy ?? '').slice(0, 600);
+  sendLater({
+    to: b.traveller_email,
+    subject: `${b.is_test ? '[Test] ' : ''}Booking confirmed: ${b.listing_title} (${b.reference})`,
+    heading: { kicker: 'Booking confirmed', title: b.listing_title },
+    text: [
+      `Hello ${b.traveller_name.split(' ')[0]},`, '',
+      b.is_test ? 'This is a TEST booking: no real money was taken.' : 'Your payment has been received and your booking is confirmed.', '',
+      `Booking reference: ${b.reference}`, `Trip: ${b.listing_title}`, `Run by: ${b.partners.name} (verified partner)`, `Starts: ${when}`, `Travellers: ${b.travellers}`,
+      `Total paid: ${(b.gross_minor / 100).toLocaleString('en-GB', { minimumFractionDigits: 2 })} ${b.currency}`, '',
+      policy ? `Cancellation policy (set by ${b.partners.name}):\n${policy}` : 'The trip’s cancellation policy is shown on your booking page.', '',
+      `Your booking, messages with your host and receipt: ${link(`/account/bookings/${b.reference}`)}`,
+      'Keep all contact with your host on East Africa Discover, so your booking stays protected.',
+    ].join('\n'),
+  });
 }

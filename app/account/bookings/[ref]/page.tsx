@@ -7,7 +7,7 @@ import { expireHolds } from '@/lib/commerce/bookings';
 import { money } from '@/lib/commerce/commission';
 import { PortalShell, Panel, Pill, TestBadge, fmtDate } from '@/components/portal/ui';
 import { Button } from '@/components/ui/Button';
-import { cancelBooking, payBooking } from '../actions';
+import { cancelBooking, payBooking, requestCancellation } from '../actions';
 import { submitReview } from '@/app/reviews-actions';
 import { ActionForm } from '@/components/account/ActionForm';
 import { fieldCls, labelCls } from '@/components/account/fields';
@@ -82,7 +82,16 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
             {b.status === 'awaiting_payment' && <form action={payBooking}><input type="hidden" name="ref" value={b.reference} /><Button type="submit" arrow>Pay {money(b.gross_minor, b.currency)}</Button></form>}
             {['requested', 'awaiting_payment'].includes(b.status) && <form action={cancelBooking}><input type="hidden" name="ref" value={b.reference} /><Button type="submit" variant="sand">Cancel</Button></form>}
           </div>
-          {['confirmed', 'completed'].includes(b.status) && <p className="mt-4 text-[0.875rem] text-stone-600">Need to cancel? Contact us from your account and we’ll apply the cancellation policy. Please don’t arrange changes or payments with the partner outside East Africa Discover.</p>}
+          {b.status === 'confirmed' && (
+            <details className="mt-5 rounded-[var(--radius-card)] border border-forest-900/15 p-4">
+              <summary className="cursor-pointer font-medium text-forest-900">Need to cancel?</summary>
+              <p className="mt-2 text-[0.875rem] text-stone-600">We apply the trip’s cancellation policy, shown above, and confirm any refund by email. Your booking stays confirmed until then.</p>
+              <div className="mt-3"><ActionForm action={requestCancellation} submit="Request cancellation">
+                <input type="hidden" name="ref" value={b.reference} />
+                <div><label htmlFor="cr" className={labelCls}>Reason (optional)</label><textarea id="cr" name="reason" rows={3} maxLength={2000} className={`${fieldCls} py-3`} /></div>
+              </ActionForm></div>
+            </details>
+          )}
         </Panel>
       </div>
     </PortalShell>
