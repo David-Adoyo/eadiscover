@@ -1,5 +1,6 @@
 'use server';
 import { randomUUID } from 'node:crypto';
+import { sniffType } from '@/lib/sniff';
 import { alertTeam, link } from '@/lib/email';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -71,11 +72,13 @@ export async function uploadEvidence(_p: FormResult, fd: FormData): Promise<Form
   const ext = EVIDENCE_TYPES[file.type];
   if (!ext) return err('Upload a PDF, JPEG, PNG or WebP file.');
   if (!(await rateLimit('evidence', 30, 3600, viewer.id))) return err('Too many uploads. Please try again later.');
+  const buf = Buffer.from(await file.arrayBuffer());
+  if (sniffType(buf) !== file.type) return err('That file isn’t a real PDF or image. Upload the original document as a PDF, JPEG, PNG or WebP.');
   const admin = supabaseAdmin();
   const { data: row } = await admin.from('partner_checks').select('id, status').eq('partner_id', partner.id).eq('check_type', check).maybeSingle();
   if (row?.status === 'passed') return err('This check has already passed.');
   const path = `${partner.id}/${check}/${randomUUID()}.${ext}`;
-  const { error } = await admin.storage.from('partner-evidence').upload(path, Buffer.from(await file.arrayBuffer()), { contentType: file.type, upsert: false });
+  const { error } = await admin.storage.from('partner-evidence').upload(path, buf, { contentType: file.type, upsert: false });
   if (error) return err('Upload failed. Please try again.');
   if (row) await admin.from('partner_checks').update({ evidence_path: path, status: 'pending', decided_at: null }).eq('id', row.id);
   else await admin.from('partner_checks').insert({ partner_id: partner.id, check_type: check, evidence_path: path, status: 'pending' });

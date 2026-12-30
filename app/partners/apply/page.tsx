@@ -28,7 +28,7 @@ export default async function ApplyPage() {
               <div><label htmlFor="pp" className={labelCls}>Phone or WhatsApp</label><input id="pp" name="phone" type="tel" maxLength={40} autoComplete="tel" className={fieldCls} /></div>
             </div>
             <div><label htmlFor="pbio" className={labelCls}>Introduce yourself to travellers</label><textarea id="pbio" name="bio" required minLength={40} maxLength={4000} rows={6} className={`${fieldCls} py-3`} /></div>
-            <label className="flex min-h-11 items-start gap-3 text-[0.875rem] text-charcoal-900"><input type="checkbox" name="terms" required className="mt-0.5 h-5 w-5 accent-forest-900" />I confirm the details are true, that I hold the licences my work requires, and I agree to the draft partner terms, which will be confirmed before any booking goes live.</label>
+            <label className="flex min-h-11 items-start gap-3 text-[0.875rem] text-charcoal-900"><input type="checkbox" name="terms" required className="mt-0.5 h-5 w-5 accent-forest-900" />I confirm the details are true, that I hold the licences my work requires, and I agree to the <a href="/legal/partner-terms" target="_blank" className="link-underline font-medium text-forest-900">partner terms</a> (version 30 December 2026). I will be asked to accept the final version before any paid booking.</label>
           </ActionForm>
         </Panel>
         <Panel title="What happens next" id="next">

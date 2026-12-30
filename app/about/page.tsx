@@ -4,7 +4,8 @@ import { PageIntro } from '@/components/help/Accordion';
 import { Points, Split, WidePhoto } from '@/components/pages/Editorial';
 import { MarketGrid } from '@/components/pages/Cards';
 import { ButtonLink } from '@/components/ui/Button';
-import { site, isPlaceholder } from '@/config/site';
+import { platformStatus, STATE_LABEL } from '@/lib/status';
+import { CompanyDetails } from '@/components/trust/CompanyDetails';
 
 export const metadata: Metadata = {
   title: 'About us',
@@ -16,7 +17,7 @@ const travellers: [string, string][] = [
   ['Read the guides', 'Every country and place has a guide: what it is like, when to go, how to get there, and the entry and health rules, linked to the official source.'],
   ['Find a trip or ask for one', 'Browse trips from verified partners, each with its route, where you stay and a full price table. Or tell us what you want and we plan it with you.'],
   ['Talk to a person', 'Every enquiry is read by a person on our team, who replies by email. No bots answer for us.'],
-  ['Book with the partner', 'You book on the site with the partner who runs the trip. Their cancellation policy is shown before you commit.'],
+  ['Book with the partner', 'Once online payment opens, you book on the site with the partner who runs the trip. Until then, you agree the trip with them through your enquiry. Their cancellation policy is shown before you commit.'],
 ];
 
 const partners: [string, string][] = [
@@ -33,14 +34,8 @@ const promises: [string, string][] = [
   ['Local first', 'We work with businesses based in the countries they operate in, so more of what you spend stays there.'],
 ];
 
-const today: [string, string][] = [
-  ['Live now', 'Guides to all five destinations, the seasons planner, journey planning by enquiry, partner applications and verification, and trip listings.'],
-  ['In test mode', 'Online payment. The booking system is built, but no real card is charged until our payment provider is connected. Trips start as an enquiry.'],
-  ['Coming next', 'Our first verified partners’ trips, traveller reviews from completed bookings, and stories from the region.'],
-];
 
 export default function About() {
-  const legal = site.company.legalName;
   return (
     <>
       <PageIntro eyebrow="About" title={<>The best of East Africa, with the people who <em>know it</em></>} lede="East Africa Discover is a marketplace for travel in Kenya, Tanzania, Zanzibar, Uganda and Rwanda. We write honest guides and connect you directly with local experts we have verified." />
@@ -80,14 +75,14 @@ export default function About() {
 
       <Split id="today" title={<>Where we are <em>today</em></>} intro="We would rather tell you what is not finished than pretend it is.">
         <ul className="space-y-0">
-          {today.map(([t, d]) => (
-            <li key={t} className="grid gap-2 border-t border-forest-900/15 py-6 sm:grid-cols-[10rem_1fr]">
-              <p className="caps text-[0.6875rem] tracking-[0.14em] text-ochre-700">{t}</p>
-              <p className="text-charcoal-900">{d}</p>
+          {platformStatus().map((f) => (
+            <li key={f.name} className="grid gap-2 border-t border-forest-900/15 py-6 sm:grid-cols-[10rem_1fr]">
+              <p className="caps text-[0.6875rem] tracking-[0.14em] text-ochre-700">{STATE_LABEL[f.state]}</p>
+              <p className="text-charcoal-900"><span className="font-semibold text-forest-900">{f.name}.</span> {f.note}</p>
             </li>
           ))}
         </ul>
-        {!isPlaceholder(legal) && <p className="mt-8 text-[0.9375rem] text-stone-600">East Africa Discover is operated by {legal}.</p>}
+        <div className="mt-8 text-[0.9375rem] text-stone-600"><CompanyDetails compact /></div>
       </Split>
 
       <MarketGrid />

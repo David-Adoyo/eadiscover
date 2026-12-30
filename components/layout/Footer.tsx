@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { LogoStacked } from '@/components/brand/Logo';
 import { InterestForm } from '@/components/forms/InterestForm';
 import { categories, markets } from '@/lib/data';
-import { isPlaceholder, site } from '@/config/site';
+import { isPlaceholder, site, companyFacts } from '@/config/site';
 import { CurrencySelect } from './CurrencySelect';
 
 const cols = [
@@ -54,7 +54,7 @@ export function Footer() {
           </ul>
           <div className="flex flex-wrap items-center gap-5">
             <CurrencySelect />
-            <p className="text-[0.8125rem] text-stone-600">© {new Date().getFullYear()} {isPlaceholder(site.company.legalName) ? site.name : site.company.legalName}</p>
+            <p className="text-[0.8125rem] text-stone-600">© {new Date().getFullYear()} {isPlaceholder(site.company.legalName) ? site.name : site.company.legalName}{companyFacts().filter(([k]) => k === 'Company number' || k === 'Registered office').map(([k, v]) => ` · ${k === 'Company number' ? `Company no. ${v}` : v}`).join('')}</p>
           </div>
         </div>
       </div>

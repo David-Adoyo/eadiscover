@@ -1,6 +1,7 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { verifySignature } from './signature';
+import { paymentsOpen } from './flag';
 export { signPayload } from './signature';
 
 /**
@@ -50,4 +51,4 @@ export const provider = (): PaymentProvider => sandbox;
  * listing pages offer an enquiry instead of checkout, and bookListing refuses. Set
  * PAYMENTS_SANDBOX_PUBLIC=1 in a test environment to exercise the sandbox checkout.
  */
-export const paymentsLive = () => provider().live || process.env.PAYMENTS_SANDBOX_PUBLIC === '1';
+export const paymentsLive = () => paymentsOpen(provider().live);

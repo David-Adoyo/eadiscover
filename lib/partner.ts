@@ -15,7 +15,7 @@ export const CHECK_LABELS: Record<string, string> = {
 /** Stable display order for verification checks. */
 export const byCheck = (a: { check_type: string }, b: { check_type: string }) => Object.keys(CHECK_LABELS).indexOf(a.check_type) - Object.keys(CHECK_LABELS).indexOf(b.check_type);
 export const requiredChecks = (kind: string) => ['identity', 'business_registration', 'tourism_licence', 'insurance', ...(kind === 'guide' ? ['guide_certification'] : []), 'references', 'bank_details'];
-export const PARTNER_TERMS_VERSION = 'draft-2026-12';
+export const PARTNER_TERMS_VERSION = '2026-12-30';
 
 export type Partner = { id: string; name: string; kind: string; market: string; base_place: string | null; bio: string | null; website: string | null; phone: string | null; licence_number: string | null; status: string; review_note: string | null; founding_partner_until: string | null; verified_at: string | null; created_at: string };
 

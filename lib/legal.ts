@@ -10,7 +10,33 @@
 export type LegalSection = { id: string; h: string; body: string[] };
 export type LegalDoc = { slug: string; title: string; short: string; lede: string; updated: string; sections: LegalSection[] };
 
-export const LEGAL_UPDATED = '29 December 2026';
+export const LEGAL_UPDATED = '30 December 2026';
+
+import { site, isPlaceholder, companyReady } from '@/config/site';
+
+const c = site.company;
+const set = (v: string) => !isPlaceholder(v);
+/** Who operates the site, from config. Never invents a value. */
+function companyClause() {
+  if (!set(c.legalName)) return 'The registered name, number and address of the operating company are being finalised. They will be shown here and on the Contact page before online payment opens. Until then, nothing is charged, and you can reach us through the contact form.';
+  const bits = [set(c.registrationNumber) ? `company number ${c.registrationNumber}` : '', set(c.registeredCountry) ? `registered in ${c.registeredCountry}` : '', set(c.registeredAddress) ? `registered office ${c.registeredAddress}` : ''].filter(Boolean);
+  return `East Africa Discover is operated by ${c.legalName}${bits.length ? ` (${bits.join(', ')})` : ''}. In these terms, "we" and "us" means ${c.legalName}.${companyReady() ? '' : ' Our remaining registered details will be published here before online payment opens.'}`;
+}
+function controllerClause() {
+  return set(c.legalName)
+    ? `${c.legalName}${set(c.registeredAddress) ? `, ${c.registeredAddress},` : ''} is the controller of your personal data on this site and decides how it is used.${set(c.dataProtectionRegistration) ? ` Data protection registration: ${c.dataProtectionRegistration}.` : ''} Contact us through the contact form${set(c.contactEmail) ? ` or at ${c.contactEmail}` : ''} for any privacy request.`
+    : 'East Africa Discover decides how your data is used on this site. The registered name and address of the operating company are being finalised and will be published here and on the Contact page before online payment opens. Until then, contact us through the contact form for any privacy request.';
+}
+function partnerLawClause() {
+  return set(c.governingLaw)
+    ? `These terms are governed by ${c.governingLaw}. Your partner agreement may set out how disputes are resolved.`
+    : 'The governing law and where disputes are heard will be stated here when the operating company’s registered details are published, before online payment opens.';
+}
+function lawClause() {
+  return set(c.governingLaw)
+    ? `These terms are governed by ${c.governingLaw}.`
+    : 'The law that governs these terms and the courts that can hear disputes will be stated here when the operating company’s registered details are published, before online payment opens.';
+}
 
 const terms: LegalDoc = {
   slug: 'terms', title: 'Terms of use', short: 'Terms',
@@ -19,7 +45,7 @@ const terms: LegalDoc = {
   sections: [
     { id: 'who', h: 'Who we are', body: [
       'East Africa Discover is an online marketplace for travel in Kenya, Tanzania (including Zanzibar), Uganda and Rwanda. We publish destination guides and connect travellers with local travel companies and guides that we have verified ("partners").',
-      'The registered name and address of the company that operates the site will be shown here and on the Contact page once they are published. Until then, you can reach us through the contact form.',
+      companyClause(),
     ] },
     { id: 'role', h: 'What we do, and what partners do', body: [
       '**We run the marketplace.** We verify partners, publish their trips, take enquiries and bookings, and handle payments once they are live.',
@@ -37,8 +63,8 @@ const terms: LegalDoc = {
       'We may suspend an account that breaks these rules. Where we can, we will tell you why first.',
     ] },
     { id: 'accounts', h: 'Accounts and sign-in', body: [
-      'You sign in with a one-time link sent to your email address. There is no password to remember or leak. Keep access to your email account secure: anyone who can open your email can open your account.',
-      'Your account lets you keep saved places across devices, see your enquiries and bookings, and share Moments after a trip.',
+      'You can sign in with a one-time link sent to your email address or, if you set one, a password of at least 12 characters. Passwords are stored only as a secure hash by our sign-in provider. Keep access to your email account secure: anyone who can open your email can sign in with a link or reset your password.',
+      'Your account lets you keep saved places across devices, follow your trip requests by their reference, see your bookings and messages, review completed trips and share Moments.',
     ] },
     { id: 'booking', h: 'Enquiries and bookings', body: [
       '**Enquiries.** Sending an enquiry or a journey plan does not commit you to anything. A journey plan is read by our team, who reply by email. An enquiry about a partner’s trip goes to that partner, who replies in your messages on East Africa Discover.',
@@ -71,6 +97,10 @@ const terms: LegalDoc = {
       'If you share a Moment, a photo or a message, you confirm you have the right to share it and that anyone clearly identifiable in your photos agreed. You keep ownership. You give us permission to show it on the site and in our newsletters as described when you submit it. Social media and advertising use is a separate, optional choice.',
       'You can withdraw a Moment at any time from your account.',
     ] },
+    { id: 'reviews', h: 'Reviews', body: [
+      'Only the traveller on a completed booking can review that trip, once. We check every review before it appears, and publish genuine, on-topic reviews whether they are good or bad. We do not edit what travellers write. We reject spam, abuse, personal or contact details, and reviews about something other than the trip, and tell the reviewer.',
+      'Partners can reply once, publicly. Nobody, including partners, can pay for, remove or reorder genuine reviews. We never write or commission reviews ourselves.',
+    ] },
     { id: 'liability', h: 'Our responsibility to you', body: [
       'We are responsible for running the site and our booking and payment service with reasonable care and skill. Partners are responsible for the trips they run.',
       'Nothing in these terms limits any right you have under the consumer law that applies to you, or our liability where the law does not allow it to be limited, such as for death or personal injury caused by negligence, or for fraud.',
@@ -81,7 +111,7 @@ const terms: LegalDoc = {
     ] },
     { id: 'law', h: 'Changes and governing law', body: [
       'We may update these terms as the site develops. The date at the top shows when they last changed. Changes do not affect bookings already confirmed.',
-      'The law that governs these terms and the courts that can hear disputes will be stated here once the operating company’s registered details are published. If you are a consumer, you can also rely on the mandatory protections of the country where you live.',
+      lawClause() + ' If you are a consumer, you can also rely on the mandatory protections of the country where you live.',
     ] },
   ],
 };
@@ -98,7 +128,7 @@ const privacy: LegalDoc = {
       '- You can ask to see, correct or delete your data at any time.',
     ] },
     { id: 'controller', h: 'Who is responsible for your data', body: [
-      'East Africa Discover decides how your data is used on this site. The registered name and address of the operating company will be published here and on the Contact page. Until then, contact us through the contact form for any privacy request.',
+      controllerClause(),
     ] },
     { id: 'collect', h: 'What we collect', body: [
       '**Enquiries and journey plans:** your name, email address, the message you write and your travel preferences (places, dates, group size, budget, travel style, interests). If you choose to be contacted by WhatsApp or phone, your number and, if you give it, the country you live in. Only our team sees your number; it is never passed to partners.',
@@ -106,9 +136,11 @@ const privacy: LegalDoc = {
       '**Account:** your email address and display name. You can sign in with a one-time email link or, if you set one, a password. Passwords are stored only as a secure hash by our sign-in provider, never in readable form.',
       '**Bookings:** the trip, dates, number of travellers, price, currency, booking reference and payment status. Card details are handled by our payment provider and never stored by us.',
       '**Saved places:** kept on your device, and in your account if you sign in.',
+      '**Messages:** what you and a partner write to each other about a trip. Contact and payment details are removed before a message is saved. Our team can read messages to keep the marketplace safe and resolve problems.',
+      '**Reviews:** your rating, review and the display name you chose, linked to the completed booking it is about.',
       '**Moments:** your photos, story, display name and the consents you gave. Location data (GPS) is removed from photos when they are uploaded.',
       '**Partners:** business and contact details, verification documents (identity, registration, licence, insurance, references) and payout bank details.',
-      '**Technical data:** anonymous page-view counts and error reports. See "Analytics and error monitoring" below.',
+      '**Technical data:** anonymous page-view counts, anonymous counts of actions such as searches and sent requests (never what you typed), and error reports. To stop abuse, we briefly record a limited count of form submissions per IP address or account; these counts expire within hours.',
     ] },
     { id: 'why', h: 'Why we use it, and our legal basis', body: [
       '- To answer your enquiry and run your booking: because you asked us to, and to perform our contract with you.',
@@ -118,7 +150,7 @@ const privacy: LegalDoc = {
       '- To fix errors and understand which pages are used: our legitimate interest in running a working site, using data that does not identify you.',
     ] },
     { id: 'share', h: 'Who we share it with', body: [
-      '**Partners.** When you enquire about or book a partner’s trip, they receive the details needed to plan and run it: your name, contact details, dates, travellers and any requests you made.',
+      '**Partners.** When you enquire about or book a partner’s trip, they receive what they need to plan and run it: your first name, dates, number of travellers, the trip and any requests you made, and on a confirmed booking the lead traveller’s full name (park permits need it). Partners never receive your email address or phone number; all contact goes through messages on East Africa Discover.',
       '**Service providers** who process data for us under contract:',
       '- Supabase: our database, sign-in and file storage. The database is hosted in the European Union (Paris).',
       '- Vercel: hosts the website and counts page views without cookies.',
@@ -170,7 +202,7 @@ const cookies: LegalDoc = {
       'None of these are shared with other websites.',
     ] },
     { id: 'analytics', h: 'Analytics and error monitoring', body: [
-      '**Page views (Vercel Web Analytics).** Counts which pages are visited without using cookies or storing anything on your device. Visits cannot be linked to you or followed across other sites.',
+      '**Page views (Vercel Web Analytics).** Counts which pages are visited, and how often actions such as a search, a filter or a sent request happen, without using cookies or storing anything on your device. We never send what you type, your name or your email address. Visits cannot be linked to you or followed across other sites.',
       '**Error reports (Sentry).** If a page breaks, a report of the fault is sent so we can fix it. It is set up not to collect IP addresses, cookies or what you type into forms, and it stores nothing on your device unless an error happens.',
     ] },
     { id: 'none', h: 'What we do not use', body: [
@@ -271,7 +303,23 @@ const partnerTerms: LegalDoc = {
       '- The rate is fixed at the moment each booking is made. A later change never affects past bookings.',
       '- If a traveller is refunded in full, our commission is reversed in full. If you keep a cancellation fee, commission applies only in proportion to what you keep.',
       '- How payment-processing fees are handled is set out in your agreement and shown as its own line.',
-      'Your portal shows for every booking the gross amount, pass-through costs, commissionable amount, commission rate, commission, any processing fee and your net payout. Monthly statements can be downloaded as PDF and CSV.',
+      'Your portal shows for every booking the gross amount, pass-through costs, commissionable amount, commission rate, commission, any processing fee and your net payout. Monthly statements download as CSV today; PDF statements will be added with the live payment provider.',
+    ] },
+    { id: 'payouts', h: 'Payments to you (settlement)', body: [
+      'When online payment is live, travellers pay East Africa Discover, acting as your payment collection agent, and we pay you your net payout: the amount the traveller paid, less our commission, less any processing fee your agreement assigns to you, less refunds.',
+      '- Payouts go only to the bank account verified in your name, in the currency of the trip unless your agreement says otherwise.',
+      '- Each payout is listed in your portal with the bookings it covers. When payouts are made and how far after a trip starts is set out in your partner agreement.',
+      '- We may hold a payout while a cancellation, complaint, chargeback or suspected fraud on that booking is being resolved, and will tell you why.',
+      '- If a refund or chargeback is due after we have paid you, we may deduct it from your next payouts or ask you to repay it.',
+      '- Until online payment is live, no money is collected or paid out through the site, and any payout shown in your portal is a test.',
+    ] },
+    { id: 'tax', h: 'Taxes and invoices', body: [
+      'You are responsible for the taxes on your services, including VAT and tourism levies where they apply, and for showing prices that include them. Our commission may itself be subject to VAT or withholding tax in your country; your statements show it as its own line, and we will issue invoices for commission once our tax registration is confirmed.',
+    ] },
+    { id: 'disputes', h: 'Complaints, chargebacks and fraud', body: [
+      '- Help us resolve any traveller complaint about your trip promptly, and keep records of what was provided.',
+      '- If a traveller disputes a card payment, we will ask you for evidence. If the dispute is decided against the booking, the amount and any fee follow the same rules as a refund, and commission is adjusted in the same proportion.',
+      '- Tell us straight away if you suspect a fraudulent booking. Never accept payment details or a payment outside the site.',
     ] },
     { id: 'offplatform', h: 'Bookings that move off the site', body: [
       'Bookings that start on East Africa Discover should be confirmed and paid on the site. If a traveller we referred books with you directly instead, you agree to report it in your portal within the period set in your agreement, and we invoice the commission. Failing to report referred bookings may lead to removal from the marketplace.',
@@ -280,16 +328,29 @@ const partnerTerms: LegalDoc = {
       'Commission never affects where your trips appear in search. If we offer paid placement in future, it will be optional and always labelled "Featured".',
     ] },
     { id: 'reviews', h: 'Reviews and Moments', body: [
-      'Reviews, when they open, will come only from travellers with a completed booking. You may not write, buy or ask for fake reviews, or offer anything in return for a good one.',
+      'Reviews come only from travellers with a completed booking, are checked by our team and are published whether good or bad. You can reply once, publicly, without contact details. You may not write, buy or ask for fake reviews, or offer anything in return for a good one, and you cannot have a genuine review removed.',
     ] },
     { id: 'data', h: 'Traveller data', body: [
       'Use travellers’ details only to plan and run their trip, keep them secure, and do not add them to marketing lists without their consent. Follow the data-protection law of the country you operate in.',
     ] },
+    { id: 'responsibility', h: 'Responsibility and insurance', body: [
+      'You operate your trips and are responsible for delivering them safely, legally and as described, including the vehicles, accommodation, guides and subcontractors you use.',
+      '- Keep valid licences and liability insurance that covers the trips you list, for at least the amount required by law in the country you operate in, and show it to us on request.',
+      '- You agree to cover losses we suffer because of claims arising from your trips, your breach of these terms or the law, except to the extent we caused them.',
+      '- Nothing in these terms limits liability that the law does not allow to be limited.',
+    ] },
+    { id: 'content', h: 'Your content', body: [
+      'You keep ownership of the descriptions, prices and photos you upload. You give us a non-exclusive, royalty-free licence to show them on East Africa Discover, in search results and in our newsletters and social media to promote your listings, for as long as they are listed and for a reasonable time afterwards to remove them. You confirm you have the right to grant this.',
+    ] },
     { id: 'ending', h: 'Suspension and leaving', body: [
       'You can stop listing at any time; confirmed bookings must still be honoured. We may suspend or remove a partner for unsafe practice, false information, expired licences or insurance, mistreatment of wildlife or people, or repeated cancellations, and we will tell you why.',
     ] },
-    { id: 'draft', h: 'Status of these terms', body: [
-      'These terms are being finalised with legal advisers before bookings go live. Partners who apply now accept the draft and will be asked to confirm the final version before taking any paid booking.',
+    { id: 'changes', h: 'Changes and governing law', body: [
+      'We will give you at least 30 days’ notice of any change to these terms or to your commission rate, unless the law requires a change sooner. Changes never apply to bookings already made. If you do not accept a change, you can stop listing before it takes effect.',
+      partnerLawClause(),
+    ] },
+    { id: 'status', h: 'Status of these terms', body: [
+      'These terms describe how the marketplace works today and are complete for applying, verification and listing. A lawyer will review them, together with your individual partner agreement (commission rate, payout schedule, reporting period), before online payment opens. You will be asked to accept the final version before taking any paid booking, and nothing is charged until then.',
     ] },
   ],
 };

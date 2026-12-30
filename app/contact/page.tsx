@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PageIntro } from '@/components/help/Accordion';
 import { InterestForm } from '@/components/forms/InterestForm';
 import { site, isPlaceholder } from '@/config/site';
+import { CompanyDetails } from '@/components/trust/CompanyDetails';
 
 export const metadata: Metadata = {
   title: 'Contact us',
@@ -77,6 +78,7 @@ export default function Contact() {
             <p>To see, correct or delete the data we hold about you, send a message with the form above and say “data request”. We may ask you to confirm it is you, then reply within the time the law allows.</p>
             <p className="text-stone-600">How we use your data: <Link href="/legal/privacy" className="link-underline font-medium text-forest-900">Privacy policy</Link>.{!isPlaceholder(legalName) ? ` East Africa Discover is operated by ${legalName}.` : ''}</p>
           </div>
+          <div className="lg:col-span-12"><CompanyDetails /></div>
         </div>
       </section>
     </>

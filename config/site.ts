@@ -23,6 +23,16 @@ export const site = {
     contactEmail: '{{CONTACT_EMAIL}}',
     whatsappNumber: '{{WHATSAPP_NUMBER}}',
     supportHours: '{{SUPPORT_HOURS}}',
+    // Registered details of the operating company. Published on Contact, About, the legal pages and the footer
+    // as soon as each is set. Payments stay closed until legalName, registrationNumber, registeredAddress,
+    // registeredCountry and governingLaw are all set (see companyReady()).
+    registrationNumber: '{{COMPANY_REGISTRATION_NUMBER}}',
+    registeredAddress: '{{COMPANY_REGISTERED_ADDRESS}}',
+    registeredCountry: '{{COMPANY_REGISTERED_COUNTRY}}',
+    governingLaw: '{{GOVERNING_LAW}}',
+    taxNumber: '{{COMPANY_TAX_NUMBER}}',
+    tourismLicence: '{{TOURISM_LICENCE}}',
+    dataProtectionRegistration: '{{DATA_PROTECTION_REGISTRATION}}',
   },
   social: {
     // {{SOCIAL_HANDLES}} — set each to a full URL once confirmed.
@@ -67,4 +77,18 @@ export function unresolvedPlaceholders(): string[] {
   };
   walk(site);
   return [...found].sort();
+}
+
+/** The details a traveller needs to know who they contract with. */
+export const COMPANY_REQUIRED = ['legalName', 'registrationNumber', 'registeredAddress', 'registeredCountry', 'governingLaw'] as const;
+export const companyReady = () => COMPANY_REQUIRED.every((k) => !isPlaceholder(site.company[k]));
+/** Published company facts, in display order, skipping anything not yet set. */
+export function companyFacts(): [string, string][] {
+  const c = site.company;
+  const rows: [string, string][] = [
+    ['Operated by', c.legalName], ['Company number', c.registrationNumber], ['Registered office', c.registeredAddress],
+    ['Registered in', c.registeredCountry], ['Tax number', c.taxNumber], ['Tourism licence', c.tourismLicence],
+    ['Data protection registration', c.dataProtectionRegistration], ['Email', c.contactEmail],
+  ];
+  return rows.filter(([, v]) => !isPlaceholder(v));
 }

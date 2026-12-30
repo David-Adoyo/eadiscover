@@ -1,3 +1,4 @@
+import { platformStatus, STATE_LABEL } from '@/lib/status';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/help/Accordion';
@@ -18,11 +19,6 @@ const labels: [string, string][] = [
   ['No invented numbers', 'No fabricated reviews, ratings or traveller counts. Reviews will only come from completed bookings.'],
   ['Photos credited', 'Every photograph is licensed and credited. Where a trip has no partner photos yet, the image is labelled “Illustrative photo”.'],
   ['Sources and dates', 'Entry, health and safety rules link to the official source, with the date we last checked them.'],
-];
-const notYet: string[] = [
-  'Online payments: the system runs in test mode, so no real card is charged. Trips start as an enquiry.',
-  'Reviews: none yet. They open once travellers complete booked trips.',
-  'Legal review of our terms, privacy and cancellation policies: they are published and describe how the site works today, and will be reviewed by a lawyer before launch.',
 ];
 
 function Grid({ items }: { items: [string, string][] }) {
@@ -84,7 +80,8 @@ export default function TrustPage() {
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="not-h" className="display text-display-md text-forest-900">Not live <em className="text-ochre-700">yet</em></h2>
-            <ul className="mt-6 space-y-4">{notYet.map((t) => <li key={t} className="border-t border-forest-900/15 pt-4 text-charcoal-900">{t}</li>)}</ul>
+            <ul className="mt-6 space-y-4">{platformStatus().filter((f) => f.state !== 'live').map((f) => <li key={f.name} className="border-t border-forest-900/15 pt-4 text-charcoal-900"><span className="font-semibold text-forest-900">{f.name}</span> <span className="caps ml-1 text-[0.6875rem] tracking-[0.12em] text-ochre-700">{STATE_LABEL[f.state]}</span><br />{f.note}</li>)}
+              <li className="border-t border-forest-900/15 pt-4 text-charcoal-900"><span className="font-semibold text-forest-900">Lawyer’s review of our terms and policies</span><br />They are published and describe how the site works today. A lawyer will review them before online payment opens.</li></ul>
             <p className="mt-8 text-stone-600">More answers on the <Link href="/faqs" className="link-underline font-medium text-forest-900">FAQs page</Link>.</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">

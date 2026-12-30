@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Become a partner', description: 'Ind
 const steps = [
   ['Apply', 'Tell us who you are and what you offer. It takes about ten minutes.'],
   ['Get verified', 'Upload your licence, registration and insurance. Our team checks each one and may arrange a call.'],
-  ['List and get booked', 'Publish trips with your own prices, dates and policies. Travellers book and pay on the platform.'],
+  ['List and get booked', 'Publish trips with your own prices, dates and policies. Travellers enquire, and once online payment opens they book and pay on the platform.'],
 ];
 const promises = [
   ['Commission only on your services', 'Park fees, permits and government taxes pass straight to you, with no commission.'],
@@ -38,7 +38,7 @@ export default function PartnersPage() {
         <div className="wrap">
           <h2 id="fair" className="display text-display-sm">Terms you can see</h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-2">{promises.map(([t, b]) => <li key={t} className="border-t border-ivory-50/20 pt-5"><h3 className="text-[1.125rem] font-semibold">{t}</h3><p className="mt-2 text-ivory-50/80">{b}</p></li>)}</ul>
-          <p className="mt-10 max-w-2xl text-[0.9375rem] text-ivory-50/80">Your commission rate is shown in the partner portal as soon as you apply. The partner terms are in draft and will be confirmed before bookings go live.</p>
+          <p className="mt-10 max-w-2xl text-[0.9375rem] text-ivory-50/80">Your commission rate is shown in the partner portal as soon as you apply. Read the full <a href="/legal/partner-terms" className="link-underline">partner terms</a> before you apply. A lawyer will review them, with your individual agreement, before online payment opens.</p>
         </div>
       </section>
     </div>
