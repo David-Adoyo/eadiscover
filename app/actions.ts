@@ -5,6 +5,7 @@ import { alertTeam, link, sendLater } from '@/lib/email';
 import { matchTrips } from '@/lib/trips';
 import { categories } from '@/lib/data';
 import { getViewer } from '@/lib/auth';
+import { supabaseAdmin } from '@/lib/supabase/admin';
 
 export type FormState = { status: 'idle' | 'ok' | 'error'; message?: string; fieldErrors?: Partial<Record<'email' | 'consent' | 'name', string>>; values?: { email?: string; name?: string } };
 
@@ -77,6 +78,12 @@ export async function submitPlan(_prev: PlanState, fd: FormData): Promise<PlanSt
     '',
     one(fd, 'message', 2000),
   ];
+  // Planning with a specific verified partner (from their profile page).
+  const partnerSlug = one(fd, 'partner', 80);
+  if (/^[a-z0-9-]{2,80}$/.test(partnerSlug)) {
+    const { data: pp } = await supabaseAdmin().from('partners').select('name').eq('slug', partnerSlug).eq('status', 'verified').maybeSingle();
+    if (pp) lines.splice(1, 0, `Wants to plan with: ${pp.name} ${link('/experts/' + partnerSlug)}`);
+  }
   // Suggest live trips that fit their budget, places, month, group and length.
   const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const mi = MONTHS_FULL.indexOf(one(fd, 'month'));

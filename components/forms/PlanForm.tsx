@@ -16,7 +16,7 @@ const err = 'mt-1.5 text-[0.8125rem] text-error';
 const chip = 'press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-forest-900/20 bg-paper px-4 text-[0.9375rem] font-medium text-forest-900 transition-colors duration-[var(--duration-base)] has-[:checked]:border-forest-900 has-[:checked]:bg-forest-900 has-[:checked]:text-ivory-50 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ochre-500';
 
 type Opt = { value: string; label: string };
-export function PlanForm({ markets, interests, initialMarket, initialPlace, initialMarkets = [], initialInterests = [], initialMessage }: { markets: Opt[]; interests: Opt[]; initialMarket?: string; initialPlace?: string; initialMarkets?: string[]; initialInterests?: string[]; initialMessage?: string }) {
+export function PlanForm({ markets, interests, initialMarket, initialPlace, initialMarkets = [], initialInterests = [], initialMessage, partner }: { partner?: { slug: string; name: string }; markets: Opt[]; interests: Opt[]; initialMarket?: string; initialPlace?: string; initialMarkets?: string[]; initialInterests?: string[]; initialMessage?: string }) {
   const [state, action, pending] = useActionState<PlanState, FormData>(submitPlan, { status: 'idle' });
   const id = useId();
   const ok = useRef<HTMLDivElement>(null);
@@ -60,6 +60,7 @@ export function PlanForm({ markets, interests, initialMarket, initialPlace, init
 
   return (
     <form action={action} noValidate className="grid gap-10">
+      {partner && <input type="hidden" name="partner" value={partner.slug} />}
       <div aria-hidden className="absolute left-[-9999px]"><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
       {initialPlace && <input type="hidden" name="place" value={initialPlace} />}
 

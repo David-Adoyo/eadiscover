@@ -20,10 +20,18 @@ async function liveTrips() {
   return data ?? [];
 }
 
+/** Verified partners with a public profile. */
+async function experts() {
+  const db = supabasePublic();
+  if (!db) return [];
+  const { data } = await db.from('partners').select('slug, updated_at').eq('status', 'verified').eq('is_demo', false).is('deleted_at', null).not('slug', 'is', null).limit(5000);
+  return data ?? [];
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const u = (p: string) => `${site.url}${p}`;
   const pic = (id: keyof typeof img) => [u(img[id].src)];
-  const trips = await liveTrips();
+  const [trips, pros] = await Promise.all([liveTrips(), experts()]);
   return [
     { url: site.url, changeFrequency: 'daily', priority: 1 },
     { url: u('/destinations'), changeFrequency: 'monthly', priority: 0.9 },
@@ -36,6 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: u('/experiences'), changeFrequency: 'daily', priority: 0.8 },
     ...categories.filter((c) => experienceGuides.some((g) => g.slug === c.slug)).map((c) => ({ url: u(`/experiences/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7, images: pic(c.image) })),
     ...trips.map((t) => ({ url: u(`/listings/${t.slug}`), lastModified: t.updated_at ? new Date(t.updated_at) : undefined, changeFrequency: 'weekly' as const, priority: 0.7 })),
+    { url: u('/stays'), changeFrequency: 'daily', priority: 0.7 },
+    ...pros.map((p) => ({ url: u(`/experts/${p.slug}`), lastModified: p.updated_at ? new Date(p.updated_at) : undefined, changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: u('/journeys'), changeFrequency: 'monthly', priority: 0.8, images: pic('tanzania') },
     ...journeys.map((j) => ({ url: u(`/journeys/${j.slug}`), changeFrequency: 'monthly' as const, priority: 0.7, images: pic(j.image) })),
     { url: u('/celebrations'), changeFrequency: 'monthly', priority: 0.7, images: pic('celebrations') },

@@ -28,7 +28,7 @@ const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`)
 
 async function load(slug: string) {
   const sb = await supabaseServer();
-  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, product_type, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, is_demo, partners!inner(name, kind, base_place, bio, verified_at, status)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
+  const { data } = await sb.from('listings').select('id, slug, title, summary, body, market, product_type, category_slug, destination_slug, duration_label, booking_mode, from_price_minor, pass_through_minor, pass_through_note, currency, price_includes, price_excludes, departure_point, duration_days, itinerary, price_tiers, places, photos, cancellation_policy, capacity, is_demo, partners!inner(name, kind, base_place, bio, verified_at, status, slug)').eq('slug', slug).eq('status', 'published').is('deleted_at', null).maybeSingle();
   if (!data) return data;
   // details arrives with migration 20261229000200; until then this read fails quietly and nothing is shown.
   const { data: extra } = await sb.from('listings').select('details').eq('id', data.id).maybeSingle();
@@ -60,7 +60,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const l = await load(slug);
   if (!l) notFound();
-  const p = l.partners as unknown as { name: string; kind: string; base_place: string | null; bio: string | null; verified_at: string | null };
+  const p = l.partners as unknown as { name: string; slug: string | null; kind: string; base_place: string | null; bio: string | null; verified_at: string | null };
   const v = await getViewer();
   const sb = await supabaseServer();
   // Published reviews only; each comes from a completed booking (checked in the database).
@@ -233,7 +233,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               <p className="flex items-center gap-3 text-[0.8125rem] font-semibold text-stone-600">Your host <Pill s="verified" /></p>
               <h2 className="mt-2 text-[1.375rem] font-semibold text-forest-900">{p.name}</h2>
               <p className="text-[0.875rem] text-stone-600">{p.base_place ?? market} · verified {fmtDate(p.verified_at)}</p>
-              {p.bio && <p className="mt-3 whitespace-pre-line text-charcoal-900">{p.bio}</p>}
+              {p.bio && <p className="mt-3 whitespace-pre-line text-charcoal-900">{redactContacts(p.bio)}</p>}
+              {p.slug && <Link href={`/experts/${p.slug}`} className="link-underline mt-4 inline-block font-medium text-forest-900">See {p.name}’s profile, checks and other trips</Link>}
             </section>
           </article>
           <aside id="book" className="scroll-mt-[calc(var(--header-h)+1rem)] lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:self-start">

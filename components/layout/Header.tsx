@@ -7,7 +7,7 @@ import { Logo } from '@/components/brand/Logo';
 import { Thumb, type ThumbData } from '@/components/ui/Thumb';
 import { categories, markets, primaryNav } from '@/lib/data';
 
-const BOOK_KINDS = [['/experiences?type=safari', 'Safaris and tours'], ['/experiences?type=stay', 'Stays: lodges, camps, villas'], ['/experiences?type=day', 'Day experiences'], ['/experiences?type=transport', 'Transfers and drivers'], ['/experiences?type=guide', 'Local guides and hosts']] as const;
+const BOOK_KINDS = [['/experiences?type=safari', 'Safaris and tours'], ['/stays', 'Stays: lodges, camps, villas'], ['/experiences?type=day', 'Day experiences'], ['/experiences?type=transport', 'Transfers and drivers'], ['/experiences?type=guide', 'Local guides and hosts']] as const;
 import { useSaved } from '@/lib/saved';
 import { TalkButton } from './TalkButton';
 import { openTalk } from '@/lib/talk';

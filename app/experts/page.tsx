@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 };
 export const revalidate = 300;
 
-type Expert = { name: string; kind: string; market: string; base_place: string | null; bio: string | null; verified_at: string | null };
+type Expert = { name: string; slug: string | null; kind: string; market: string; base_place: string | null; bio: string | null; verified_at: string | null };
 
 async function experts(): Promise<Expert[]> {
   const db = supabasePublic();
   if (!db) return [];
-  const { data } = await db.from('partners').select('name, kind, market, base_place, bio, verified_at')
+  const { data } = await db.from('partners').select('name, slug, kind, market, base_place, bio, verified_at')
     .eq('status', 'verified').eq('is_demo', false).is('deleted_at', null).order('verified_at', { ascending: true }).limit(200);
   return (data ?? []) as Expert[];
 }
@@ -47,9 +47,9 @@ export default async function Experts() {
           {list.length > 0 ? (
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {list.map((e) => (
-                <li key={e.name} className="flex flex-col rounded-[var(--radius-card)] bg-sand-100 p-6">
+                <li key={e.name} className="relative flex flex-col rounded-[var(--radius-card)] bg-sand-100 p-6">
                   <p className="caps text-[0.625rem] tracking-[0.16em] text-ochre-700">{label(KINDS, e.kind)}</p>
-                  <h3 className="mt-2 text-[1.25rem] font-semibold text-forest-900">{e.name}</h3>
+                  <h3 className="mt-2 text-[1.25rem] font-semibold text-forest-900">{e.slug ? <Link href={`/experts/${e.slug}`} className="link-underline after:absolute after:inset-0">{e.name}</Link> : e.name}</h3>
                   <p className="mt-1 text-[0.9375rem] text-stone-600">{[e.base_place, label(MARKETS, e.market)].filter(Boolean).join(', ')}</p>
                   {e.bio && <p className="mt-4 line-clamp-4 text-charcoal-900">{redactContacts(e.bio)}</p>}
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 text-[0.875rem]">

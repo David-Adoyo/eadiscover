@@ -11,14 +11,14 @@ export type Trip = {
   fromMinor: number | null; currency: string; route: string[]; partner: string; image: ImageId; imagePlace: string | null; photo: ListingPhoto | null;
 };
 
-export type TripFilter = { market?: string; place?: string; type?: string; category?: string; length?: 'short' | 'week' | 'long'; group?: 'private' | 'group'; limit?: number };
+export type TripFilter = { market?: string; place?: string; type?: string; category?: string; length?: 'short' | 'week' | 'long'; group?: 'private' | 'group'; partnerId?: string; limit?: number };
 
 /** Published trips from verified partners. Sample/demo rows are never included. */
 export async function findTrips(f: TripFilter = {}): Promise<Trip[]> {
   const db = supabasePublic();
   if (!db) return [];
   let q = db.from('listings')
-    .select('slug, title, summary, market, product_type, category_slug, duration_days, duration_label, from_price_minor, currency, itinerary, destination_slug, places, photos, published_at, partners!inner(name, status)')
+    .select('slug, title, summary, market, product_type, category_slug, duration_days, duration_label, from_price_minor, currency, itinerary, destination_slug, places, photos, published_at, partners!inner(name, status, slug)')
     .eq('status', 'published').eq('is_demo', false).is('deleted_at', null).eq('partners.status', 'verified')
     .order('published_at', { ascending: false }).limit(f.limit ?? 60);
   if (f.market) q = q.eq('market', f.market);
@@ -29,6 +29,7 @@ export async function findTrips(f: TripFilter = {}): Promise<Trip[]> {
   if (f.length === 'week') q = q.gte('duration_days', 4).lte('duration_days', 7);
   if (f.length === 'long') q = q.gte('duration_days', 8);
   if (f.group) q = q.in('details->>group_style', [f.group, 'both']);
+  if (f.partnerId) q = q.eq('partner_id', f.partnerId);
   const { data, error } = await q;
   if (error || !data) return [];
   return data.map((l) => {

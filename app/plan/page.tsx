@@ -4,6 +4,7 @@ import { PlanForm } from '@/components/forms/PlanForm';
 import { WordReveal } from '@/components/ui/WordReveal';
 import { Photo } from '@/components/ui/Photo';
 import { categories, markets } from '@/lib/data';
+import { supabasePublic } from '@/lib/supabase/public';
 
 export const metadata: Metadata = {
   title: 'Plan your journey',
@@ -17,12 +18,15 @@ const steps = [
   { t: 'You decide', b: 'Nothing is booked until you are happy with the plan.' },
 ];
 
-export default async function PlanPage({ searchParams }: { searchParams: Promise<{ market?: string; place?: string; journey?: string }> }) {
+export default async function PlanPage({ searchParams }: { searchParams: Promise<{ market?: string; place?: string; journey?: string; partner?: string }> }) {
   const sp = await searchParams;
   const m = markets.find((x) => x.slug === sp.market);
   const place = m?.topDestinations.find((d) => d.slug === sp.place);
   const j = journeyBySlug(sp.journey);
+  const db = sp.partner && /^[a-z0-9-]{2,80}$/.test(sp.partner) ? supabasePublic() : null;
+  const partner = db ? (await db.from('partners').select('name, slug').eq('slug', sp.partner!).eq('status', 'verified').eq('is_demo', false).maybeSingle()).data as { name: string; slug: string } | null : null;
   const preset = j ? { markets: j.markets, interests: j.interests, message: `I’m interested in the “${j.title.replace(/\*/g, '')}” journey.`, label: j.title.replace(/\*/g, '') }
+    : partner ? { markets: [], interests: [], message: `I’d like to plan a trip with ${partner.name}.`, label: `a trip with ${partner.name}` }
     : sp.journey === 'gorillas' ? { markets: ['uganda', 'rwanda'], interests: ['Wildlife'], message: 'I’d like to plan a gorilla trek.', label: 'a gorilla trek' }
     : sp.journey === 'coast' ? { markets: ['zanzibar'], interests: ['Beaches & water'], message: 'I’d like time on the coast.', label: 'time on the coast' }
     : sp.journey === 'celebration' ? { markets: [], interests: ['Celebrations'], message: 'We’re celebrating: ', label: 'a celebration' }
@@ -55,6 +59,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
             initialMarkets={preset?.markets}
             initialInterests={preset?.interests}
             initialMessage={preset?.message}
+            partner={partner ?? undefined}
           />
         </div>
       </div>

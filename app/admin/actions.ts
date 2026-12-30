@@ -28,6 +28,17 @@ export async function decideCheck(fd: FormData) {
   revalidatePath(`/admin/partners/${partner}`);
 }
 
+/** A public profile address for a verified partner, e.g. /experts/savanna-trails-ltd. */
+async function uniquePartnerSlug(name: string) {
+  const base = name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'partner';
+  for (let i = 0; i < 50; i++) {
+    const slug = i ? `${base}-${i + 1}` : base;
+    const { count } = await db().from('partners').select('id', { count: 'exact', head: true }).eq('slug', slug);
+    if (!count) return slug;
+  }
+  return `${base}-${Date.now().toString(36)}`;
+}
+
 export async function setPartnerStatus(_p: FormResult, fd: FormData): Promise<FormResult> {
   const v = await requireStaff('partners');
   const id = str(fd, 'id', 40), status = str(fd, 'status', 20), note = str(fd, 'note', 2000) || null;
@@ -45,6 +56,10 @@ export async function setPartnerStatus(_p: FormResult, fd: FormData): Promise<Fo
     if (s?.founding_partner_cap != null && (count ?? 0) >= s.founding_partner_cap) return bad(`The founding-partner programme is full (${s.founding_partner_cap}).`);
     const until = new Date(); until.setUTCMonth(until.getUTCMonth() + (s?.founding_months ?? 12));
     patch.founding_partner_until = until.toISOString().slice(0, 10);
+  }
+  if (status === 'verified') {
+    const { data: cur } = await db().from('partners').select('slug').eq('id', id).single();
+    if (!cur?.slug) patch.slug = await uniquePartnerSlug(p.name);
   }
   const { error } = await db().from('partners').update(patch).eq('id', id);
   if (error) return bad('Could not update the partner.');
