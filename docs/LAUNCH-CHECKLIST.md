@@ -1,5 +1,8 @@
 # Launch checklist
 
+- [ ] **Company details** in `config/site.ts` (legal name, company number, registered office, country, governing law). Online payment cannot open until these five are set; they then appear on Contact, About, the footer, Terms, Privacy and Partner terms automatically.
+- [x] Foreign-key indexes applied (`20261230000100_fk_indexes.sql`, 30 Dec 2026).
+
 - [x] **Database changes applied (29 Dec 2026)**: contact guard, enquiry workflow, marketplace phase 2, reviews, security fixes and the guard regression fix (`supabase/migrations/20261228000100` to `20261229000500`). Backups of the affected tables were taken first.
 - [ ] **Supabase Pro** turns on leaked-password protection (the only remaining Supabase security warning), daily backups and no auto-pause.
 - [ ] **Vercel custom events** (search, filters, trip requests, partner applications, reviews, sign-in) need Vercel Pro to appear in Analytics. Page views work on the free plan.

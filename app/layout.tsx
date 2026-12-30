@@ -21,7 +21,7 @@ const thumbs = Object.fromEntries([
 const serif = localFont({
   variable: '--font-instrument',
   display: 'swap',
-  preload: false,
+  preload: true, // used in every hero title; a late swap re-wraps the title (layout shift)
   src: [
     { path: './fonts/instrument-serif-latin-400-normal.woff2', weight: '400', style: 'normal' },
     { path: './fonts/instrument-serif-latin-400-italic.woff2', weight: '400', style: 'italic' },

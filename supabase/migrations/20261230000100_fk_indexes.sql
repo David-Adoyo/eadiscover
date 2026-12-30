@@ -1,0 +1,22 @@
+-- Index foreign keys flagged by the Supabase performance advisor. Generated from pg_constraint; safe to run twice.
+create index if not exists booking_items_booking_items_booking_id_fkey_idx on public.booking_items (booking_id);
+create index if not exists bookings_bookings_listing_id_fkey_idx on public.bookings (listing_id);
+create index if not exists bookings_bookings_commission_rule_id_fkey_idx on public.bookings (commission_rule_id);
+create index if not exists bookings_bookings_availability_id_fkey_idx on public.bookings (availability_id);
+create index if not exists commission_entries_commission_entries_booking_id_fkey_idx on public.commission_entries (booking_id);
+create index if not exists commission_entries_commission_entries_created_by_fkey_idx on public.commission_entries (created_by);
+create index if not exists commission_rules_commission_rules_partner_id_fkey_idx on public.commission_rules (partner_id);
+create index if not exists commission_rules_commission_rules_created_by_fkey_idx on public.commission_rules (created_by);
+create index if not exists commission_rules_commission_rules_listing_id_fkey_idx on public.commission_rules (listing_id);
+create index if not exists messages_messages_sender_id_fkey_idx on public.messages (sender_id);
+create index if not exists offplatform_reports_offplatform_reports_created_by_fkey_idx on public.offplatform_reports (created_by);
+create index if not exists offplatform_reports_offplatform_reports_partner_id_fkey_idx on public.offplatform_reports (partner_id);
+create index if not exists payments_payments_booking_id_fkey_idx on public.payments (booking_id);
+create index if not exists payouts_payouts_partner_id_fkey_idx on public.payouts (partner_id);
+create index if not exists platform_settings_platform_settings_updated_by_fkey_idx on public.platform_settings (updated_by);
+create index if not exists refunds_refunds_payment_id_fkey_idx on public.refunds (payment_id);
+create index if not exists refunds_refunds_booking_id_fkey_idx on public.refunds (booking_id);
+create index if not exists refunds_refunds_created_by_fkey_idx on public.refunds (created_by);
+create index if not exists reviews_reviews_traveller_id_fkey_idx on public.reviews (traveller_id);
+create index if not exists submission_notes_submission_notes_author_id_fkey_idx on public.submission_notes (author_id);
+create index if not exists submissions_submissions_assigned_to_fkey_idx on public.submissions (assigned_to);

@@ -1,4 +1,7 @@
 # Changelog
+## v0.17.0 — 30 Dec 2026: post-audit directive (stages 1–4)
+See `docs/COMPLETION-REPORT-2026-12-30.md`. Highlights: one feature-status source; company details from config with payments blocked until published; Terms/Privacy/Cookies reconciled with the code; complete, versioned partner terms; file signature checks; verified operator profiles; Stays page; plan-with-partner; booking confirmation email; partner settlements and payouts; cancellation requests; CLS fix; foreign-key indexes.
+
 ## v0.16.0 — 29 Dec 2026: masterplan v2 phases 2 and 3
 
 **Security fix.** Two database guards (staff roles and reviews) decided "privileged caller" with `current_user`, which is always the owner inside `security definer` functions, so any signed-in user could have made themselves admin through the API. Fixed in `20261229000500_fix_guard_regression.sql` and proven with a rolled-back test as a throwaway user (self-promotion, self-assigned staff role, fake review and self-publishing all blocked; own profile edits still work).
