@@ -22,6 +22,9 @@ import Image from 'next/image';
 import { asPhotos, photoUrl } from '@/lib/listingPhotos';
 import { getRates } from '@/lib/fx';
 import { JsonLd, abs, breadcrumbLd } from '@/lib/seo';
+import { SaveButton } from '@/components/ui/SaveButton';
+import { TripCard } from '@/components/listing/TripCard';
+import { findTrips } from '@/lib/trips';
 import { Converted, CurrencyPicker, FxNote, FxRates } from '@/components/fx/Fx';
 
 const days = (s: RouteStop) => (s.d2 ? `Days ${s.d1}–${s.d2}` : `Day ${s.d1}`);
@@ -69,6 +72,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const avg = rv.length >= 3 ? rv.reduce((a, r) => a + r.rating, 0) / rv.length : null;
   const { data: dates } = await sb.from('availability').select('id, start_date, seats, price_minor').eq('listing_id', l.id).gte('start_date', new Date().toISOString().slice(0, 10)).gt('seats', 0).order('start_date').limit(30);
   const cat = categories.find((c) => c.slug === l.category_slug) ?? categories[0]!;
+  // Real inventory only: same country and type, other trips, newest verified first.
+  const similar = l.is_demo ? [] : (await findTrips({ market: l.market, type: l.product_type, limit: 7 })).filter((t) => t.slug !== l.slug).slice(0, 3);
   const market = MARKETS.find(([k]) => k === l.market)?.[1];
   const rates = await getRates();
   const route = (l.itinerary ?? []) as RouteStop[];
@@ -153,7 +158,10 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_26rem]">
           <article className="min-w-0">
             <p className="text-[0.9375rem] font-medium text-ochre-700">{cat.name} · {market}{l.duration_label ? ` · ${l.duration_label}` : ''}</p>
-            <h1 className="display mt-2 text-display-md text-forest-900">{l.title}</h1>
+            <div className="mt-2 flex items-start justify-between gap-4">
+              <h1 className="display text-display-md text-forest-900">{l.title}</h1>
+              <SaveButton id={`trip:${l.slug}::${l.title}`} label={l.title} tone="dark" className="mt-1 shrink-0" />
+            </div>
             {route.length > 0 && (
               <ol aria-label="Route" className="mt-5 flex flex-wrap items-center gap-x-1 gap-y-2 text-[0.875rem]">
                 {route.map((r, i) => { const pl = placeByKey(r.place); return (
@@ -211,6 +219,11 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Good to know</h2>
               <dl className="mt-4 grid max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-2">{rows.map((r) => <div key={r.label}><dt className="text-[0.8125rem] font-medium text-stone-600">{r.label}</dt><dd className="mt-1 whitespace-pre-line text-[0.9375rem] text-charcoal-900">{r.value}</dd></div>)}</dl>
               <p className="mt-3 text-[0.8125rem] text-stone-600">Provided by the partner. Ask them through the enquiry form if anything matters for your trip.</p></>
+            ) : null; })()}
+            {(() => { const rows = describeDetails(l.details, l.product_type ?? '', 'responsible'); return rows.length ? (
+              <section aria-labelledby="rt"><h2 id="rt" className="mt-10 text-[1.375rem] font-semibold text-forest-900">Responsible travel</h2>
+              <dl className="mt-4 grid max-w-2xl gap-x-8 gap-y-4 sm:grid-cols-2">{rows.map((r) => <div key={r.label}><dt className="text-[0.8125rem] font-medium text-stone-600">{r.label}</dt><dd className="mt-1 whitespace-pre-line text-[0.9375rem] text-charcoal-900">{r.value}</dd></div>)}</dl>
+              <p className="mt-3 text-[0.8125rem] text-stone-600">In {p.name}’s own words. We haven’t independently certified these practices. <Link href="/responsible-travel" className="link-underline text-forest-900">Our responsible-travel standard</Link></p></section>
             ) : null; })()}
             {l.price_includes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">What’s included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_includes}</p></>}
             {l.price_excludes && <><h2 className="mt-10 text-[1.375rem] font-semibold text-forest-900">Not included</h2><p className="mt-3 max-w-2xl whitespace-pre-line text-charcoal-900">{l.price_excludes}</p></>}
@@ -283,8 +296,17 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               {paymentsLive() ? <div className="mt-4"><TestBadge /></div> : <p className="mt-4 text-[0.8125rem] text-stone-600">Online payment isn’t open yet. Enquire and the partner confirms dates, price and how to pay. Nothing is booked until you both agree.</p>}
             </div>
             <p className="mt-3 text-[0.8125rem] text-stone-600">Questions first? <Link href="/contact" className="link-underline text-forest-900">Talk to us</Link></p>
+            <p className="mt-2 text-[0.8125rem] text-stone-600">Want it changed?{' '}
+              <Link href={`/plan?${new URLSearchParams({ ...(p.slug ? { partner: p.slug } : {}), market: l.market })}`} className="link-underline text-forest-900">Request a personalised itinerary</Link></p>
           </aside>
         </div>
+        {similar.length > 0 && (
+          <section aria-labelledby="similar" className="mt-16 border-t border-forest-900/10 pt-10">
+            <h2 id="similar" className="text-[1.375rem] font-semibold text-forest-900">Compare similar trips</h2>
+            <p className="mt-2 text-[0.9375rem] text-stone-600">Other verified partners running {cat.name.toLowerCase()} trips in {market}.</p>
+            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{similar.map((t) => <li key={t.slug}><TripCard t={t} /></li>)}</ul>
+          </section>
+        )}
       </div>
       {/* Phones: the booking panel sits below the trip, so keep the price and a shortcut in reach. */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-forest-900/10 bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">

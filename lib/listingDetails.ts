@@ -12,6 +12,22 @@ export const COMMON_FIELDS: DetailField[] = [
   { key: 'meeting_point', label: 'Meeting point and logistics', kind: 'long', hint: 'Where travellers meet you, pick-up areas, what to bring', max: 600 },
   { key: 'accessibility', label: 'Accessibility', kind: 'long', hint: 'Step-free access, vehicle access, walking distances, help available', max: 600 },
   { key: 'safety', label: 'Safety and certifications', kind: 'long', hint: 'Fitness needed, safety equipment, first-aid training, licences held', max: 600 },
+  { key: 'difficulty', label: 'Physical difficulty', kind: 'choice', options: [['easy', 'Easy: little walking'], ['moderate', 'Moderate: some walking or long drives'], ['challenging', 'Challenging: good fitness needed'], ['strenuous', 'Strenuous: high altitude or long treks']] },
+  { key: 'accommodation', label: 'Accommodation', kind: 'long', hint: 'Where travellers sleep each night, and the room type', max: 600 },
+  { key: 'transport', label: 'Transport', kind: 'long', hint: 'Vehicles, transfers and flights included', max: 400 },
+  { key: 'meals', label: 'Meals', kind: 'text', hint: 'e.g. Full board on safari; breakfast in Zanzibar', max: 200 },
+];
+
+/**
+ * Responsible-travel standard (2027 master plan, section 10). Partners describe what they actually do,
+ * in their own words; the site shows it as their statement, never as a certification.
+ */
+export const RESPONSIBLE_FIELDS: DetailField[] = [
+  { key: 'rt_wildlife', label: 'Wildlife welfare', kind: 'long', hint: 'e.g. Distances kept from animals, no feeding, no captive-animal shows or riding', max: 500 },
+  { key: 'rt_people', label: 'Local employment and community', kind: 'long', hint: 'e.g. Guides and staff from the area, community fees paid, local suppliers', max: 500 },
+  { key: 'rt_environment', label: 'Environment and waste', kind: 'long', hint: 'e.g. Refillable water, waste taken out of parks, solar power', max: 500 },
+  { key: 'rt_culture', label: 'Cultural respect', kind: 'long', hint: 'e.g. Visits arranged with the community, photography asked first', max: 500 },
+  { key: 'rt_certifications', label: 'Certifications held', kind: 'text', hint: 'Name and number only if you hold a current certificate, e.g. Ecotourism Kenya Gold. We may ask to see it.', max: 200 },
 ];
 
 export const TYPE_FIELDS: Record<string, DetailField[]> = {
@@ -33,7 +49,7 @@ export const TYPE_FIELDS: Record<string, DetailField[]> = {
   day: [{ key: 'activity_level', label: 'Activity level', kind: 'choice', options: [['easy', 'Easy'], ['moderate', 'Moderate'], ['challenging', 'Challenging']] }],
 };
 
-export const fieldsFor = (type: string) => [...(TYPE_FIELDS[type] ?? []), ...COMMON_FIELDS];
+export const fieldsFor = (type: string) => [...(TYPE_FIELDS[type] ?? []), ...COMMON_FIELDS, ...RESPONSIBLE_FIELDS];
 export type Details = Record<string, string | number | string[]>;
 
 /** Read the details for a product type from a form, keeping only known fields and valid values. */
@@ -51,9 +67,10 @@ export function parseDetails(get: (k: string) => string, type: string): Details 
 }
 
 /** Label and readable value for each filled field, in form order, for trip pages. */
-export function describeDetails(d: Details | null | undefined, type: string): { label: string; value: string }[] {
+export function describeDetails(d: Details | null | undefined, type: string, set: 'facts' | 'responsible' = 'facts'): { label: string; value: string }[] {
   if (!d) return [];
-  return fieldsFor(type).flatMap((f) => {
+  const rt = new Set(RESPONSIBLE_FIELDS.map((f) => f.key));
+  return fieldsFor(type).filter((f) => (set === 'responsible') === rt.has(f.key)).flatMap((f) => {
     const v = d[f.key];
     if (v == null || v === '') return [];
     const value = Array.isArray(v) ? v.join(', ') : f.kind === 'choice' ? (f.options!.find(([k]) => k === v)?.[1] ?? String(v)) : f.key === 'min_age' ? `${v}+` : String(v);

@@ -89,9 +89,9 @@ export async function uploadEvidence(_p: FormResult, fd: FormData): Promise<Form
 
 export async function submitForReview(): Promise<void> {
   const { viewer, partner } = await requirePartner();
-  if (!['applied', 'changes_requested'].includes(partner.status)) redirect('/partner/verification');
+  if (!['applied', 'changes_requested', 'expired'].includes(partner.status)) redirect('/partner/verification');
   const admin = supabaseAdmin();
-  await admin.from('partners').update({ status: 'in_review' }).eq('id', partner.id).in('status', ['applied', 'changes_requested']);
+  await admin.from('partners').update({ status: 'in_review' }).eq('id', partner.id).in('status', ['applied', 'changes_requested', 'expired']);
   await audit(viewer.id, 'submit_for_review', 'partners', partner.id);
   alertTeam(`Ready for verification: ${partner.name}`, `${partner.name} has sent their documents for review.\n\nReview: ${link('/admin/partners')}`);
   revalidatePath('/partner', 'layout');
@@ -114,6 +114,8 @@ export async function saveListing(_p: FormResult, fd: FormData): Promise<FormRes
     const c = checkFields({
       title, summary, body, itinerary: JSON.stringify(json(fd, 'itinerary') ?? ''),
       ...Object.fromEntries(['pass_through_note', 'price_excludes', 'price_includes', 'departure_point', 'cancellation_policy', 'duration_label'].map((k) => [k, str(fd, k, 2000)])),
+      // "Good to know" and responsible-travel answers are public too, so they get the same contact filter.
+      ...Object.fromEntries([...fd.keys()].filter((k) => k.startsWith('d_')).map((k) => [k, fd.getAll(k).map(String).join(' ').slice(0, 2000)])),
     }, 'Listings');
     if (c) return err(c);
   }

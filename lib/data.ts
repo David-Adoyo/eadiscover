@@ -83,6 +83,12 @@ export const categories: Category[] = [
   { slug: 'culture', name: 'Culture', line: 'Swahili towns, music, makers', image: 'xpCulture' },
   { slug: 'food', name: 'Food', line: 'Markets, spice farms, coastal kitchens', image: 'food' },
   { slug: 'wellness', name: 'Wellness', line: 'Slow mornings by the Indian Ocean', image: 'wellness' },
+  { slug: 'gorillas', name: 'Gorillas & primates', line: 'Forest treks in Uganda and Rwanda', image: 'xpGorilla' },
+  { slug: 'birding', name: 'Birdwatching', line: 'Lakes, swamps and montane forest', image: 'keNaivasha' },
+  { slug: 'photography', name: 'Photography', line: 'Time, light and a vehicle of your own', image: 'keTsavo' },
+  { slug: 'family', name: 'Family', line: 'Safaris and beaches planned for children', image: 'zebras' },
+  { slug: 'multi-country', name: 'Two countries', line: 'Plains, forest and coast in one journey', image: 'mistyHills' },
+  { slug: 'luxury', name: 'Luxury', line: 'Private conservancies and small camps', image: 'keLewa' },
   { slug: 'celebrations', name: 'Celebrations', line: 'Honeymoons, milestones, gatherings', image: 'celebrations' },
 ];
 export const categoryBySlug = (s: string) => categories.find((c) => c.slug === s);

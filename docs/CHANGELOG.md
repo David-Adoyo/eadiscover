@@ -1,4 +1,7 @@
 # Changelog
+## v0.18.0 — 31 Dec 2026: 2027 master plan gaps
+See `docs/IMPLEMENTATION-REPORT-2027.md`. Real-inventory search filters and sorts; 6 new categories; save, personalised itinerary and similar trips on trip pages; difficulty, accommodation, transport and meals; partner statuses Verifying and Expired with document-expiry reminders; responsible-travel standard; admin analytics; race-safe seat release; contact filter now covers listing detail fields.
+
 ## v0.17.0 — 30 Dec 2026: post-audit directive (stages 1–4)
 See `docs/COMPLETION-REPORT-2026-12-30.md`. Highlights: one feature-status source; company details from config with payments blocked until published; Terms/Privacy/Cookies reconciled with the code; complete, versioned partner terms; file signature checks; verified operator profiles; Stays page; plan-with-partner; booking confirmation email; partner settlements and payouts; cancellation requests; CLS fix; foreign-key indexes.
 

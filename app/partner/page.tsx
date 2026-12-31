@@ -1,3 +1,4 @@
+import { sweepExpiries } from '@/lib/partnerExpiry';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ActionForm } from '@/components/account/ActionForm';
@@ -15,6 +16,8 @@ const NEXT: Record<string, string> = {
   applied: 'Upload your documents, then send your profile for review.',
   in_review: 'Our team is reviewing your documents. We’ll be in touch, usually within five working days.',
   changes_requested: 'We need a little more from you. See the notes under Verification.',
+  verifying: 'Your documents look complete. We’re finishing the checks, such as references and a call.',
+  expired: 'A licence, insurance or certificate has expired, so your trips are hidden. Upload the renewal under Verification.',
   verified: 'You’re verified. Published listings can be booked by travellers.',
   rejected: 'We weren’t able to verify your business. Contact us if you think this is a mistake.',
   suspended: 'Your account is paused. Your listings are hidden until we resolve this with you.',
@@ -22,6 +25,7 @@ const NEXT: Record<string, string> = {
 
 export default async function PartnerHome({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
   const { partner } = await requirePartner();
+  await sweepExpiries();
   const sp = await searchParams;
   const sb = await supabaseServer();
   const [{ count: listings }, { count: live }, { count: requests }] = await Promise.all([

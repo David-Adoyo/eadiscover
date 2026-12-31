@@ -43,7 +43,7 @@ async function uniquePartnerSlug(name: string) {
 export async function setPartnerStatus(_p: FormResult, fd: FormData): Promise<FormResult> {
   const v = await requireStaff('partners');
   const id = str(fd, 'id', 40), status = str(fd, 'status', 20), note = str(fd, 'note', 2000) || null;
-  if (!['in_review', 'changes_requested', 'verified', 'rejected', 'suspended'].includes(status)) return bad('Choose a status.');
+  if (!['in_review', 'changes_requested', 'verifying', 'verified', 'rejected', 'suspended', 'expired'].includes(status)) return bad('Choose a status.');
   const { data: p } = await db().from('partners').select('id, owner_id, name, founding_partner_until').eq('id', id).maybeSingle();
   if (!p) return bad('Partner not found.');
   if (status === 'verified') {

@@ -1,6 +1,7 @@
 # Launch checklist
 
 - [ ] **Company details** in `config/site.ts` (legal name, company number, registered office, country, governing law). Online payment cannot open until these five are set; they then appear on Contact, About, the footer, Terms, Privacy and Partner terms automatically.
+- [ ] Run `supabase/migrations/20261231000100_partner_lifecycle.sql` on its own in the SQL editor (partner statuses Verifying/Expired and expiry reminders).
 - [x] Foreign-key indexes applied (`20261230000100_fk_indexes.sql`, 30 Dec 2026).
 
 - [x] **Database changes applied (29 Dec 2026)**: contact guard, enquiry workflow, marketplace phase 2, reviews, security fixes and the guard regression fix (`supabase/migrations/20261228000100` to `20261229000500`). Backups of the affected tables were taken first.

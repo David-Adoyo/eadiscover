@@ -1,3 +1,4 @@
+import { expiringChecks } from '@/lib/partnerExpiry';
 import type { Metadata } from 'next';
 import { ActionForm } from '@/components/account/ActionForm';
 import { fieldCls, labelCls } from '@/components/account/fields';
@@ -17,12 +18,18 @@ export default async function Verification({ searchParams }: { searchParams: Pro
   const { data: checks } = await sb.from('partner_checks').select('id, check_type, status, evidence_path, note, decided_at').eq('partner_id', partner.id).order('created_at');
   const list = (checks ?? []).sort(byCheck);
   const missing = list.filter((c) => !c.evidence_path && !['passed', 'waived'].includes(c.status) && !['references', 'site_visit'].includes(c.check_type));
-  const canSubmit = ['applied', 'changes_requested'].includes(partner.status);
+  const canSubmit = ['applied', 'changes_requested', 'expired'].includes(partner.status);
+  const soon = await expiringChecks(partner.id).catch(() => []);
   return (
     <PortalShell eyebrow="Partner portal" title="Verification" nav={partnerNav} active="/partner/verification"
       intro="Documents are stored privately and only our verification team can open them. We never show them to travellers.">
       {sp.sent && <p role="status" className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900">Sent for review. We’ll email you when there’s news.</p>}
       {partner.review_note && <p className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900"><strong>Note from our team:</strong> {partner.review_note}</p>}
+      {soon.length > 0 && (
+        <div role="status" className="rounded-[var(--radius-card)] bg-ochre-100 p-4 text-forest-900">
+          <strong>Renewal needed:</strong>{' '}{soon.map((c) => `${c.checkType.replace(/_/g, ' ')} ${c.expired ? 'expired' : 'expires'} on ${fmtDate(c.expiresOn)}`).join('; ')}. Upload the renewed document below{partner.status === 'expired' ? ', then send your profile for review' : ''}.
+        </div>
+      )}
       <Panel title="Checks" id="checks" aside={<Pill s={partner.status} />}>
         <ul className="divide-y divide-forest-900/10">
           {list.map((c) => (

@@ -89,8 +89,13 @@ async function releaseSeats(b: { availability_id: string | null; travellers: num
   // Seats were taken at booking for instant, or when the partner accepted a request.
   if (b.mode !== 'instant' && b.status === 'requested') return;
   const db = supabaseAdmin();
-  const { data: a } = await db.from('availability').select('seats').eq('id', b.availability_id).maybeSingle();
-  if (a) await db.from('availability').update({ seats: a.seats + b.travellers }).eq('id', b.availability_id);
+  // Compare-and-swap, retried: never lose or double-count seats when two releases or bookings race.
+  for (let i = 0; i < 6; i++) {
+    const { data: a } = await db.from('availability').select('seats').eq('id', b.availability_id).maybeSingle();
+    if (!a) return;
+    const { data: done } = await db.from('availability').update({ seats: a.seats + b.travellers }).eq('id', b.availability_id).eq('seats', a.seats).select('id');
+    if (done?.length) return;
+  }
 }
 
 /** Partner accepts or declines a request. Accepting holds the seats and asks the traveller to pay within 48 hours. */

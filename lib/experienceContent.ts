@@ -171,6 +171,121 @@ export const experienceGuides: ExperienceGuide[] = [
       ['Check the season', 'The coast can be wet in the long rains. Our seasons page shows the months.'],
     ],
   },
+  {
+    slug: 'gorillas', title: 'Gorillas & *primates*',
+    lede: 'An hour with a mountain gorilla family in the forests of Uganda and Rwanda, and chimpanzees, golden monkeys and colobus in the forests around them.',
+    body: [
+      'Mountain gorillas live only in the volcanic forests where Uganda, Rwanda and the Democratic Republic of the Congo meet. Treks visit habituated families with rangers and trackers, and each group stays with the gorillas for about an hour.',
+      'Uganda’s Bwindi and Rwanda’s Volcanoes National Park are the main bases. Many travellers add chimpanzee tracking or a lake stay so the long drive or flight is worth more than one day.',
+    ],
+    places: [
+      ['uganda/bwindi', 'Dense, steep forest with many habituated families, trekked from four areas of the park.'],
+      ['rwanda/volcanoes', 'Bamboo and volcano slopes about three hours from Kigali, and golden monkeys too.'],
+      ['rwanda/nyungwe', 'Montane rainforest with chimpanzees and large troops of colobus.'],
+      ['uganda/queen-elizabeth', 'Chimpanzees in the Kyambura Gorge, easily combined with Bwindi.'],
+    ],
+    know: [
+      ['Permits are limited', 'Each family can be visited by a small group once a day, so permits sell out. Book them months ahead through your partner.'],
+      ['Minimum age is 15', 'Both countries set it for gorilla treks. Younger children can do other forest walks.'],
+      ['Fitness matters', 'Treks can take from one to several hours on steep, muddy ground. Porters can be hired locally.'],
+      ['Stay home if you are unwell', 'Gorillas can catch human illnesses. Rangers may turn away anyone with a cold.'],
+    ],
+  },
+  {
+    slug: 'birding', title: 'Birdwatching, *by lake and forest*',
+    lede: 'Rift Valley lakes, papyrus swamps and montane forest: East Africa is one of the richest regions for birds in the world, with guides who can name them by call.',
+    body: [
+      'Birding here rewards slow days with a specialist guide. Lakes and wetlands hold waterbirds and raptors; forests hold the shy species that need patience and a good ear.',
+      'Uganda is especially strong for birders, from the swamps where shoebills live to the forests of the Albertine Rift. Kenya and Tanzania add savannah species on almost every game drive.',
+    ],
+    places: [
+      ['uganda/queen-elizabeth', 'The Kazinga Channel boat trip passes huge numbers of waterbirds at close range.'],
+      ['kenya/naivasha', 'A freshwater lake with fish eagles and papyrus edges, an easy drive from Nairobi.'],
+      ['uganda/bwindi', 'Albertine Rift forest species that occur in few other places.'],
+      ['rwanda/nyungwe', 'Canopy walk and forest trails for montane species.'],
+    ],
+    know: [
+      ['Ask for a birding guide', 'A general safari guide may not stop for birds. Say what you want to see before you book.'],
+      ['Wet months can be best', 'Many migrant species arrive in the rains, roughly November to April, when landscapes are green.'],
+      ['Bring your own optics', 'Good binoculars matter most. Ask whether the partner provides a spotting scope.'],
+    ],
+  },
+  {
+    slug: 'photography', title: 'Photography, *in the best light*',
+    lede: 'Safaris built around light rather than timetables: early starts, long sightings, and vehicles set up for cameras.',
+    body: [
+      'Good wildlife photographs come from time and position. A private vehicle lets you wait at a sighting for the light or the moment instead of moving on with a group.',
+      'Open conservancies around the Maasai Mara and in Laikipia allow off-road driving and night drives in some areas, which national reserves do not.',
+    ],
+    places: [
+      ['kenya/amboseli', 'Elephant herds with Kilimanjaro behind them when the clouds clear, usually early morning.'],
+      ['kenya/maasai-mara', 'Big cats, open plains and, in season, river crossings.'],
+      ['kenya/samburu', 'Dry northern light, red earth and northern species.'],
+      ['tanzania/serengeti', 'Vast herds and wide horizons in the migration months.'],
+    ],
+    know: [
+      ['Book a private vehicle', 'It costs more but you decide how long to stay. Ask for bean bags or camera mounts.'],
+      ['Drones need permits', 'Flying drones in parks is restricted and usually needs government permission. Check before you pack one.'],
+      ['Ask before photographing people', 'Always ask first, and respect a no. Your guide can help.'],
+    ],
+  },
+  {
+    slug: 'family', title: 'Family *holidays*',
+    lede: 'Safaris and beach time planned for children: shorter drives, pools, private vehicles and guides who enjoy explaining the bush to young travellers.',
+    body: [
+      'A family safari works best with fewer moves, longer stays and a private vehicle, so you can stop when children need a break. Many lodges and camps have family rooms and activities for children.',
+      'Combining a few days on safari with time on the coast gives a natural rhythm: early game drives, then rest by the sea.',
+    ],
+    places: [
+      ['kenya/laikipia', 'Private conservancies with walks, camel treks and family-friendly lodges.'],
+      ['kenya/naivasha', 'Boat trips and walking among giraffe and zebra near Nairobi.'],
+      ['kenya/diani', 'Long beach, calm lagoon water at low tide and easy flights from the parks.'],
+      ['zanzibar/east-coast', 'Shallow lagoons and a relaxed pace after safari.'],
+    ],
+    know: [
+      ['Check age limits', 'Gorilla treks need travellers aged 15 or over, and some walking safaris and camps set their own minimum age.'],
+      ['Talk to a travel health clinic', 'Ask about vaccinations and malaria advice for each child well before you travel.'],
+      ['Ask for a private vehicle', 'You set the pace and the stops, which matters more with children than with adults.'],
+    ],
+  },
+  {
+    slug: 'multi-country', title: 'Two countries, *one journey*',
+    lede: 'Combine the plains, the forest and the coast: Kenya with Tanzania, Uganda with Rwanda, or a safari with Zanzibar.',
+    body: [
+      'East Africa’s highlights sit close together across borders. A partner who plans the whole route handles transfers, border crossings and the order of places so the season works in your favour.',
+      'Popular pairings are the Maasai Mara with the Serengeti, gorilla trekking in Uganda with Rwanda, and any safari followed by a few days on Zanzibar.',
+    ],
+    places: [
+      ['kenya/maasai-mara', 'Pairs with the Serengeti: one ecosystem, two countries.'],
+      ['tanzania/serengeti', 'Follow the migration across the border, depending on the month.'],
+      ['uganda/bwindi', 'Combine with Rwanda’s volcanoes for two gorilla regions.'],
+      ['zanzibar/stone-town', 'The classic end to a safari, a short flight from the northern parks.'],
+    ],
+    know: [
+      ['Check visas for each country', 'The East Africa Tourist Visa covers Kenya, Rwanda and Uganda together, but not Tanzania. Check current rules on each government’s website.'],
+      ['Allow for border time', 'Land crossings take time. Regional flights save days on longer routes.'],
+      ['One partner, one plan', 'Ask a partner who operates in both countries, so one company is responsible for the whole trip.'],
+    ],
+  },
+  {
+    slug: 'luxury', title: 'Luxury, *quietly done*',
+    lede: 'Private conservancies, small camps, island stays and guides of your own: space and service rather than glitter.',
+    body: [
+      'In East Africa luxury usually means fewer people: low-density conservancies, camps with a handful of tents, a private guide and vehicle, and flights between areas instead of long drives.',
+      'The best of these places also put money back into conservation and the communities who lease the land. Ask partners what their fees support.',
+    ],
+    places: [
+      ['kenya/laikipia', 'Private ranches and conservancies with walking, riding and few vehicles.'],
+      ['kenya/maasai-mara', 'Conservancies around the reserve limit vehicles at sightings.'],
+      ['zanzibar/mnemba', 'An island setting with reef snorkelling off the shore.'],
+      ['rwanda/volcanoes', 'Lodges on the volcano slopes for gorilla treks.'],
+    ],
+    know: [
+      ['Ask how many guests share the area', 'Low density is what you are paying for. Partners can tell you vehicle and bed limits.'],
+      ['Fly between parks', 'Light aircraft save long drives. Check the soft-bag luggage limits, often 15kg.'],
+      ['Conservancy fees are separate', 'They support landowners and conservation and are shown on their own line where partners list them.'],
+    ],
+  },
 ];
 
 export const experienceBySlug = (s: string) => experienceGuides.find((g) => g.slug === s);

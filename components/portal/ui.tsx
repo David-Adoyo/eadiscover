@@ -49,7 +49,7 @@ export function Panel({ title, id, children, aside, className = '' }: { title?: 
 
 const tone: Record<string, string> = {
   verified: 'bg-forest-900 text-ivory-50', published: 'bg-forest-900 text-ivory-50', approved: 'bg-forest-900 text-ivory-50', confirmed: 'bg-forest-900 text-ivory-50', completed: 'bg-forest-900 text-ivory-50', passed: 'bg-forest-900 text-ivory-50', succeeded: 'bg-forest-900 text-ivory-50', resolved: 'bg-forest-900 text-ivory-50',
-  rejected: 'bg-error text-white', suspended: 'bg-error text-white', failed: 'bg-error text-white', declined: 'bg-error text-white', removed: 'bg-error text-white',
+  rejected: 'bg-error text-white', suspended: 'bg-error text-white', expired: 'bg-error text-white', failed: 'bg-error text-white', declined: 'bg-error text-white', removed: 'bg-error text-white',
 };
 export const Pill = ({ s }: { s: string }) => (
   <span className={`inline-flex rounded-full px-3 py-1 text-[0.75rem] font-semibold capitalize ${tone[s] ?? 'bg-paper text-forest-900'}`}>{s.replace(/_/g, ' ')}</span>

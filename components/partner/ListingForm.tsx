@@ -4,7 +4,7 @@ import { saveListing } from '@/app/partner/actions';
 import { categories } from '@/lib/data';
 import { placeDetails } from '@/lib/guides/places';
 import { MARKETS, PRODUCT_TYPES } from '@/lib/partner';
-import { COMMON_FIELDS, TYPE_FIELDS, type DetailField } from '@/lib/listingDetails';
+import { COMMON_FIELDS, RESPONSIBLE_FIELDS, TYPE_FIELDS, type DetailField } from '@/lib/listingDetails';
 import { placeIndex } from '@/lib/guides/placeIndex';
 import { RouteEditor, type RouteIn } from './RouteEditor';
 import { PriceEditor, type TierIn } from './PriceEditor';
@@ -58,6 +58,11 @@ export function ListingForm({ l = {}, defaultMarket }: { l?: ListingRow; default
           {Object.entries(TYPE_FIELDS).flatMap(([t, fs]) => fs.map((f) => <DetailInput key={`${t}-${f.key}`} f={f} forType={t} value={l.product_type === t ? l.details?.[f.key] : undefined} />))}
           {COMMON_FIELDS.map((f) => <DetailInput key={f.key} f={f} value={l.details?.[f.key]} />)}
         </div>
+      </fieldset>
+      <fieldset className="grid gap-4 rounded-[var(--radius-card)] border border-forest-900/10 p-5">
+        <legend className="px-1 text-[0.9375rem] font-semibold text-forest-900">Responsible travel</legend>
+        <p className="text-[0.875rem] text-stone-600">Describe what you actually do. It appears on your listing as your own statement, never as our certification. Only name a certificate you currently hold: we may ask to see it.</p>
+        <div className="grid gap-4 sm:grid-cols-2">{RESPONSIBLE_FIELDS.map((f) => <DetailInput key={f.key} f={f} value={l.details?.[f.key]} />)}</div>
       </fieldset>
       <RouteEditor initial={l.itinerary ?? []} places={placeIndex.map(({ key, name, country }) => ({ key, name, country }))} />
       <fieldset className="grid gap-4 rounded-[var(--radius-card)] bg-paper p-5">
